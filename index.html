@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="topo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Route 01 - 2027</title>
+<meta name="claude:search" content="A goal planner for 2027 where every goal is a squiggly landscape roadmap you can zoom into and edit. Two themes: a dark topographic contour map with a glowing trail, and a clean black-and-yellow road infographic. Finished parts unlock into bright colour while the future stays faded. Includes folder cards for each goal, a vision board of sticky notes, today's journey, goals by category, a year timeline and a habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#141416;--card2:#1c1c20;--ink:#ece6d8;--mute:#9a958a;--line:#2c2c31;--acc:#e8a93a;--accink:#0b0b0c;color-scheme:dark}
+:root[data-skin=road]{--bg:#111112;--card:#1a1a1c;--card2:#252528;--ink:#f3f3ef;--mute:#a3a39b;--line:#323236;--acc:#f7c600;--accink:#141414;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.loading main{opacity:.5;pointer-events:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="loading">
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px clamp(14px,3vw,32px);border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,serif;font-size:24px;font-weight:700;margin-right:auto}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--accink);background:var(--acc)}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:34px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 80px;width:100%}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);padding:14px 10px 40px;background:var(--bg)}
+.side nav{flex-direction:column;gap:2px}
+.side nav a,.fold>a,.fold>button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600;min-height:40px;text-align:left;font-size:15px}
+.side nav a{color:var(--mute)}
+.side nav a[aria-current=page],.fold a[aria-current=page]{background:var(--acc);color:var(--accink)}
+.side nav a:hover,.fold>button:hover,.fold a:hover{background:var(--card2)}
+.side nav a[aria-current=page]:hover,.fold a[aria-current=page]:hover{background:var(--acc)}
+.side h3{font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 10px 6px}
+.fold>button svg{flex:none}
+.fold .kids{display:none;margin:0 0 6px 22px;border-left:1px solid var(--line);padding-left:6px}
+.fold.open .kids{display:block}
+.fold .kids a{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;min-height:36px}
+.fold .chev{margin-left:auto;color:var(--mute);transition:transform .2s}.fold.open .chev{transform:rotate(90deg)}
+.fold .pc{margin-left:auto;font-size:12px;color:var(--mute);font-weight:700}
+.menu{display:none}.sideback{display:none}
+@media(max-width:900px){.shell{display:block}.menu{display:inline-flex}.side{position:fixed;left:0;top:0;z-index:30;width:min(300px,86vw);transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 40px rgba(0,0,0,.4)}.side.open{transform:none}.sideback.open{display:block;position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.45)}}
+.rt{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}
+.rt th{font-size:12px;color:var(--mute);font-weight:700;text-align:left;padding:4px 6px;letter-spacing:.04em;text-transform:uppercase}
+.rt th.wk{text-align:center;text-transform:none;letter-spacing:0;line-height:1.2;width:62px}
+.rt th.wk button{border:1px solid transparent;background:none;color:inherit;border-radius:8px;padding:4px 6px;font-weight:700;font-size:12px}
+.rt th.wk.sel button{border-color:var(--ink);color:var(--ink)}
+.rt td.ch{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-family:Fraunces,serif;font-weight:700;font-size:15px;vertical-align:middle;width:170px;background:var(--card2)}
+.rt td.tp button{border:0;background:none;color:var(--ink);text-align:left;font-weight:600;font-size:14px;padding:6px 4px;width:100%;border-radius:8px;display:flex;gap:8px;align-items:baseline}
+.rt td.tp button:hover{background:var(--card2)}
+.rt td.tp .code{font-size:12px}
+.cell{width:100%;height:34px;border-radius:8px;border:1px dashed var(--line);background:transparent;color:#111;font-weight:800;font-size:15px;display:grid;place-items:center}
+.cell.r1{background:#e5534b;border:1px solid #e5534b;color:#fff}.cell.r2{background:#e8a93a;border:1px solid #e8a93a;color:#141414}.cell.r3{background:#3ec7a8;border:1px solid #3ec7a8;color:#0b0b0c}
+.cell.fut{opacity:.35;cursor:not-allowed}
+.cell.selc{outline:1.5px solid var(--mute);outline-offset:1px}
+.fold .kids a[aria-current=page]{color:var(--accink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin-bottom:10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.stat{display:flex;flex-direction:column;gap:2px}.stat b{font-family:Fraunces,serif;font-size:34px;line-height:1}
+.rtrow-pt td.tp button{font-weight:500;font-size:13px;color:var(--mute)}
+.title{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 18px;margin:6px 0 14px}
+.title h1{font-size:clamp(34px,5vw,50px)}
+.sub{color:var(--mute);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--acc);color:var(--accink);border-radius:999px;padding:8px 16px;font-weight:800;min-height:42px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+.inp{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:9px 11px;min-height:42px;font-size:16px}
+textarea.inp{resize:vertical;min-height:80px}
+</style>
+<header class="top">
+<button class="btn ghost sm menu" data-act="side" aria-label="Show or hide the sidebar" aria-controls="side">☰ Folders</button>
+<div class="logo">Route 01 - <b>2027</b></div>
+<div class="seg" role="group" aria-label="Theme"><button data-act="skin" data-s="topo" id="sk-topo">Topo</button><button data-act="skin" data-s="road" id="sk-road">Road</button></div>
+<span class="note" id="sync" aria-live="polite">Loading…</span>
+</header>
+<div class="shell"><aside class="side" id="side" aria-label="Folders"></aside><div class="sideback" data-act="side"></div><main id="view"></main></div>
+
+<style>
+.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);touch-action:none;user-select:none}
+.mapbox svg{display:block;width:100%;height:clamp(340px,52vw,600px);cursor:grab}
+.mapbox svg.drag{cursor:grabbing}
+.zoomui{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoomui button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800;color:var(--ink)}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
+.stop{cursor:pointer}
+.stop:focus-visible{outline:none}.stop:focus-visible .mk{stroke:var(--acc);stroke-width:5}
+.det{opacity:0;transition:opacity .25s;pointer-events:none}
+svg.zd .det{opacity:1}
+svg.zd .lbl2{opacity:0}
+.pulse{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.flow{animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}
+.spark{animation:spark 2.2s ease-in-out infinite}@keyframes spark{50%{opacity:.35}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+aside#panel{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);padding:20px;overflow-y:auto;transform:translateX(105%);transition:transform .25s;z-index:20;box-shadow:-20px 0 40px rgba(0,0,0,.25)}
+aside#panel.open{transform:none}
+@media(max-width:640px){aside#panel{top:auto;bottom:0;height:78%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}}
+.prow{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.prow label{font-size:14px;color:var(--mute);font-weight:600}
+.steprow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.box{width:28px;height:28px;flex:none;border-radius:8px;border:2px solid var(--line);background:var(--card2);display:grid;place-items:center;color:#fff}
+.box.on{background:#3ec7a8;border-color:#3ec7a8}
+</style>
+<aside id="panel" aria-label="Edit" aria-hidden="true"></aside>
+<style>
+#chatbtn{position:fixed;right:18px;bottom:18px;z-index:25;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#chat{position:fixed;right:18px;bottom:18px;z-index:26;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 90px));background:var(--card);border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#chat.open{display:flex}
+#chat header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#chat header b{font-family:Fraunces,serif;font-size:19px;flex:1}
+#chatlog{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:88%;padding:8px 12px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;line-height:1.45}
+.cm.u{align-self:flex-end;background:var(--acc);color:var(--accink)}
+.cm.a{align-self:flex-start;background:var(--card2)}
+.cm.t{align-self:flex-start;font-size:12px;color:var(--mute);background:none;padding:0 4px}
+#chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#chatform textarea{flex:1;min-height:44px;max-height:120px;resize:none}
+@media(max-width:640px){#chat{right:6px;bottom:6px;height:72vh}}
+</style>
+<button id="chatbtn" class="btn" data-act="chat" hidden>✦ Ask Claude</button>
+<section id="chat" aria-label="Ask Claude to change your plan"><header><b>Ask Claude</b><button class="btn ghost sm" data-act="chatundo" id="chatundo" hidden>Undo last change</button><button class="btn ghost sm" data-act="chat" aria-label="Close chat">Close</button></header>
+<div id="chatlog" aria-live="polite"><div class="cm a">Tell me what to change, for example "move Chemistry's finish to 14 Feb", "tick 1.1.1 to 1.1.4 in Chemistry", "add a goal for driving lessons from 5 Jan, 2 hours a week" or "push Learn to drive back two weeks".</div></div>
+<form id="chatform" data-form="chat"><textarea class="inp" name="t" id="chatin" placeholder="Change something…" aria-label="Message to Claude"></textarea><button class="btn" id="chatsend">Send</button></form></section>
+
+<style>
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.cat{font-family:Fraunces,serif;font-size:26px;margin:26px 0 10px}
+.gcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.gcard:hover{border-color:var(--acc)}
+.bar{height:10px;border-radius:999px;background:var(--card2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+form.add{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:end}
+form.add label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.wide{grid-column:1/-1}
+.lane{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute)}
+.track{position:relative;height:40px}.track svg{position:absolute;inset:0;width:100%;height:100%}
+.ht{width:100%;border-collapse:collapse;min-width:560px}.ht th{font-weight:600;font-size:13px;color:var(--mute);padding:4px}.ht td{text-align:center;padding:4px;border-top:1px solid var(--line)}.ht td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin-top:12px}.heat span{aspect-ratio:1;border-radius:3px}
+.empty{text-align:center;padding:40px 10px}
+details.syl{border-top:1px solid var(--line)}
+details.syl>summary,details.syl2>summary{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;list-style:none;min-height:44px}
+details.syl summary::-webkit-details-marker{display:none}
+details.syl>summary::before,details.syl2>summary::before{content:'›';flex:none;width:14px;color:var(--mute);font-weight:800;font-size:20px;line-height:1;transition:transform .2s}
+details.syl[open]>summary::before,details.syl2[open]>summary::before{transform:rotate(90deg)}
+details.syl>summary .sname{font-family:Fraunces,serif;font-weight:700;font-size:19px;flex:1}
+details.syl2{margin-left:20px;border-top:1px dashed var(--line)}
+details.syl2>summary .sname{flex:1;font-weight:600}
+.code,.pnum{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:800;font-size:14px;flex:none}
+.pnum{min-width:3.6em;padding-top:4px}
+.sbar{width:80px;height:6px;border-radius:9px;background:var(--card2);overflow:hidden;flex:none}.sbar i{display:block;height:100%}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:6px 4px 6px 34px}
+.lessons{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:14px}.lsn{display:flex;gap:8px;padding:4px 0}.lsn a{color:var(--ink);font-weight:700}
+.slides{margin:2px 4px 6px 34px;font-size:13px;color:var(--mute)}.slides b{color:var(--ink)}.sref{display:block;font-size:13px;font-weight:700;color:var(--acc)}
+.ptxt{flex:1;font-size:15px;padding-top:3px}
+.ext{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.sylhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+@media(max-width:640px){.sbar{width:44px}.pt{padding-left:6px}details.syl2{margin-left:8px}.slides{margin-left:6px}}
+</style>
+
+<style>
+.fhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 16px;margin:30px 0 26px}.fhead h2{font-size:34px}
+.fdesk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 14px;margin:0 0 28px}
+.fdw{position:relative;display:grid}
+.fd{position:relative;display:flex;flex-direction:column;min-height:176px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:0 18px 18px 18px;padding:20px 18px 18px}
+.fd::before{content:"";position:absolute;left:-1px;top:-14px;width:42%;height:14px;border-radius:9px 9px 0 0;background:var(--c)}
+.fd:hover,.fd:focus-visible{background:var(--card2)}
+.fd b{font:700 22px/1.15 Fraunces,Georgia,serif;padding-right:30px;overflow-wrap:anywhere}.fd .ab{color:var(--mute);margin:6px 0 16px;line-height:1.4}.fd .ct{margin-top:auto;color:var(--mute);font-size:14px;line-height:1.45}
+.fe{position:absolute;right:4px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center}.fe:hover,.fe:focus-visible{background:var(--line);color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;border-radius:10px;border:3px solid transparent}.sw button[aria-pressed=true]{border-color:var(--ink)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#cheer{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:61;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:20px;padding:18px 30px;text-align:center;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 20px 60px rgba(0,0,0,.55);animation:cheer 3.6s both}
+#cheer b{display:block;font-family:Fraunces,serif;font-size:36px;line-height:1.1}
+@keyframes cheer{0%{opacity:0;transform:translate(-50%,-40%) scale(.85)}10%,85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-60%)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 18px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px)}
+#toast button{border:0;background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 16px;font-weight:800;flex:none}
+.kidbtn{display:flex;align-items:center;width:100%;border:0;background:none;padding:6px 10px;border-radius:8px;color:var(--mute);font-size:14px;font-weight:600;min-height:36px;text-align:left}.kidbtn:hover{background:var(--card2)}.kidbtn.new{font-size:15px;min-height:40px}
+.sidehide{display:flex;justify-content:flex-end}
+@media(min-width:901px){.noside .shell{grid-template-columns:minmax(0,1fr)}.noside .side{display:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet"><style>
+.nt{display:block;border:0;border-radius:6px;padding:15px 17px 13px;text-align:left;box-shadow:0 10px 22px rgba(0,0,0,.45);overflow-wrap:anywhere;width:100%;transform:rotate(var(--r,0deg))}
+.nt span{display:block;white-space:pre-wrap}.nt small{display:block;margin-top:7px;font-size:13px;font-weight:600;opacity:.8}
+.nt.hand{background:#e8a657;color:#20140a}.nt.hand span{font:600 23px/1.15 Caveat,"Segoe Print",cursive}
+.nt.cream{background:#f5eedd;color:#1d1a15}.nt.cream span{font:700 18px/1.25 Fraunces,Georgia,serif}
+.nt.slate{background:#2c343b;color:#f1ede3;border:1px solid #b5793c}.nt.slate span::before{content:"\2726  ";color:#e8a657}
+.calbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.calbox iframe{display:block;width:100%;height:max(520px,calc(100vh - 290px));border:0;color-scheme:light;filter:invert(.92) hue-rotate(180deg)}
+.nboard{position:relative;height:720px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(color-mix(in srgb,var(--mute) 22%,transparent) 1px,transparent 1.5px) 0 0/26px 26px,var(--card)}
+.nboard .nt{position:absolute;width:240px;touch-action:none;cursor:grab}.nboard .nt.lift{z-index:9;cursor:grabbing;box-shadow:0 22px 38px rgba(0,0,0,.6)}
+@media(max-width:720px){.nboard{height:auto;display:grid;gap:14px;padding:16px}.nboard .nt{position:static;width:100%;touch-action:auto}}
+</style>
+<style>
+.inside{margin-top:16px}.inside.drop{outline:2px dashed var(--acc);outline-offset:3px}
+.inside .sylhead{margin-bottom:6px}.inside .fdesk{margin:24px 0 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}.inside .fd{min-height:104px;padding:16px 14px}.inside .fd b{font-size:18px}
+.fdrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.fthumb{width:46px;height:46px;flex:none;border-radius:9px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mute);overflow:hidden}.fthumb img{width:100%;height:100%;object-fit:cover}
+.fname{flex:1;border:0;background:none;text-align:left;font-weight:600;padding:4px 0;min-height:44px;overflow-wrap:anywhere;color:var(--ink)}.fname:hover{color:var(--acc)}.fname .note{display:block;font-weight:400}
+.fbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:560px){.fdrow{flex-wrap:wrap}.fbtns{width:100%;padding-left:58px;justify-content:flex-start}}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:14px;color:var(--mute)}.crumbs a{color:var(--mute);padding:4px 0}
+.fold .kids a.subf{padding-left:calc(10px + var(--d)*14px)}
+</style>
+<input type="file" id="upl" multiple hidden>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const nice=(s,o={day:'numeric',month:'short'})=>pd(s).toLocaleDateString(undefined,o);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const BRIGHT=['#ff5fa2','#ffb627','#3ec7a8','#7b6cff','#ff7a59','#40b4ff','#c86bff','#9be15d'];
+const GCOL=['#ff7a59','#40b4ff','#3ec7a8','#c86bff','#ffb627','#ff5fa2'];
+
+function spread(start,end,names){const a=pd(start),b=pd(end),n=names.length;return names.map((t,i)=>({id:uid(),text:t,date:ymd(new Date(a.getTime()+(b-a)*((i+1)/n))),done:false,notes:'',steps:[]}))}
+const DEF={
+ settings:{skin:'topo',home:'mixed',span:'day',starter:false,since:'',replanned:''},
+ replanLog:[],
+ retro:{},
+ goals:[],
+ dlog:{},
+ habits:[{id:'h1',name:'Drink water'},{id:'h2',name:'Move 30 minutes'},{id:'h3',name:'Read 20 pages'},{id:'h4',name:'Phone down by 11'}],
+ hlog:{}
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* syllabus goals: topic > subtopic > point. Chemistry: Cambridge IGCSE 0620 (2026-2028). Maths: Cambridge AS & A Level 9709 (2026-2027) */
+const SYL={"chem":[["States of matter",[["1.1","Solids, liquids and gases",[["State the distinguishing properties of solids, liquids and gases",0],["Describe the structures of solids, liquids and gases in terms of particle separation, arrangement and motion",0],["Describe changes of state in terms of melting, boiling, evaporating, freezing and condensing",0],["Describe the effects of temperature and pressure on the volume of a gas",0],["Explain changes of state in terms of kinetic particle theory, including the interpretation of heating and cooling curves",1],["Explain, in terms of kinetic particle theory, the effects of temperature and pressure on the volume of a gas",1]]],["1.2","Diffusion",[["Describe and explain diffusion in terms of kinetic particle theory",0],["Describe and explain the effect of relative molecular mass on the rate of diffusion of gases",1]]]]],["Atoms, elements and compounds",[["2.1","Elements, compounds and mixtures",[["Describe the differences between elements, compounds and mixtures",0]]],["2.2","Atomic structure and the Periodic Table",[["Describe the structure of the atom as a central nucleus containing neutrons and protons surrounded by electrons in shells",0],["State the relative charges and relative masses of a proton, a neutron and an electron",0],["Define proton number / atomic number as the number of protons in the nucleus of an atom",0],["Define mass number / nucleon number as the total number of protons and neutrons in the nucleus of an atom",0],["Determine the electronic configuration of elements and their ions with proton number 1 to 20, e.g. 2,8,3",0],["State that: (a) Group VIII noble gases have a full outer electron shell (b) the number of outer shell electrons is equal to the group number in Groups I to VII (c) the number of occupied electron shells is equal to the period number",0]]],["2.3","Isotopes",[["Define isotopes as different atoms of the same element that have the same number of protons but different numbers of neutrons",0],["Interpret and use symbols for atoms, e.g. ¹²₆C, and ions, e.g. ³⁵₁₇Cl⁻",0],["State that isotopes of the same element have the same chemical properties because they have the same number of electrons and therefore the same electronic configuration",1],["Calculate the relative atomic mass of an element from the relative masses and abundances of its isotopes",1]]],["2.4","Ions and ionic bonds",[["Describe the formation of positive ions, known as cations, and negative ions, known as anions",0],["State that an ionic bond is a strong electrostatic attraction between oppositely charged ions",0],["Describe the formation of ionic bonds between elements from Group I and Group VII, including the use of dot-and-cross diagrams",0],["Describe the properties of ionic compounds: (a) high melting points and boiling points (b) good electrical conductivity when aqueous or molten and poor when solid",0],["Describe the giant lattice structure of ionic compounds as a regular arrangement of alternating positive and negative ions",1],["Describe the formation of ionic bonds between ions of metallic and non-metallic elements, including the use of dot-and-cross diagrams",1],["Explain in terms of structure and bonding the properties of ionic compounds: (a) high melting points and boiling points (b) good electrical conductivity when aqueous or molten and poor when solid",1]]],["2.5","Simple molecules and covalent bonds",[["State that a covalent bond is formed when a pair of electrons is shared between two atoms leading to noble gas electronic configurations",0],["Describe the formation of covalent bonds in simple molecules, including H₂, Cl₂, H₂O, CH₄, NH₃ and HCl. Use dot-and-cross diagrams to show the electronic configurations in these and similar molecules",0],["Describe in terms of structure and bonding the properties of simple molecular compounds: (a) low melting points and boiling points (b) poor electrical conductivity",0],["Describe the formation of covalent bonds in simple molecules, including CH₃OH, C₂H₄, O₂, CO₂ and N₂. Use dot-and-cross diagrams to show the electronic configurations in these and similar molecules",1],["Explain in terms of structure and bonding the properties of simple molecular compounds: (a) low melting points and boiling points in terms of weak intermolecular forces (specific types are not required) (b) poor electrical conductivity",1]]],["2.6","Giant covalent structures",[["Describe the giant covalent structures of graphite and diamond",0],["Relate the structures and bonding of graphite and diamond to their uses, limited to: (a) graphite as a lubricant and as an electrode (b) diamond in cutting tools",0],["Describe the giant covalent structure of silicon(IV) oxide, SiO₂",1],["Describe the similarity in properties between diamond and silicon(IV) oxide, related to their structures",1]]],["2.7","Metallic bonding",[["Describe metallic bonding as the electrostatic attraction between the positive ions in a giant metallic lattice and a ‘sea’ of delocalised electrons",1],["Explain in terms of structure and bonding the properties of metals: (a) good electrical conductivity (b) malleability and ductility",1]]]]],["Stoichiometry",[["3.1","Formulae",[["State the formulae of the elements and compounds named in the subject content",0],["Define the molecular formula of a compound as the number and type of different atoms in one molecule",0],["Deduce the formula of a simple compound from the relative numbers of atoms present in a model or a diagrammatic representation",0],["Construct word equations and symbol equations to show how reactants form products, including state symbols",0],["Define the empirical formula of a compound as the simplest whole number ratio of the different atoms or ions in a compound",1],["Deduce the formula of an ionic compound from the relative numbers of the ions present in a model or a diagrammatic representation or from the charges on the ions",1],["Construct symbol equations with state symbols, including ionic equations",1],["Deduce the symbol equation with state symbols for a chemical reaction, given relevant information",1]]],["3.2","Relative masses of atoms and molecules",[["Describe relative atomic mass, Aᵣ, as the average mass of the isotopes of an element compared to 1/12th of the mass of an atom of ¹²C",0],["Define relative molecular mass, Mᵣ, as the sum of the relative atomic masses. Relative formula mass, Mᵣ, will be used for ionic compounds",0],["Calculate reacting masses in simple proportions. Calculations will not involve the mole concept",0]]],["3.3","The mole and the Avogadro constant",[["State that concentration can be measured in g / dm³ or mol / dm³",0],["State that the mole, mol, is the unit of amount of substance and that one mole contains 6.02 × 10²³ particles, e.g. atoms, ions, molecules; this number is the Avogadro constant",1],["Use the relationship amount of substance (mol) = mass (g) ÷ molar mass (g / mol) to calculate: (a) amount of substance (b) mass (c) molar mass (d) relative atomic mass or relative molecular / formula mass (e) number of particles, using the value of the Avogadro constant",1],["Use the molar gas volume, taken as 24 dm³ at room temperature and pressure, r.t.p., in calculations involving gases",1],["Calculate stoichiometric reacting masses, limiting reactants, volumes of gases at r.t.p., volumes of solutions and concentrations of solutions expressed in g / dm³ and mol / dm³, including conversion between cm³ and dm³",1],["Use experimental data from a titration to calculate the moles of solute, or the concentration or volume of a solution",1],["Calculate empirical formulae and molecular formulae, given appropriate data",1],["Calculate percentage yield, percentage composition by mass and percentage purity, given appropriate data",1]]]]],["Electrochemistry",[["4.1","Electrolysis",[["Define electrolysis as the decomposition of an ionic compound, when molten or in aqueous solution, by the passage of an electric current",0],["Identify in simple electrolytic cells: (a) the anode as the positive electrode (b) the cathode as the negative electrode (c) the electrolyte as the molten or aqueous substance that undergoes electrolysis",0],["Identify the products formed at the electrodes and describe the observations made during the electrolysis of: (a) molten lead(II) bromide (b) concentrated aqueous sodium chloride (c) dilute sulfuric acid using inert electrodes made of platinum or carbon / graphite",0],["State that metals or hydrogen are formed at the cathode and that non-metals (other than hydrogen) are formed at the anode",0],["Predict the identity of the products at each electrode for the electrolysis of a binary compound in the molten state",0],["State that metal objects are electroplated to improve their appearance and resistance to corrosion",0],["Describe how metals are electroplated",0],["Describe the transfer of charge during electrolysis to include: (a) the movement of electrons in the external circuit (b) the loss or gain of electrons at the electrodes (c) the movement of ions in the electrolyte",1],["Identify the products formed at the electrodes and describe the observations made during the electrolysis of aqueous copper(II) sulfate using inert carbon / graphite electrodes and when using copper electrodes",1],["Predict the identity of the products at each electrode for the electrolysis of a halide compound in dilute or concentrated aqueous solution",1],["Construct ionic half-equations for reactions at the anode (to show oxidation) and at the cathode (to show reduction)",1]]],["4.2","Hydrogen–oxygen fuel cells",[["State that a hydrogen–oxygen fuel cell uses hydrogen and oxygen to produce electricity with water as the only chemical product",0],["Describe the advantages and disadvantages of using hydrogen–oxygen fuel cells in comparison with gasoline / petrol engines in vehicles",1]]]]],["Chemical energetics",[["5.1","Exothermic and endothermic reactions",[["State that an exothermic reaction transfers thermal energy to the surroundings leading to an increase in the temperature of the surroundings",0],["State that an endothermic reaction takes in thermal energy from the surroundings leading to a decrease in the temperature of the surroundings",0],["Interpret reaction pathway diagrams showing exothermic and endothermic reactions",0],["State that the transfer of thermal energy during a reaction is called the enthalpy change, ∆H, of the reaction. ∆H is negative for exothermic reactions and positive for endothermic reactions",1],["Define activation energy, Eₐ, as the minimum energy that colliding particles must have to react",1],["Draw and label reaction pathway diagrams for exothermic and endothermic reactions using information provided, to include: (a) reactants (b) products (c) enthalpy change of the reaction, ∆H (d) activation energy, Eₐ",1],["State that bond breaking is an endothermic process and bond making is an exothermic process and explain the enthalpy change of a reaction in terms of bond breaking and bond making",1],["Calculate the enthalpy change of a reaction using bond energies",1]]]]],["Chemical reactions",[["6.1","Physical and chemical changes",[["Identify physical and chemical changes, and describe the differences between them",0]]],["6.2","Rate of reaction",[["Describe the effect on the rate of reaction of: (a) changing the concentration of solutions (b) changing the pressure of gases (c) changing the surface area of solids (d) changing the temperature (e) adding or removing a catalyst, including enzymes",0],["State that a catalyst increases the rate of a reaction and is unchanged at the end of a reaction",0],["Describe practical methods for investigating the rate of a reaction including change in mass of a reactant or a product and the formation of a gas",0],["Interpret data, including graphs, from rate of reaction experiments",0],["Describe collision theory in terms of: (a) number of particles per unit volume (b) frequency of collisions between particles (c) kinetic energy of particles (d) activation energy, Eₐ",1],["Describe and explain the effect on the rate of reaction of: (a) changing the concentration of solutions (b) changing the pressure of gases (c) changing the surface area of solids (d) changing the temperature (e) adding or removing a catalyst, including enzymes using collision theory",1],["State that a catalyst decreases the activation energy, Eₐ, of a reaction",1],["Evaluate practical methods for investigating the rate of a reaction including change in mass of a reactant or a product and the formation of a gas",1]]],["6.3","Reversible reactions and equilibrium",[["State that some chemical reactions are reversible as shown by the symbol ⇌",0],["Describe how changing the conditions can change the direction of a reversible reaction for: (a) the effect of heat on hydrated compounds (b) the addition of water to anhydrous compounds limited to copper(II) sulfate and cobalt(II) chloride",0],["State that a reversible reaction in a closed system is at equilibrium when: (a) the rate of the forward reaction is equal to the rate of the reverse reaction (b) the concentrations of reactants and products are no longer changing",1],["Predict and explain, for a reversible reaction, how the position of equilibrium is affected by: (a) changing temperature (b) changing pressure (c) changing concentration (d) using a catalyst using information provided",1],["State the symbol equation for the production of ammonia in the Haber process, N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g)",1],["State the sources of the hydrogen (methane) and nitrogen (air) in the Haber process",1],["State the typical conditions in the Haber process as 450 °C, 20 000 kPa / 200 atm and an iron catalyst",1],["State the symbol equation for the conversion of sulfur dioxide to sulfur trioxide in the Contact process, 2SO₂ (g) + O₂ (g) ⇌ 2SO₃ (g)",1],["State the sources of the sulfur dioxide (burning sulfur or roasting sulfide ores) and oxygen (air) in the Contact process",1],["State the typical conditions for the conversion of sulfur dioxide to sulfur trioxide in the Contact process as 450 °C, 200 kPa / 2 atm and a vanadium(V) oxide catalyst",1],["Explain, in terms of rate of reaction and position of equilibrium, why the typical conditions stated are used in the Haber process and in the Contact process, including safety considerations and economics",1]]],["6.4","Redox",[["Use a Roman numeral to indicate the oxidation number of an element in a compound",0],["Define redox reactions as involving simultaneous oxidation and reduction",0],["Define oxidation as gain of oxygen and reduction as loss of oxygen",0],["Identify redox reactions as reactions involving gain and loss of oxygen",0],["Identify oxidation and reduction in redox reactions",0],["Define oxidation in terms of: (a) loss of electrons (b) an increase in oxidation number",1],["Define reduction in terms of: (a) gain of electrons (b) a decrease in oxidation number",1],["Identify redox reactions as reactions involving gain and loss of electrons",1],["Identify redox reactions by changes in oxidation number using: (a) the oxidation number of elements in their uncombined state is zero (b) the oxidation number of a monatomic ion is the same as the charge on the ion (c) the sum of the oxidation numbers in a compound is zero (d) the sum of the oxidation numbers in an ion is equal to the charge on the ion",1],["Identify redox reactions by the colour changes involved when using acidified aqueous potassium manganate(VII) or aqueous potassium iodide",1],["Define an oxidising agent as a substance that oxidises another substance and is itself reduced",1],["Define a reducing agent as a substance that reduces another substance and is itself oxidised",1],["Identify oxidising agents and reducing agents in redox reactions",1]]]]],["Acids, bases and salts",[["7.1","The characteristic properties of acids and bases",[["Describe the characteristic properties of acids in terms of their reactions with: (a) metals (b) bases (c) carbonates",0],["Describe acids in terms of their effect on: (a) litmus (b) thymolphthalein (c) methyl orange",0],["State that bases are oxides or hydroxides of metals and that alkalis are soluble bases",0],["Describe the characteristic properties of bases in terms of their reactions with: (a) acids (b) ammonium salts",0],["Describe alkalis in terms of their effect on: (a) litmus (b) thymolphthalein (c) methyl orange",0],["State that aqueous solutions of acids contain H⁺ ions and aqueous solutions of alkalis contain OH⁻ ions",0],["Describe how to compare hydrogen ion concentration, neutrality, relative acidity and relative alkalinity in terms of colour and pH using universal indicator paper",0],["Describe the neutralisation reaction between an acid and an alkali to produce water, H⁺ (aq) + OH⁻ (aq) → H₂O (l)",0],["Define acids as proton donors and bases as proton acceptors",1],["Define a strong acid as an acid that is completely dissociated in aqueous solution and a weak acid as an acid that is partially dissociated in aqueous solution",1],["State that hydrochloric acid is a strong acid, as shown by the symbol equation, HCl (aq) → H⁺ (aq) + Cl⁻ (aq)",1],["State that ethanoic acid is a weak acid, as shown by the symbol equation, CH₃COOH (aq) ⇌ H⁺ (aq) + CH₃COO⁻ (aq)",1]]],["7.2","Oxides",[["Classify oxides as acidic, including SO₂ and CO₂, or basic, including CuO and CaO, related to metallic and non-metallic character",0],["Describe amphoteric oxides as oxides that react with acids and with bases to produce a salt and water",1],["Classify Al₂O₃ and ZnO as amphoteric oxides",1]]],["7.3","Preparation of salts",[["Describe the preparation, separation and purification of soluble salts by reaction of an acid with: (a) an alkali by titration (b) excess metal (c) excess insoluble base (d) excess insoluble carbonate",0],["Describe the general solubility rules for salts: (a) sodium, potassium and ammonium salts are soluble (b) nitrates are soluble (c) chlorides are soluble, except lead and silver (d) sulfates are soluble, except barium, calcium and lead (e) carbonates are insoluble, except sodium, potassium and ammonium (f) hydroxides are insoluble, except sodium, potassium, ammonium and calcium (partially)",0],["Define a hydrated substance as a substance that is chemically combined with water and an anhydrous substance as a substance containing no water",0],["Describe the preparation of insoluble salts by precipitation",1],["Define the term water of crystallisation as the water molecules present in hydrated crystals, including CuSO₄·5H₂O and CoCl₂·6H₂O",1]]]]],["The Periodic Table",[["8.1","Arrangement of elements",[["Describe the Periodic Table as an arrangement of elements in periods and groups and in order of increasing proton number / atomic number",0],["Describe the change from metallic to non-metallic character across a period",0],["Describe the relationship between group number and the charge of the ions formed from elements in that group",0],["Explain similarities in the chemical properties of elements in the same group of the Periodic Table in terms of their electronic configuration",0],["Explain how the position of an element in the Periodic Table can be used to predict its properties",0],["Identify trends in groups, given information about the elements",1]]],["8.2","Group I properties",[["Describe the Group I alkali metals, lithium, sodium and potassium, as relatively soft metals with general trends down the group, limited to: (a) decreasing melting point (b) increasing density (c) increasing reactivity",0],["Predict the properties of other elements in Group I, given information about the elements",0]]],["8.3","Group VII properties",[["Describe the Group VII halogens, chlorine, bromine and iodine, as diatomic non-metals with general trends down the group, limited to: (a) increasing density (b) decreasing reactivity",0],["State the appearance of the halogens at r.t.p. as: (a) chlorine, a pale yellow-green gas (b) bromine, a red-brown liquid (c) iodine, a grey-black solid",0],["Describe and explain the displacement reactions of halogens with other halide ions",0],["Predict the properties of other elements in Group VII, given information about the elements",0]]],["8.4","Transition elements",[["Describe the transition elements as metals that: (a) have high densities (b) have high melting points (c) form coloured compounds (d) often act as catalysts as elements and in compounds",0],["Describe transition elements as having ions with variable oxidation numbers, including iron(II) and iron(III)",1]]],["8.5","Noble gases",[["Describe the Group VIII noble gases as unreactive, monatomic gases and explain this in terms of electronic configuration",0]]]]],["Metals",[["9.1","Properties of metals",[["Compare the general physical properties of metals and non-metals, including: (a) thermal conductivity (b) electrical conductivity (c) malleability and ductility (d) melting points and boiling points",0],["Describe the general chemical properties of metals, limited to their reactions with: (a) dilute acids (b) cold water and steam (c) oxygen",0]]],["9.2","Uses of metals",[["Describe the uses of metals in terms of their physical properties, including: (a) aluminium in the manufacture of aircraft because of its low density (b) aluminium in the manufacture of overhead electrical cables because of its low density and good electrical conductivity (c) aluminium in food containers because of its resistance to corrosion (d) copper in electrical wiring because of its good electrical conductivity and ductility",0]]],["9.3","Alloys and their properties",[["Describe an alloy as a mixture of a metal with other elements, including: (a) brass as a mixture of copper and zinc (b) stainless steel as a mixture of iron and other elements such as chromium, nickel and carbon",0],["State that alloys can be harder and stronger than the pure metals and are more useful",0],["Describe the uses of alloys in terms of their physical properties, including stainless steel in cutlery because of its hardness and resistance to rusting",0],["Identify representations of alloys from diagrams of structure",0],["Explain in terms of structure how alloys can be harder and stronger than the pure metals because the different sized atoms in alloys mean the layers can no longer slide over each other",1]]],["9.4","Reactivity series",[["State the order of the reactivity series as: potassium, sodium, calcium, magnesium, aluminium, carbon, zinc, iron, hydrogen, copper, silver, gold",0],["Describe the reactions, if any, of: (a) potassium, sodium and calcium with cold water (b) magnesium with steam (c) magnesium, zinc, iron, copper, silver and gold with dilute hydrochloric acid and explain these reactions in terms of the position of the metals in the reactivity series",0],["Deduce an order of reactivity from a given set of experimental results",0],["Describe the relative reactivities of metals in terms of their tendency to form positive ions, by displacement reactions, if any, with the aqueous ions of magnesium, zinc, iron, copper and silver",1],["Explain the apparent unreactivity of aluminium in terms of its oxide layer",1]]],["9.5","Corrosion of metals",[["State the conditions required for the rusting of iron and steel to form hydrated iron(III) oxide",0],["State some common barrier methods, including painting, greasing and coating with plastic",0],["Describe how barrier methods prevent rusting by excluding oxygen or water",0],["Describe the use of zinc in galvanising as an example of a barrier method and sacrificial protection",1],["Explain sacrificial protection in terms of the reactivity series and in terms of electron loss",1]]],["9.6","Extraction of metals",[["Describe the ease in obtaining metals from their ores, related to the position of the metal in the reactivity series",0],["Describe the extraction of iron from hematite in the blast furnace, limited to: (a) the burning of carbon (coke) to provide heat and produce carbon dioxide (b) the reduction of carbon dioxide to carbon monoxide (c) the reduction of iron(III) oxide by carbon monoxide (d) the thermal decomposition of calcium carbonate / limestone to produce calcium oxide (e) the formation of slag Symbol equations are not required",0],["State that the main ore of aluminium is bauxite and that aluminium is extracted by electrolysis",0],["State the symbol equations for the extraction of iron from hematite (a) C + O₂ → CO₂ (b) C + CO₂ → 2CO (c) Fe₂O₃ + 3CO → 2Fe + 3CO₂ (d) CaCO₃ → CaO + CO₂ (e) CaO + SiO₂ → CaSiO₃",1],["Describe the extraction of aluminium from purified bauxite / aluminium oxide, including: (a) the role of cryolite (b) why the carbon anodes need to be regularly replaced (c) the reactions at the electrodes, including ionic half-equations Details of the purification of bauxite are not required",1]]]]],["Chemistry of the environment",[["10.1","Water",[["Describe chemical tests for the presence of water using anhydrous cobalt(II) chloride and anhydrous copper(II) sulfate",0],["Describe how to test for the purity of water using melting point and boiling point",0],["Explain that distilled water is used in practical chemistry rather than tap water because it contains fewer chemical impurities",0],["State that water from natural sources may contain substances, including: (a) dissolved oxygen (b) metal compounds (c) plastics (d) sewage (e) harmful microbes (f) nitrates from fertilisers (g) phosphates from fertilisers and detergents",0],["State that some of these substances are beneficial, including: (a) dissolved oxygen for aquatic life (b) some metal compounds provide essential minerals for life",0],["State that some of these substances are potentially harmful, including: (a) some metal compounds are toxic (b) some plastics harm aquatic life (c) sewage contains harmful microbes which cause disease (d) nitrates and phosphates lead to deoxygenation of water and damage to aquatic life Details of the eutrophication process are not required",0],["Describe the treatment of the domestic water supply in terms of: (a) sedimentation and filtration to remove solids (b) use of carbon to remove tastes and odours (c) chlorination to kill microbes",0]]],["10.2","Fertilisers",[["State that ammonium salts and nitrates are used as fertilisers",0],["Describe the use of NPK fertilisers to provide the elements nitrogen, phosphorus and potassium for improved plant growth",0]]],["10.3","Air quality and climate",[["State the composition of clean, dry air as approximately 78% nitrogen, N₂, 21% oxygen, O₂ and the remainder as a mixture of noble gases and carbon dioxide, CO₂",0],["State the source of each of these air pollutants, limited to: (a) carbon dioxide from the complete combustion of carbon-containing fuels (b) carbon monoxide and particulates from the incomplete combustion of carbon-containing fuels (c) methane from the decomposition of vegetation and waste gases from digestion in animals (d) oxides of nitrogen from car engines (e) sulfur dioxide from the combustion of fossil fuels which contain sulfur compounds",0],["State the adverse effect of these air pollutants, limited to: (a) carbon dioxide: higher levels of carbon dioxide leading to increased global warming, which leads to climate change (b) carbon monoxide: toxic gas (c) particulates: increased risk of respiratory problems and cancer (d) methane: higher levels of methane leading to increased global warming, which leads to climate change (e) oxides of nitrogen: acid rain, photochemical smog and respiratory problems (f) sulfur dioxide: acid rain",0],["State and explain strategies to reduce the effects of these environmental issues, limited to: (a) climate change: planting trees, reduction in livestock farming, decreasing use of fossil fuels, increasing use of hydrogen and renewable energy, e.g. wind, solar (b) acid rain: use of catalytic converters in vehicles, reducing emissions of sulfur dioxide by using low-sulfur fuels and flue gas desulfurisation with calcium oxide",0],["Describe photosynthesis as the reaction between carbon dioxide and water to produce glucose and oxygen in the presence of chlorophyll and using energy from light",0],["State the word equation for photosynthesis, carbon dioxide + water → glucose + oxygen",0],["Describe how the greenhouse gases carbon dioxide and methane cause global warming, limited to: (a) the absorption, reflection and emission of thermal energy (b) reducing thermal energy loss to space",1],["Explain how oxides of nitrogen form in car engines and describe their removal by catalytic converters, e.g. 2CO + 2NO → 2CO₂ + N₂",1],["State the symbol equation for photosynthesis, 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",1]]]]],["Organic chemistry",[["11.1","Formulae, functional groups and terminology",[["Draw and interpret the displayed formula of a molecule to show all the atoms and all the bonds",0],["Write and interpret general formulae of compounds in the same homologous series, limited to: (a) alkanes, CₙH₂ₙ₊₂ (b) alkenes, CₙH₂ₙ (c) alcohols, CₙH₂ₙ₊₁OH (d) carboxylic acids, CₙH₂ₙ₊₁COOH",0],["Identify a functional group as an atom or group of atoms that determine the chemical properties of a homologous series",0],["State that a homologous series is a family of similar compounds with similar chemical properties due to the presence of the same functional group",0],["State that a saturated compound has molecules in which all carbon–carbon bonds are single bonds",0],["State that an unsaturated compound has molecules in which one or more carbon–carbon bonds are not single bonds",0],["State that a structural formula is an unambiguous description of the way the atoms in a molecule are arranged, including CH₂ =CH₂, CH₃CH₂OH, CH₃COOCH₃",1],["Define structural isomers as compounds with the same molecular formula, but different structural formulae, including C₄H₁₀ as CH₃CH₂CH₂CH₃ and CH₃CH(CH₃)CH₃ and C₄H₈ as CH₃CH₂CH=CH₂ and CH₃CH=CHCH₃",1],["Describe the general characteristics of a homologous series as: (a) having the same functional group (b) having the same general formula (c) differing from one member to the next by a –CH₂ – unit (d) displaying a trend in physical properties (e) sharing similar chemical properties",1]]],["11.2","Naming organic compounds",[["Name and draw the displayed formulae of: (a) methane and ethane (b) ethene (c) ethanol (d) ethanoic acid (e) the products of the reactions stated in sections 11.4–11.7",0],["State the type of compound present, given a chemical name ending in -ane, -ene, -ol, or -oic acid or from a molecular formula or displayed formula",0],["Name and draw the structural and displayed formulae of unbranched: (a) alkanes (b) alkenes, including but-1-ene and but-2-ene (c) alcohols, including propan-1-ol, propan-2-ol, butan-1-ol and butan-2-ol (d) carboxylic acids containing up to four carbon atoms per molecule",1],["Name and draw the displayed formulae of the unbranched esters which can be made from unbranched alcohols and carboxylic acids, each containing up to four carbon atoms",1]]],["11.3","Fuels",[["Name the fossil fuels: coal, natural gas and petroleum",0],["Name methane as the main constituent of natural gas",0],["State that hydrocarbons are compounds that contain hydrogen and carbon only",0],["State that petroleum is a mixture of hydrocarbons",0],["Describe the separation of petroleum into useful fractions by fractional distillation",0],["Describe how the properties of fractions obtained from petroleum change from the bottom to the top of the fractionating column, limited to: (a) decreasing chain length (b) higher volatility (c) lower boiling points (d) lower viscosity",0],["Name the uses of the fractions as: (a) refinery gas fraction for gas used in heating and cooking (b) gasoline / petrol fraction for fuel used in cars (c) naphtha fraction as a chemical feedstock (d) kerosene / paraffin fraction for jet fuel (e) diesel oil / gas oil fraction for fuel used in diesel engines (f) fuel oil fraction for fuel used in ships and home heating systems (g) lubricating oil fraction for lubricants, waxes and polishes (h) bitumen fraction for making roads",0]]],["11.4","Alkanes",[["State that the bonding in alkanes is single covalent and that alkanes are saturated hydrocarbons",0],["Describe the properties of alkanes as being generally unreactive, except in terms of combustion and substitution by chlorine",0],["State that in a substitution reaction one atom or group of atoms is replaced by another atom or group of atoms",1],["Describe the substitution reaction of alkanes with chlorine as a photochemical reaction, with ultraviolet light providing the activation energy, Eₐ, and draw the structural or displayed formulae of the products, limited to monosubstitution",1]]],["11.5","Alkenes",[["State that the bonding in alkenes includes a double carbon–carbon covalent bond and that alkenes are unsaturated hydrocarbons",0],["Describe the manufacture of alkenes and hydrogen by the cracking of larger alkane molecules using a high temperature and a catalyst",0],["Describe the reasons for the cracking of larger alkane molecules",0],["Describe the test to distinguish between saturated and unsaturated hydrocarbons by their reaction with aqueous bromine",0],["State that in an addition reaction only one product is formed",1],["Describe the properties of alkenes in terms of addition reactions with: (a) bromine or aqueous bromine (b) hydrogen in the presence of a nickel catalyst (c) steam in the presence of an acid catalyst and draw the structural or displayed formulae of the products",1]]],["11.6","Alcohols",[["Describe the manufacture of ethanol by: (a) fermentation of aqueous glucose at 25– 35 °C in the presence of yeast and in the absence of oxygen (b) catalytic addition of steam to ethene at 300 °C and 6000 kPa / 60 atm in the presence of an acid catalyst",0],["Describe the combustion of ethanol",0],["State the uses of ethanol as: (a) a solvent (b) a fuel",0],["Describe the advantages and disadvantages of the manufacture of ethanol by: (a) fermentation (b) catalytic addition of steam to ethene",1]]],["11.7","Carboxylic acids",[["Describe the reaction of ethanoic acid with: (a) metals (b) bases (c) carbonates including names and formulae of the salts produced",0],["Describe the formation of ethanoic acid by the oxidation of ethanol: (a) with acidified aqueous potassium manganate(VII) (b) by bacterial oxidation during vinegar production",1],["Describe the reaction of a carboxylic acid with an alcohol using an acid catalyst to form an ester",1]]],["11.8","Polymers",[["Define polymers as large molecules built up from many smaller molecules called monomers",0],["Describe the formation of poly(ethene) as an example of addition polymerisation using ethene monomers",0],["State that plastics are made from polymers",0],["Describe how the properties of plastics have implications for their disposal",0],["Describe the environmental challenges caused by plastics, limited to: (a) disposal in landfill sites (b) accumulation in oceans (c) formation of toxic gases from burning",0],["Identify the repeat units and / or linkages in addition polymers and in condensation polymers",1],["Deduce the structure or repeat unit of an addition polymer from a given alkene and vice versa",1],["Deduce the structure or repeat unit of a condensation polymer from given monomers and vice versa, limited to: (a) polyamides from a dicarboxylic acid and a diamine (b) polyesters from a dicarboxylic acid and a diol",1],["Describe the differences between addition and condensation polymerisation",1],["Describe and draw the structure of: (a) nylon, a polyamide (b) PET, a polyester The full name for PET, polyethylene terephthalate, is not required",1],["State that PET can be converted back into monomers and re-polymerised",1],["Describe proteins as natural polyamides and that they are formed from amino acid monomers with the general structure H₂N–CHR–COOH, where R represents different types of side-chain",1],["Describe and draw the structure of proteins as a chain of amino acid units joined by amide links, –CO–NH–",1]]]]],["Experimental techniques and chemical analysis",[["12.1","Experimental design",[["Name appropriate apparatus for the measurement of time, temperature, mass and volume, including: (a) stop-watches (b) thermometers (c) balances (d) burettes (e) volumetric pipettes (f) measuring cylinders (g) gas syringes",0],["Suggest advantages and disadvantages of experimental methods and apparatus",0],["Describe a: (a) solvent as a substance that dissolves a solute (b) solute as a substance that is dissolved in a solvent (c) solution as a mixture of one or more solutes dissolved in a solvent (d) saturated solution as a solution containing the maximum concentration of a solute dissolved in the solvent at a specified temperature (e) residue as a substance that remains after evaporation, distillation, filtration or any similar process (f) filtrate as a liquid or solution that has passed through a filter",0]]],["12.2","Acid–base titrations",[["Describe an acid–base titration to include the use of a: (a) burette (b) volumetric pipette (c) suitable indicator",0],["Describe how to identify the end-point of a titration using an indicator",0]]],["12.3","Chromatography",[["Describe how paper chromatography is used to separate mixtures of soluble coloured substances, using a suitable solvent",0],["Interpret simple chromatograms to identify: (a) unknown substances by comparison with known substances (b) pure and impure substances",0],["Describe how paper chromatography is used to separate mixtures of soluble colourless substances, using a suitable solvent and a locating agent. Knowledge of specific locating agents is not required",1],["State and use the equation for Rf: Rf = distance travelled by substance ÷ distance travelled by solvent",1]]],["12.4","Separation and purification",[["Describe and explain methods of separation and purification using: (a) a suitable solvent (b) filtration (c) crystallisation (d) simple distillation (e) fractional distillation",0],["Suggest suitable separation and purification techniques, given information about the substances involved",0],["Identify substances and assess their purity using melting point and boiling point information",0]]],["12.5","Identification of ions and gases",[["Describe tests to identify the anions: (a) carbonate, CO₃²⁻, by reaction with dilute acid and then testing for carbon dioxide gas (b) chloride, Cl⁻, bromide, Br⁻, and iodide, I⁻, by acidifying with dilute nitric acid then adding aqueous silver nitrate (c) nitrate, NO₃⁻, reduction with aluminium foil and aqueous sodium hydroxide and then testing for ammonia gas (d) sulfate, SO₄²⁻, by acidifying with dilute nitric acid and then adding aqueous barium nitrate (e) sulfite, SO₃²⁻, by reaction with acidified aqueous potassium manganate(VII)",0],["Describe tests using aqueous sodium hydroxide and aqueous ammonia to identify the aqueous cations: (a) aluminium, Al³⁺ (b) ammonium, NH₄⁺ (c) calcium, Ca²⁺ (d) chromium(III), Cr³⁺ (e) copper(II), Cu²⁺ (f) iron(II), Fe²⁺ (g) iron(III), Fe³⁺ (h) zinc, Zn²⁺",0],["Describe tests to identify the gases: (a) ammonia, NH₃, using damp red litmus paper (b) carbon dioxide, CO₂, using limewater (c) chlorine, Cl₂, using damp litmus paper (d) hydrogen, H₂, using a lighted splint (e) oxygen, O₂, using a glowing splint (f) sulfur dioxide, SO₂, using acidified aqueous potassium manganate(VII)",0],["Describe the use of a flame test to identify the cations: (a) lithium, Li⁺ (b) sodium, Na⁺ (c) potassium, K⁺ (d) calcium, Ca²⁺ (e) barium, Ba²⁺ (f) copper(II), Cu²⁺",0]]]]]],"math":[["Paper 1: Pure Mathematics 1",[["1.1","Quadratics",[["Complete the square and use completed-square form",0],["Use the discriminant to find the number of real roots",0],["Solve quadratic equations and inequalities",0],["Solve a linear and quadratic pair of simultaneous equations",0],["Solve equations quadratic in some function of x",0]]],["1.2","Functions",[["Understand function, domain, range, one-one, inverse, composition",0],["Find the range of a function and compose two functions",0],["Test for one-one and find the inverse of a one-one function",0],["Show graphically how a function and its inverse relate",0],["Use transformations of y = f(x)",0]]],["1.3","Coordinate geometry",[["Find the equation of a straight line from given information",0],["Use the forms y = mx + c, y − y₁ = m(x − x₁), ax + by + c = 0",0],["Use the equation of a circle, including the expanded form",0],["Solve problems about lines and circles algebraically",0],["Relate intersections of graphs to solutions of equations",0]]],["1.4","Circular measure",[["Define a radian and convert between radians and degrees",0],["Use arc length and sector area formulae",0]]],["1.5","Trigonometry",[["Sketch and use graphs of sine, cosine and tangent",0],["Use exact values of trig ratios for 30°, 45°, 60°",0],["Use principal values of inverse trig functions",0],["Use trig identities in proofs and simplification",0],["Solve simple trig equations in a given interval",0]]],["1.6","Series",[["Expand (a + b)ⁿ for positive integer n",0],["Recognise arithmetic and geometric progressions",0],["Use nth-term and sum formulae for progressions",0],["Use the convergence condition and sum to infinity of a GP",0]]],["1.7","Differentiation",[["Understand gradient as a limit and use derivative notation",0],["Differentiate xⁿ, sums, multiples and composites (chain rule)",0],["Apply derivatives to tangents, normals and rates of change",0],["Find stationary points and determine their nature",0]]],["1.8","Integration",[["Integrate (ax + b)ⁿ as reverse differentiation",0],["Find a constant of integration from a given point",0],["Evaluate definite integrals, including simple improper ones",0],["Find areas and volumes of revolution using integration",0]]]]],["Paper 2: Pure Mathematics 2",[["2.1","Algebra",[["Solve equations and inequalities involving the modulus function",0],["Divide polynomials of degree up to 4 by linear or quadratic",0],["Use the factor theorem and remainder theorem",0]]],["2.2","Logarithmic and exponential functions",[["Relate logarithms and indices; use the laws of logarithms",0],["Understand eˣ and ln x as inverse functions, with their graphs",0],["Solve equations and inequalities with the unknown in indices",0],["Use logarithms to convert relationships to linear form",0]]],["2.3","Trigonometry",[["Understand sec, cosec, cot and graphs of all six trig functions",0],["Use identities, compound and double angle formulae, and R-form",0]]],["2.4","Differentiation",[["Differentiate eˣ, ln x, sin x, cos x, tan x and composites",0],["Differentiate products and quotients",0],["Find first derivatives of parametric and implicit functions",0]]],["2.5","Integration",[["Integrate e^(ax+b), 1/(ax+b), sin, cos and sec² of (ax+b)",0],["Use trig relationships such as double-angle formulae in integration",0],["Use the trapezium rule to estimate definite integrals",0]]],["2.6","Numerical solution of equations",[["Locate a root using graphs or sign changes",0],["Understand sequences of approximations converging to a root",0],["Use iterative formulae to find roots to a set accuracy",0]]]]],["Paper 3: Pure Mathematics 3",[["3.1","Algebra",[["Understand |x|, sketch y = |ax + b|, and solve modulus equations and inequalities",0],["Divide polynomials (degree ≤ 4) by linear or quadratic polynomials",0],["Use the factor and remainder theorems",0],["Recall the forms of partial fractions and decompose rational functions",0],["Expand (1 + x)ⁿ for rational n and state the range of validity",0]]],["3.2","Logarithmic and exponential functions",[["Relate logarithms and indices; use the laws of logarithms",0],["Know eˣ and ln x, their inverse relationship, and graphs",0],["Solve equations and inequalities with the unknown in indices",0],["Use logarithms to linearise relationships and find constants",0]]],["3.3","Trigonometry",[["Use sec, cosec, cot and graphs of all six trig functions",0],["Use trig identities to simplify, evaluate exactly and solve equations",0]]],["3.4","Differentiation",[["Differentiate eˣ, ln x, sin, cos, tan and tan⁻¹ x, and combinations",0],["Differentiate products and quotients",0],["Find first derivatives of parametric and implicit functions",0]]],["3.5","Integration",[["Integrate e^(ax+b), 1/(ax+b), trig functions and 1/(x² + a²)",0],["Use trig relationships, including double-angle formulae, in integration",0],["Integrate rational functions using partial fractions",0],["Recognise and integrate functions of the form f′(x)/f(x)",0],["Recognise products and use integration by parts",0],["Use a given substitution to evaluate integrals",0]]],["3.6","Numerical solution of equations",[["Locate approximate roots using graphs or sign changes",0],["Understand notation for sequences converging to a root",0],["Use iterative formulae to find roots to a set accuracy",0]]],["3.7","Vectors",[["Use standard vector notations",0],["Add, subtract and scalar-multiply vectors; interpret geometrically",0],["Calculate magnitudes; use unit, displacement and position vectors",0],["Understand r = a + tb and find the equation of a line",0],["Decide if lines are parallel, intersecting or skew; find intersections",0],["Use the scalar product for angles and foot-of-perpendicular problems",0]]],["3.8","Differential equations",[["Formulate rate-of-change statements as differential equations",0],["Solve separable first-order differential equations",0],["Use initial conditions to find particular solutions",0],["Interpret solutions in the context of the problem",0]]],["3.9","Complex numbers",[["Real and imaginary parts, modulus, argument, conjugate and equality",0],["Add, subtract, multiply and divide in Cartesian form",0],["Non-real roots of real polynomials come in conjugate pairs",0],["Represent complex numbers on an Argand diagram",0],["Multiply and divide in polar form",0],["Find square roots of complex numbers in Cartesian form",0],["Geometric effects of conjugating, adding, multiplying and dividing",0],["Illustrate equations and inequalities as loci on an Argand diagram",0]]]]],["Paper 4: Mechanics",[["4.1","Forces and equilibrium",[["Identify the forces acting in a given situation",0],["Treat force as a vector; find and use components and resultants",0],["Use zero vector sum of forces for equilibrium",0],["Represent contact force as normal and frictional components",0],["Use the smooth contact model and know its limitations",0],["Use limiting friction, limiting equilibrium and coefficient of friction",0],["Apply Newton's third law to pairs of forces",0]]],["4.2","Kinematics of motion in a straight line",[["Distinguish distance and speed from displacement, velocity and acceleration",0],["Sketch and interpret displacement–time and velocity–time graphs",0],["Use differentiation and integration with respect to time",0],["Use constant acceleration formulae for straight-line motion",0]]],["4.3","Momentum",[["Use linear momentum as a vector quantity",0],["Use conservation of momentum for direct impacts, including coalescence",0]]],["4.4","Newton's laws of motion",[["Apply Newton's laws to constant-mass particles under constant forces",0],["Use W = mg with g = 10",0],["Solve vertical motion and inclined plane problems",0],["Solve problems involving connected particles",0]]],["4.5","Energy, work and power",[["Work done by a constant force at an angle to the displacement",0],["Use gravitational potential energy and kinetic energy formulae",0],["Use work–energy principle and conservation of energy",0],["Power as rate of doing work; use P = Fv",0],["Solve problems such as a car accelerating up a hill against resistance",0]]]]],["Paper 5: Probability & Statistics 1",[["5.1","Representation of data",[["Choose and evaluate suitable ways to present raw data",0],["Stem-and-leaf, box-and-whisker, histograms and cumulative frequency graphs",0],["Use mean, median, mode, range, IQR and standard deviation",0],["Estimate medians, quartiles and percentiles from cumulative frequency graphs",0],["Calculate mean and standard deviation from data or coded totals",0]]],["5.2","Permutations and combinations",[["Understand permutations and combinations; solve selection problems",0],["Arrangements in a line with repetition and restriction",0]]],["5.3","Probability",[["Find probabilities by enumeration or permutations and combinations",0],["Use addition and multiplication of probabilities",0],["Exclusive and independent events; test for independence",0],["Calculate and use conditional probabilities",0]]],["5.4","Discrete random variables",[["Build a probability distribution table; find E(X) and Var(X)",0],["Binomial and geometric distributions: formulae and when to use them",0],["Expectation and variance of binomial and geometric distributions",0]]],["5.5","The normal distribution",[["Model continuous variables with the normal distribution; use tables",0],["Solve problems for X ~ N(μ, σ²), finding values and probabilities",0],["Normal approximation to the binomial, with continuity correction",0]]]]],["Paper 6: Probability & Statistics 2",[["6.1","The Poisson distribution",[["Calculate Poisson probabilities using the formula",0],["Mean and variance of a Poisson distribution both equal λ",0],["Know when the Poisson distribution models random events",0],["Poisson approximation to the binomial",0],["Normal approximation to the Poisson, with continuity correction",0]]],["6.2","Linear combinations of random variables",[["E and Var of linear combinations; sums of normal and Poisson variables",0]]],["6.3","Continuous random variables",[["Continuous random variables and properties of density functions",0],["Use a density function for probabilities, mean, variance and percentiles",0]]],["6.4","Sampling and estimation",[["Samples vs populations; why samples should be random",0],["Explain why a given sampling method may be unsatisfactory",0],["Sample mean as a random variable, with its mean and variance",0],["Sample mean is normal if the population is normal",0],["Use the Central Limit Theorem where appropriate",0],["Unbiased estimates of population mean and variance",0],["Find and interpret confidence intervals for a population mean",0],["Approximate confidence intervals for a population proportion",0]]],["6.5","Hypothesis tests",[["Terms: null and alternative hypotheses, one/two-tailed, critical region",0],["Test a single binomial or Poisson observation, directly or by approximation",0],["Test a population mean (normal with known variance, or large sample)",0],["Understand Type I and Type II errors",0],["Calculate probabilities of Type I and Type II errors",0]]]]]]};
+/* Asai Chemistry slides, used for studying: subtopic > decks (a second deck is Part 2). Each deck: name, [syllabus point, slides that teach it] in slide order, practice divider slide, first answer slide, last answer slide */
+const SLIDES={"1.1":[["Solids, liquids and gases",[[1,[2]],[2,[3]],[3,[4]],[4,[5]],[5,[6]],[6,[7]]],8,12,14]],"1.2":[["Diffusion",[[1,[2,3]],[2,[4]]],5,9,11]],"2.1":[["Elements, compounds and mixtures",[[1,[2,3]]],4,8,10]],"2.2":[["Atomic structure and the Periodic Table",[[1,[2]],[2,[2]],[3,[3]],[4,[3]],[5,[4]],[6,[5]]],6,10,12]],"2.3":[["Isotopes",[[1,[2]],[2,[3]],[3,[4]],[4,[4]]],5,9,11]],"2.4":[["Ions and ionic bonds",[[1,[2]],[2,[2]],[3,[3]],[5,[4]],[6,[4]],[4,[5]],[7,[5]]],6,10,12]],"2.5":[["Simple molecules and covalent bonds",[[1,[2]],[2,[3]],[4,[4]],[3,[5]],[5,[5]]],6,10,12]],"2.6":[["Giant covalent structures",[[1,[2,3]],[2,[2,3]],[3,[4]],[4,[4]]],5,9,11]],"2.7":[["Metallic bonding",[[1,[2]],[2,[3]]],4,8,10]],"3.1":[["Formulae",[[1,[2]],[2,[2]],[3,[2]],[5,[3]],[6,[3]],[4,[4]],[7,[5]],[8,[5]]],6,10,12]],"3.2":[["Relative masses of atoms and molecules",[[1,[2]],[2,[3]],[3,[4]]],5,9,11]],"3.3":[["Moles, masses and gas volumes",[[1,[2]],[2,[3]],[3,[4]],[4,[5]]],6,10,12],["Reacting quantities and yields",[[5,[2,3]],[6,[3]],[7,[4]],[8,[5]]],6,10,12]],"4.1":[["Electrolytic cells and molten compounds",[[1,[2]],[2,[2]],[3,[3]],[4,[3]],[5,[3]],[8,[4]],[11,[5]]],6,10,12],["Aqueous solutions and electroplating",[[3,[2]],[10,[3]],[11,[3]],[9,[4]],[6,[5]],[7,[5]]],6,10,12]],"4.2":[["Hydrogen–oxygen fuel cells",[[1,[2]],[2,[3]]],4,8,10]],"5.1":[["Exothermic and endothermic reactions",[[1,[2]],[2,[2]],[3,[3]],[5,[3]],[6,[3]],[4,[4]],[7,[4]],[8,[5]]],6,10,12]],"6.1":[["Physical and chemical changes",[[1,[2,3]]],4,8,10]],"6.2":[["Factors and collision theory",[[1,[2]],[2,[2,5]],[5,[3]],[6,[4]],[7,[5]]],6,10,12],["Measuring rates",[[3,[2,3]],[4,[4]],[8,[5]]],6,10,12]],"6.3":[["Equilibrium and changing conditions",[[1,[2]],[2,[3,4]],[3,[5]],[4,[6,7]]],8,12,14],["Haber and Contact processes",[[5,[2]],[6,[2]],[7,[2]],[8,[3]],[9,[3]],[10,[3]],[11,[4,5]]],6,10,12]],"6.4":[["Oxidation and reduction",[[1,[2]],[2,[3]],[3,[3]],[4,[3]],[5,[3]],[6,[4]],[7,[4]],[8,[4]]],5,9,11],["Oxidation numbers and redox agents",[[9,[2,3]],[10,[4]],[11,[5]],[12,[5]],[13,[5]]],6,10,12]],"7.1":[["Acids, bases and indicators",[[1,[2]],[2,[3]],[5,[3]],[3,[4]],[4,[5]]],6,10,12],["pH, neutralisation and acid strength",[[6,[2]],[7,[3]],[8,[4]],[9,[5]],[10,[5]],[11,[5]],[12,[5]]],6,10,12]],"7.2":[["Oxides",[[1,[2,3]],[2,[4]],[3,[4]]],5,9,11]],"7.3":[["Making soluble salts",[[1,[2,3,4,5]]],6,10,12],["Solubility rules and insoluble salts",[[2,[2]],[4,[3]],[3,[4]],[5,[5]]],6,10,12]],"8.1":[["Arrangement of elements",[[1,[2]],[2,[3]],[3,[4]],[4,[4]],[5,[5]],[6,[5]]],6,10,12]],"8.2":[["Group I properties",[[1,[2,3]],[2,[4]]],5,9,11]],"8.3":[["Group VII properties",[[1,[2,3]],[2,[2]],[3,[4]],[4,[5]]],6,10,12]],"8.4":[["Transition elements",[[1,[2,3]],[2,[4]]],5,9,11]],"8.5":[["Noble gases",[[1,[2,3]]],4,8,10]],"9.1":[["Properties of metals",[[1,[2]],[2,[3,4,5]]],6,10,12]],"9.2":[["Uses of metals",[[1,[2,3]]],4,8,10]],"9.3":[["Alloys and their properties",[[1,[2]],[2,[3]],[3,[3]],[4,[4]],[5,[5]]],6,10,12]],"9.4":[["Reactivity series",[[1,[2]],[2,[3,4]],[3,[5]],[4,[6]],[5,[7]]],8,12,14]],"9.5":[["Corrosion of metals",[[1,[2]],[2,[3]],[3,[3]],[4,[4]],[5,[5]]],6,10,12]],"9.6":[["Iron",[[1,[2]],[2,[3,4]],[4,[5]]],6,10,12],["Aluminium",[[3,[2]],[5,[3,4]]],5,9,11]],"10.1":[["Water",[[1,[2]],[2,[3]],[3,[3]],[4,[4]],[5,[5]],[6,[5]],[7,[6]]],7,11,13]],"10.2":[["Fertilisers",[[1,[2]],[2,[3]]],4,8,10]],"10.3":[["Air pollutants",[[1,[2]],[2,[3]],[3,[4]],[7,[5]]],6,10,12],["Reducing the effects and photosynthesis",[[4,[2,3]],[8,[4]],[5,[5]],[6,[5]],[9,[5]]],6,10,12]],"11.1":[["Formulae, functional groups and terminology",[[1,[2]],[3,[3]],[4,[3]],[2,[4]],[5,[5]],[6,[5]],[7,[6]],[8,[6]],[9,[7]]],8,12,14]],"11.2":[["Naming organic compounds",[[1,[2]],[2,[3]],[3,[4,5]],[4,[6]]],7,11,13]],"11.3":[["Fuels",[[1,[2]],[2,[2]],[3,[3]],[4,[3]],[5,[4]],[6,[4]],[7,[5]]],6,10,12]],"11.4":[["Alkanes",[[1,[2]],[2,[3]],[3,[4]],[4,[4,5]]],6,10,12]],"11.5":[["Alkenes",[[1,[2]],[2,[3]],[3,[3]],[4,[4]],[5,[5]],[6,[5,6]]],7,11,13]],"11.6":[["Alcohols",[[1,[2,3]],[2,[4]],[3,[4]],[4,[5]]],6,10,12]],"11.7":[["Carboxylic acids",[[1,[2,3]],[2,[4]],[3,[5]]],6,10,12]],"11.8":[["Polymers and plastics",[[1,[2]],[3,[2]],[2,[3]],[4,[4]],[5,[4]],[6,[5]],[7,[5]]],6,10,12],["Condensation polymers",[[6,[2,6]],[9,[2]],[8,[3,4,6]],[10,[3,4]],[11,[4]],[12,[5]],[13,[5]]],7,11,13]],"12.1":[["Experimental design",[[1,[2,3]],[2,[4]],[3,[5]]],6,10,12]],"12.2":[["Acid–base titrations",[[1,[2,3]],[2,[4]]],5,9,11]],"12.3":[["Chromatography",[[1,[2]],[2,[3]],[3,[4]],[4,[5]]],6,10,12]],"12.4":[["Separation and purification",[[1,[2,3,4,5]],[2,[6]],[3,[7]]],8,12,14]],"12.5":[["Anions and gases",[[1,[2,3]],[3,[4]]],5,9,11],["Cations and flame tests",[[2,[2,3]],[4,[4]]],5,9,11]]};
+/* last lesson of each Chemistry topic: about the same number of lessons for every study hour, syllabus done Fri 19 Feb */
+const CHEM_DUE=['2026-12-22','2026-12-29','2027-01-01','2027-01-05','2027-01-06','2027-01-13','2027-01-16','2027-01-22','2027-01-29','2027-02-02','2027-02-12','2027-02-19'],CHEM_WAS=['2026-12-22','2026-12-30','2027-01-03','2027-01-06','2027-01-08','2027-01-17','2027-01-21','2027-01-25','2027-01-31','2027-02-04','2027-02-17','2027-02-19'];
+/* two months of past papers after the syllabus is covered */
+const PP=()=>[{text:'Past papers round 1',date:'2027-04-11',notes:'From 22 Feb: timed past papers for every paper, marked against the mark scheme. Log weak topics.'},{text:'Past papers round 2 & final revision',date:'2027-05-31',notes:'Redo weak topics, then full timed papers in exam conditions until the exams.'}];
+function sylGoal(key){
+ const chem=key==='chem',start='2026-12-21',cover='2027-02-21',end='2027-05-31';
+ const MN=['P1 Pure Maths 1','P2 Pure Maths 2','P3 Pure Maths 3','P4 Mechanics','P5 Probability & Stats 1','P6 Probability & Stats 2'];
+ const tops=SYL[key],tot=tops.reduce((a,t)=>a+t[1].reduce((b,s)=>b+s[2].length,0),0);
+ const a=pd(start),b=pd(cover);let run=0;
+ const ms=tops.map((t,i)=>{run+=t[1].reduce((b2,s)=>b2+s[2].length,0);return {id:uid(),text:chem?(i+1)+'. '+t[0]:MN[i],date:ymd(new Date(a.getTime()+(b-a)*run/tot)),done:false,notes:chem?'':t[0],steps:[],subs:t[1].map(s=>({id:uid(),c:s[0],t:s[1],pts:s[2].map(p=>({id:uid(),t:p[0],ext:!!p[1],done:false}))}))}});
+ PP().forEach(p=>ms.push({id:uid(),...p,done:false,steps:[]}));
+ return chem?{id:'gchem',title:'IGCSE Chemistry 0620',cat:'Learning',start,end,hours:12,theme:'topo',color:'#3ec7a8',ms}
+  :{id:'gmath',title:'A Level Maths 9709',cat:'Learning',start,end,hours:16,theme:'road',color:'#40b4ff',ms};
+}
+/* Claude Code classes: Anthropic Academy (anthropic.skilljar.com) courses, course > section > lesson */
+const CC=[
+ ['Claude Code 101','2026-12-31',[['1','What is Claude Code?',['What is Claude Code?','How Claude Code works','Your first prompt']],['2','Installing Claude Code',['Install Claude Code and run your first prompt']],['3','Daily workflows',['The explore, plan, code, commit workflow','Context management','Code review']],['4','Customizing Claude Code',['The CLAUDE.md file','Subagents','Skills','MCP','Hooks']],['5','Quiz',['Course quiz']]]],
+ ['Claude Code in Action','2027-01-03',[['1','Steer the Work',['Steering Long Sessions']],['2','Configure Claude',['A CLAUDE.md That Follows','Verification Skills','Permission Modes','Hooks']],['3','Automate Repeat Work',['Routines and Headless','GitHub Actions and Code Review']],['4','Verify and Share',['Trust It: Verifying Unsupervised Runs','Plugins']],['5','Quiz',['Course Quiz']]]],
+ ['Introduction to subagents','2027-01-06',[['1','Lessons',['What are subagents?','Creating a subagent','Designing effective subagents','Using subagents effectively']]]],
+ ['Introduction to agent skills','2027-01-08',[['1','Lessons',['What are skills?','Creating your first skill','Configuration and multi-file skills','Skills vs. other Claude Code features','Sharing skills','Troubleshooting skills']]]]];
+function ccGoal(){
+ const ms=CC.map((c,i)=>({id:uid(),text:(i+1)+'. '+c[0],date:c[1],done:false,notes:'Anthropic Academy: anthropic.skilljar.com',steps:[],subs:c[2].map(x=>({id:uid(),c:(i+1)+'.'+x[0],t:x[1],pts:x[2].map(t=>({id:uid(),t,ext:false,done:false}))}))}));
+ return {id:'gcc',title:'Claude Code classes',cat:'Learning',start:'2026-12-28',end:'2027-01-08',hours:6,theme:'topo',color:'#c86bff',ms};
+}
+function starterNotes(){return []}
+function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assign(clone(DEF.settings),s.settings||{});
+ if(!s.settings.syl1){['chem','math'].forEach(k=>{const g=sylGoal(k);if(!s.goals.some(x=>x.id===g.id))s.goals.push(g)});s.settings.syl1=true}
+ if(!s.settings.syl3){s.goals.filter(g=>(g.id==='gchem'||g.id==='gmath')&&g.start==='2027-01-04').forEach(g=>{g.start='2026-12-21';const np=m=>m.subs.reduce((x,y)=>x+y.pts.length,0),tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),tot=tops.reduce((x,m)=>x+np(m),0),a=pd(g.start),b=pd('2027-04-30');let run=0;tops.forEach(m=>{run+=np(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))})});s.settings.syl3=true}
+ s.goals.forEach(g=>g.ms.forEach(m=>{const w=pd(m.date).getDay();if(w!==6&&w!==0)return;const sat=w===6?m.date:addDays(m.date,-1),n=dayDiff('2026-12-26',sat);if(n>=0&&n%14===0&&!m.done)m.date=addDays(sat,-1)}));
+ {const cc=s.goals.find(g=>g.id==='gcc');if(cc&&cc.end==='2027-01-09'){cc.end='2027-01-08';cc.ms.forEach(m=>{if(m.date==='2027-01-09')m.date='2027-01-08'})}}
+ if(!s.settings.syl4){s.goals.filter(g=>g.id==='gchem'||g.id==='gmath').forEach(g=>{const np=m=>m.subs.reduce((x,y)=>x+y.pts.length,0),tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),tot=tops.reduce((x,m)=>x+np(m),0),a=pd(g.start),b=pd('2027-02-21');let run=0;tops.forEach(m=>{run+=np(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))});
+  const old=g.ms.find(m=>m.text==='Past papers & revision');const pp=PP();if(old){Object.assign(old,pp[0]);g.ms.push({id:uid(),...pp[1],done:false,steps:[]})}
+  if(g.id==='gchem'&&g.hours===6)g.hours=12;if(g.id==='gmath'&&g.hours===8)g.hours=16;if(g.end<'2027-05-31')g.end='2027-05-31'});s.settings.syl4=true}
+ if(!s.settings.syl2){if(!s.goals.some(x=>x.id==='gcc'))s.goals.push(ccGoal());s.settings.syl2=true}
+ /* Chemistry follows the Asai slides: topic dates by lesson (only where they are still the planned ones) and tidied formulas. Ticks stay. */
+ if(!s.settings.slides1){const g=s.goals.find(x=>x.id==='gchem');if(g){const tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),offFree=k=>{const w=pd(k).getDay();if(w!==6&&w!==0)return k;const sat=w===6?k:addDays(k,-1),n=dayDiff('2026-12-26',sat);return n>=0&&n%14===0?addDays(sat,-1):k};
+  if(tops.length===12&&tops.every((m,i)=>offFree(m.date)===CHEM_WAS[i]))tops.forEach((m,i)=>{m.date=CHEM_DUE[i]});
+  const T=Object.fromEntries(SYL.chem.flatMap(t=>t[1]).map(x=>[x[0],x[2]]));tops.forEach(m=>m.subs.forEach(x=>{const n=T[x.c];if(n&&n.length===x.pts.length)x.pts.forEach((p,j)=>{p.t=n[j][0]})}))}s.settings.slides1=true}
+ s.retro??={};s.focus??={};s.tests??={};s.goals.forEach(g=>g.ms.forEach(m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&!p.at)p.at=ymd(new Date())}))));s.notes??=starterNotes();s.folders??=[];s.fbin??=[];
+ s.goals.forEach(g=>{if(!['topo','road'].includes(g.theme))g.theme='topo';g.ms.forEach(m=>{m.notes??='';m.steps??=[]})});return s}
+let S;
+try{S=JSON.parse(localStorage.getItem('plan2027v2')||'null')}catch(e){}
+S=norm(S);
+
+/* ---------- saving: account db when available, browser as backup ---------- */
+let db=null,uidv=null,mode='local',ready=false,chain=Promise.resolve(),st;
+const docPath=()=>'data/users/'+uidv+'/state';
+function save(){
+ try{localStorage.setItem('plan2027v2',JSON.stringify(S))}catch(e){}
+ if(!ready)return;
+ clearTimeout(st);st=setTimeout(()=>{
+  if(mode==='db'){const v=clone(S);chain=chain.then(()=>db.doc(docPath()).set({v})).then(()=>setSync('Saved')).catch(()=>setSync('Saved on this device'))}
+  else setSync('Saved on this device');
+ },600);
+}
+const edited=()=>{S.settings.starter=false;save()};
+const setSync=t=>{$('#sync').textContent=t};
+async function boot(){
+ applySkin();route();
+ try{
+  const c=window.claude;
+  if(c){
+   const to=new Promise(r=>setTimeout(()=>r(null),10000));
+   db=await Promise.race([c.use('db'),to]);
+   const u=db&&await Promise.race([c.use('user'),to]);
+   uidv=u&&await u.id();
+   if(db&&uidv){const s=await db.doc(docPath()).get();if(s.exists&&s.data().v)S=norm(s.data().v);mode='db'}
+  }
+ }catch(e){mode='local'}
+ if(!S.settings.since)S.settings.since=today();
+ ready=true;document.body.classList.remove('loading');
+ replan();
+ setSync(mode==='db'?'Synced':'Saving on this device');
+ applySkin();route();loadFiles();
+}
+
+/* ---------- goal helpers ---------- */
+const inDates=(g,d)=>g.start<=d&&d<=g.end;
+/* Chemistry + Maths days: mostly both; each week one Maths-only and one Chemistry-only day, picked at random but fixed per week. the owner can override any day. */
+const PAIR=['gchem','gmath'];
+const pairOn=d=>PAIR.every(id=>{const g=S.goals.find(x=>x.id===id);return g&&inDates(g,d)});
+/* set week: Mon & Thu Maths only, Tue & Fri Chemistry only, Wed & Sat both, Sun review tests (no new points) */
+const WEEK_FOCUS=['math','chem','both','math','chem','both','test'];
+function autoFocus(d){return WEEK_FOCUS[(pd(d).getDay()+6)%7]}
+const focusOf=d=>pairOn(d)?autoFocus(d):'both';
+const solo=(g,d)=>PAIR.includes(g.id)&&pairOn(d)&&focusOf(d)===(g.id==='gchem'?'chem':'math');
+const offDay=(g,d)=>PAIR.includes(g.id)&&pairOn(d)&&(focusOf(d)==='test'||focusOf(d)===(g.id==='gchem'?'math':'chem'));
+/* every other weekend is free, starting 26-27 Dec 2026 */
+const freeDay=d=>{const w=pd(d).getDay();if(w!==6&&w!==0)return false;const sat=w===6?d:addDays(d,-1);const n=dayDiff('2026-12-26',sat);return n>=0&&n%14===0};
+const active=(g,d)=>inDates(g,d)&&!offDay(g,d)&&!freeDay(d);
+/* weekly minutes: pair goals have 5.5 study units a week on average (solo day 2, both day 1, minus a free Saturday every other week); others about 6 days */
+const baseMin=(g,d)=>!active(g,d)?0:PAIR.includes(g.id)&&pairOn(d)?g.hours*60/5.5*(solo(g,d)?2:1):g.hours*60/6;
+const sortedMs=g=>[...g.ms].sort((a,b)=>a.date<b.date?-1:1);
+const decksOf=(g,s)=>g.id==='gchem'&&SLIDES[s.c]||null;
+const deckNo=(D,i)=>D.length>1?'Part '+(i+1):'';
+const sl=a=>(a.length>1?'slides ':'slide ')+a.join(', ').replace(/, (\d+)$/,' and $1');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+/* where a point is taught, e.g. "Slide 4" or "Part 1 slide 3, Part 2 slide 2" */
+const slideOf=(g,s,j)=>{const D=decksOf(g,s);if(!D)return '';return cap(D.flatMap((d,i)=>{const x=d[1].find(p=>p[0]===j+1);return x?[(deckNo(D,i)+' '+sl(x[1])).trim()]:[]}).join(', '))};
+/* the points of a subtopic in the order the slides teach them; a point split over two decks belongs to the deck that finishes it */
+function lessonsOf(g,s){const D=decksOf(g,s),all=s.pts.map((p,j)=>j);if(!D)return [{i:0,js:all}];
+ const last=j=>D.reduce((a,d,i)=>d[1].some(p=>p[0]===j+1)?i:a,0);
+ return D.map((d,i)=>({i,d,name:s.c+' '+s.t+(D.length>1?`, Part ${i+1}: ${d[0]}`:''),js:[...d[1].map(p=>p[0]-1).filter(j=>s.pts[j]&&last(j)===i),...(i?[]:all.filter(j=>!D.some(e=>e[1].some(p=>p[0]===j+1))))]}))}
+const deckLine=d=>`Learn slides 2 to ${d[2]-1} · practice ${d[2]+1} to ${d[3]-1} · answers ${d[3]} to ${d[4]}`;
+const slideBox=(g,s)=>{const D=decksOf(g,s);return D?`<div class="slides">${D.map((d,i)=>`<div><b>${D.length>1?`Asai slides, Part ${i+1}: ${esc(d[0])}`:'Asai slides'}</b> · ${deckLine(d)}</div>`).join('')}</div>`:''};
+const nextMs=g=>sortedMs(g).find(m=>!m.done);
+const mins=g=>Math.max(15,Math.round(g.hours*60/7/5)*5);
+const msPts=m=>(m.subs||[]).flatMap(s=>s.pts);
+const gPts=g=>g.ms.flatMap(msPts);
+const hasSyl=g=>g.ms.some(m=>m.subs&&m.subs.length);
+const cnt=a=>[a.filter(p=>p.done).length,a.length];
+const pct=([d,n])=>n?Math.round(d/n*100):0;
+function nextPt(g,m){for(const x of m?[m]:sortedMs(g))for(const s of x.subs||[]){const j=lessonsOf(g,s).flatMap(l=>l.js).find(k=>!s.pts[k].done);if(j!==undefined)return {m:x,s,p:s.pts[j],code:s.c+'.'+(j+1),sl:slideOf(g,s,j)}}return null}
+const OPEN=new Set();
+const minibar=(d,n,c)=>`<span class="sbar" aria-hidden="true"><i style="width:${n?Math.round(d/n*100):0}%;background:${c}"></i></span>`;
+const ptRow=(g,m,s,p,j,c)=>`<div class="pt"><button class="box${p.done?' on':''}" style="${p.done?`background:${c};border-color:${c}`:''}" data-act="ptick" data-g="${g.id}" data-m="${m.id}" data-s="${s.id}" data-id="${p.id}" aria-pressed="${p.done}" aria-label="Covered ${esc(s.c)}.${j+1}">${p.done?tick:''}</button><span class="pnum">${esc(s.c)}.${j+1}</span><span class="ptxt">${esc(p.t)}${p.ext?'<em class="ext">Extended</em>':''}${(r=>r?`<span class="sref">${r}</span>`:'')(slideOf(g,s,j))}</span></div>`;
+function sylHTML(g,list,openTop){
+ const all=sortedMs(g);
+ return list.filter(m=>m.subs&&m.subs.length).map(m=>{const c=BRIGHT[all.indexOf(m)%8];const [d,n]=cnt(msPts(m));
+  return `<details class="syl" data-k="${m.id}"${openTop||OPEN.has(m.id)?' open':''}><summary><span class="sname">${esc(m.text)}</span>${minibar(d,n,c)}<span class="note">${d}/${n}</span></summary>${m.subs.map(s=>{const [sd,sn]=cnt(s.pts);
+   return `<details class="syl2" data-k="${s.id}"${OPEN.has(s.id)?' open':''}><summary><span class="code">${esc(s.c)}</span><span class="sname">${esc(s.t)}</span>${minibar(sd,sn,c)}<span class="note">${sd}/${sn}</span></summary>${slideBox(g,s)}${s.pts.map((p,j)=>ptRow(g,m,s,p,j,c)).join('')}</details>`}).join('')}</details>`}).join('');
+}
+/* catch-up: missed days are shared out over the days left */
+function plan(g,d){
+ const base=baseMin(g,d)||(PAIR.includes(g.id)?g.hours*60/5.5:g.hours*60/6);const since=S.settings.since||d;const from=g.start>since?g.start:since;
+ let missed=0;for(let k=from;k<d;k=addDays(k,1)){if(active(g,k)&&!(S.dlog[k]||[]).includes(g.id))missed++}
+ const left=Math.max(1,dayDiff(d,g.end)+1);const want=base+missed*base/left;
+ const r=v=>Math.max(15,Math.round(v/5)*5);
+ return {base:r(base),today:r(Math.min(want,base*2)),missed,risk:want>base*2};
+}
+const dmins=(g,d)=>active(g,d)?plan(g,d).today:mins(g);
+function replan(){
+ const t=today();if(S.settings.replanned===t)return;
+ const log=[];
+ S.goals.forEach(g=>{
+  const und=sortedMs(g).filter(m=>!m.done);
+  if(und.length&&und[0].date<t){
+   if(g.end<=t){log.push({type:'late',gid:g.id,text:`${g.title}: the finish date has passed with ${und.length} milestone${und.length>1?'s':''} left.`});return}
+   const a=pd(addDays(t,3)),b=pd(g.end);const n=und.length;
+   und.forEach((m,i)=>{m.date=ymd(new Date(a.getTime()+(b-a)*((i+(n>1?0:1))/Math.max(1,n>1?n-1:1))))});
+   log.push({type:'moved',gid:g.id,text:`${g.title}: ${n} milestone${n>1?'s':''} moved to fit before ${nice(g.end,{day:'numeric',month:'long'})}.`});
+  }
+  const p=plan(g,t);
+  if(active(g,t)&&p.missed&&p.today>p.base)log.push({type:'time',gid:g.id,text:`${g.title}: ${p.missed} missed day${p.missed>1?'s':''}, so today is ${fmtMin(p.today)} instead of ${fmtMin(p.base)}.${p.risk?' That still isn\'t enough to catch up. Consider a later finish date.':''}`,risk:p.risk});
+ });
+ S.replanLog=log;S.settings.replanned=t;save();
+}
+const fmtMin=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'')):m+'m';
+const rel=d=>{const n=dayDiff(today(),d);return n===0?'today':n>0?'in '+n+' day'+(n>1?'s':''):Math.abs(n)+' day'+(n<-1?'s':'')+' ago'};
+
+/* ---------- the map ---------- */
+function rng(seed){let s=seed%2147483647||7;return ()=>(s=s*16807%2147483647)/2147483647}
+function hash(str){let h=7;for(const c of String(str))h=(h*31+c.charCodeAt(0))%2147483647;return h}
+function cr(p,closed){ // catmull-rom → bezier
+ const n=p.length;let d=`M${p[0].x.toFixed(1)} ${p[0].y.toFixed(1)}`;
+ const last=closed?n:n-1;
+ for(let i=0;i<last;i++){const p0=p[closed?(i-1+n)%n:Math.max(0,i-1)],p1=p[i],p2=p[(i+1)%n],p3=p[closed?(i+2)%n:Math.min(n-1,i+2)];
+  d+=` C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
+ return d+(closed?'Z':'');
+}
+function seg(p,i0,i1){ // sub-path of open catmull-rom from index i0 to i1
+ const n=p.length;let d=`M${p[i0].x.toFixed(1)} ${p[i0].y.toFixed(1)}`;
+ for(let i=i0;i<i1;i++){const p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(n-1,i+2)];
+  d+=` C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
+ return d;
+}
+/* stops: {id,label,sub,lines[],done,theme}; opts: {key,skin,finish} */
+function buildMap(stops,opts){
+ const n=stops.length,R=rng(hash(opts.key)),VH=640,M=110;
+ const VW=Math.max(1500,300*(n+1)+2*M);
+ const P=[],idx=[];
+ const anchor=i=>({x:M+(i)*(VW-2*M)/(n+1),y:i===0?VH/2:(i===n+1?VH/2:(i%2?190+R()*60:400+R()*60))});
+ let prev=anchor(0);P.push(prev);idx.push(0);
+ for(let i=1;i<=n+1;i++){const a=anchor(i);
+  for(const t of [1/3,2/3]){const sign=(t<.5?1:-1)*(i%2?1:-1);P.push({x:prev.x+(a.x-prev.x)*t,y:prev.y+(a.y-prev.y)*t+sign*(70+R()*40)})}
+  P.push(a);idx.push(P.length-1);prev=a}
+ const skin=opts.skin;
+ const doneN=stops.findIndex(s=>!s.done);const progress=doneN<0?n:doneN; // stops unlocked in order
+ const unlocked=i=>stops[i].done;
+ const col=i=>BRIGHT[i%BRIGHT.length];
+ // background
+ let bg='';
+ if(skin==='topo'){
+  bg+=`<rect width="${VW}" height="${VH}" fill="#0b0b0c"/>`;
+  const centers=[];const k=Math.round(VW/170);
+  for(let i=0;i<k;i++)centers.push({x:R()*VW,y:R()*VH,r:50+R()*70,s:R()*6});
+  bg+=centers.map(c=>{let near=-1,bd=1e9;stops.forEach((s,i)=>{const p=P[idx[i+1]];const d=Math.hypot(p.x-c.x,p.y-c.y);if(d<bd){bd=d;near=i}});
+   const lit=near>=0&&bd<230&&unlocked(near);const stroke=lit?col(near):'#34353b';
+   let rings='';for(let r=1;r<=5;r++){const pts=[];for(let a=0;a<20;a++){const th=a/20*Math.PI*2;const rr=c.r*r/5*(1+.2*Math.sin(3*th+c.s)+.1*Math.sin(5*th+c.s*2));pts.push({x:c.x+Math.cos(th)*rr*1.5,y:c.y+Math.sin(th)*rr})}rings+=`<path d="${cr(pts,true)}"/>`}
+   return `<g fill="none" stroke="${stroke}" stroke-width="1.2" opacity="${lit?.75:.8}">${rings}</g>`}).join('');
+  bg+=`<g stroke="#1d1d21" stroke-width="1"><line x1="0" y1="${VH*.33}" x2="${VW}" y2="${VH*.3}"/><line x1="0" y1="${VH*.7}" x2="${VW}" y2="${VH*.66}"/></g>`;
+ }else{
+  bg+=`<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#2a2a2e"/></pattern></defs><rect width="${VW}" height="${VH}" fill="#111112"/><rect width="${VW}" height="${VH}" fill="url(#dots)"/>`;
+ }
+ // path segments: segment i ends at stop i (i=0..n-1), segment n ends at finish
+ let lower='',upper='';
+ for(let i=0;i<=n;i++){
+  const d=seg(P,idx[i],idx[i+1]);const lit=i<n?unlocked(i):(n>0&&stops.every(s=>s.done));
+  const th=i<n?stops[i].theme:(stops[n-1]?.theme||skin);const c=i<n?col(i):'#ffb627';
+  if(th==='road'){
+   if(lit)lower+=`<path d="${d}" stroke="#000" stroke-width="44" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${c}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="2.6" stroke-dasharray="12 16" fill="none" class="flow"/>`;
+   else lower+=`<path d="${d}" stroke="${skin==='topo'?'#26262b':'#2c2c30'}" stroke-width="40" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${skin==='topo'?'#3c3c42':'#6a6a70'}" stroke-width="2" stroke-dasharray="12 16" fill="none"/>`;
+  }else{
+   if(lit)upper+=`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>`;
+   else upper+=`<path d="${d}" stroke="${skin==='topo'?'#4a4b52':'#5a5a60'}" stroke-width="2.4" stroke-dasharray="4 8" fill="none" stroke-linecap="round"/>`;
+  }
+ }
+ // stops
+ let marks='';
+ stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=i===progress,c=col(i),th=s.theme;
+  const up=p.y>VH/2;const ly=up?p.y-58:p.y+62;
+  const txt=lit?'#ffffff':(skin==='topo'?'#8a8b91':'#8f8f94');
+  const subc=skin==='topo'?(lit?c:'#6a6b70'):(lit?'#f7c600':'#6e6e73');
+  let mk;
+  if(th==='road')mk=lit?`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${c}" stroke="#141414" stroke-width="4"/><path d="M${p.x-10} ${p.y} l7 7 l13-14" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+   :`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${isNext?'#fff':'#1c1c20'}" stroke="${isNext?'#141414':'#3c3c42'}" stroke-width="4"/>${isNext?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#141414" stroke-width="3"/>`:`<rect x="${p.x-8}" y="${p.y-2}" width="16" height="12" rx="2" fill="none" stroke="#9a9a94" stroke-width="2.4"/><path d="M${p.x-4.5} ${p.y-2} v-4 a4.5 4.5 0 0 1 9 0 v4" fill="none" stroke="#9a9a94" stroke-width="2.4"/>`}`;
+  else mk=lit?`<rect class="mk" x="${p.x-13}" y="${p.y-13}" width="26" height="26" transform="rotate(45 ${p.x} ${p.y})" fill="${c}" filter="url(#glow)"/>`
+   :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?(skin==='topo'?'#e8a93a':'#f7c600'):'#55565c'}" stroke-width="2.5"/>`;
+  const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="${skin==='topo'?'#e8a93a':'#f7c600'}" stroke-width="3" class="pulse"/>`:'';
+  const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
+  const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
+  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit?', done':''}. Open to edit">${ring}${mk}
+  <text x="${p.x}" y="${ly}" text-anchor="middle" font-family="${skin==='topo'?'Fraunces,serif':'Manrope,sans-serif'}" font-weight="${skin==='topo'?700:800}" font-size="21" fill="${txt}">${esc(lab)}</text>
+  <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>
+  <g class="det"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${skin==='topo'?'#16161a':'#1a1a1c'}" stroke="${lit?c:'#34353b'}" stroke-width="1.5"/>
+  ${lines.map((l,j)=>`<text x="${cx+12}" y="${cy+22+j*17}" font-family="Manrope,sans-serif" font-size="12.5" fill="${skin==='topo'?'#cfc9bc':'#d8d8d2'}">${esc(l.length>34?l.slice(0,33)+'…':l)}</text>`).join('')}</g></g>`;});
+ // start & finish
+ const s0=P[0],f=P[P.length-1],all=n>0&&stops.every(s=>s.done);
+ const ink=skin==='topo'?'#ece6d8':'#f3f3ef';
+ let ends=`<text x="${s0.x-26}" y="${s0.y+46}" font-family="Manrope,sans-serif" font-weight="800" font-size="18" fill="${ink}">START</text>`;
+ ends+=skin==='topo'||stops[n-1]?.theme==='topo'
+  ?`<g class="${all?'spark':''}"><path d="M${f.x-34} ${f.y} l34 -20 l34 20 l-34 20z" fill="none" stroke="${all?'#ffb627':'#55565c'}" stroke-width="3" ${all?'filter="url(#glow)"':''}/><path d="M${f.x-34} ${f.y} h68 M${f.x} ${f.y-20} v40" stroke="${all?'#ffb627':'#55565c'}" stroke-width="2"/></g><text x="${f.x}" y="${f.y+52}" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="${all?'#ffb627':'#8a8b91'}">${esc(opts.finish)}</text>`
+  :`<line x1="${f.x}" y1="${f.y+14}" x2="${f.x}" y2="${f.y-40}" stroke="${all?'#f7c600':'#55565c'}" stroke-width="4"/><path d="M${f.x} ${f.y-40} h-30 l8 9 l-8 9 h30z" fill="${all?'#f7c600':'#55565c'}"/><text x="${f.x}" y="${f.y+44}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="18" fill="${all?'#f7c600':'#8f8f94'}">${esc(opts.finish)}</text>`;
+ // traveller
+ const tp=progress===0?P[0]:P[idx[progress]];
+ const trav=(stops[Math.max(0,progress-1)]?.theme||skin)==='road'
+  ?`<g class="bob"><g transform="translate(${tp.x} ${tp.y-44})"><circle cx="0" cy="-10" r="6" fill="${ink}"/><path d="M0 -4 v13 M0 0 l-8 4 M0 0 l8 -3 M0 9 l-6 10 M0 9 l6 9" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g></g>`
+  :`<circle cx="${tp.x}" cy="${tp.y}" r="9" fill="#fff" filter="url(#glow)" class="bob"/>`;
+ return {VW,VH,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${bg}${lower}${upper}${ends}${marks}${n?trav:''}`};
+}
+
+/* zoomable map mount */
+const VB={};
+function mountMap(box,stops,opts,onPick){
+ const {VW,VH,svg}=buildMap(stops,opts);
+ const w=box.clientWidth||900,h=Math.min(600,Math.max(340,w*0.52));
+ let vb=VB[opts.key];
+ const fitW=Math.max(VW,VH*w/h);
+ if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const prog=Math.max(0,stops.findIndex(s=>!s.done));const cx=w<700?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
+ vb.h=vb.w*h/w;VB[opts.key]=vb;
+ box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to edit</span>`;
+ const el=box.querySelector('svg');
+ const clamp=()=>{vb.w=Math.max(Math.max(380,el.clientWidth*0.6),Math.min(fitW,vb.w));vb.h=vb.w*el.clientHeight/el.clientWidth;vb.x=Math.max(-vb.w*0.2,Math.min(VW-vb.w*0.8,vb.x));vb.y=Math.max(-vb.h*0.3,Math.min(VH-vb.h*0.7,vb.y))};
+ const apply=()=>{clamp();el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);el.classList.toggle('zd',(el.clientWidth/vb.w)>=1.05||vb.w<=640)};
+ const zoomAt=(f,cx,cy)=>{const r=el.getBoundingClientRect();const px=vb.x+(cx-r.left)/r.width*vb.w,py=vb.y+(cy-r.top)/r.height*vb.h;vb.w/=f;vb.h/=f;clamp();vb.x=px-(cx-r.left)/r.width*vb.w;vb.y=py-(cy-r.top)/r.height*vb.h;apply()};
+ apply();
+ el.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
+ const pts=new Map();let moved=0,pinch=0;
+ el.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+ el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+  if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}const r=el.getBoundingClientRect();vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;apply()}
+  p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){zoomAt(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2)}pinch=d;moved=99}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;el.classList.remove('drag')};
+ el.addEventListener('pointerup',e=>{const t=e.target.closest('.stop');if(t&&moved<6)onPick(t.dataset.id);up(e)});
+ el.addEventListener('pointercancel',up);
+ el.addEventListener('keydown',e=>{const t=e.target.closest?.('.stop');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onPick(t.dataset.id)}});
+ box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const r=el.getBoundingClientRect();if(b.dataset.z==='fit'){vb.w=fitW;vb.x=0;vb.y=0;apply()}else zoomAt(b.dataset.z==='in'?1.5:1/1.5,r.left+r.width/2,r.top+r.height/2)});
+}
+
+/* ---------- views ---------- */
+let day=today();
+const V={};
+const seg3=(key,val,opts)=>`<div class="seg" role="group" aria-label="Roadmap style">${opts.map(([v,l])=>`<button data-act="${key}" data-t="${v}" aria-pressed="${val===v}">${l}</button>`).join('')}</div>`;
+
+const spanSeg=()=>seg3('span',S.settings.span,[['day','Day'],['week','Week'],['month','Month']]);
+function range(){const d0=pd(day);if(S.settings.span==='week'){const a=new Date(d0);a.setDate(d0.getDate()-((d0.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);return [ymd(a),ymd(b)]}
+ if(S.settings.span==='month')return [ymd(new Date(d0.getFullYear(),d0.getMonth(),1)),ymd(new Date(d0.getFullYear(),d0.getMonth()+1,0))];return [day,day]}
+/* each syllabus point gets a planned date, spread evenly between the previous milestone and its own. Chemistry moves a whole slide deck at a time, so no lesson is split over two days */
+const dayW=(g,d)=>!active(g,d)?0:solo(g,d)?2:1;
+function planPts(g){const out=[];let prev=addDays(g.start,-1);for(const m of sortedMs(g)){const pts=[];const les=[];(m.subs||[]).forEach(s=>lessonsOf(g,s).forEach(l=>{if(l.js.length)les.push(l);l.js.forEach(j=>pts.push({m,s,p:s.pts[j],j,l,n:les.length-1}))}));if(!pts.length){prev=m.date;continue}
+ const a=prev<m.date?prev:addDays(m.date,-7),days=[];let W=0;for(let k=addDays(a,1);k<=m.date;k=addDays(k,1)){const w=dayW(g,k);if(w){W+=w;days.push([k,W])}}
+ pts.forEach((x,i)=>{const t=(x.l.d?(x.n+0.5)/les.length:(i+0.5)/pts.length)*W;const hit=days.find(([,c])=>c>=t);x.date=hit?hit[0]:m.date;out.push(x)});prev=m.date}return out}
+const dayLessons=(g,a,b)=>{const out=[];planPts(g).forEach(x=>{if(!x.l.d||x.date<a||x.date>b)return;let o=out.find(y=>y.l===x.l);if(!o)out.push(o={l:x.l,s:x.s,m:x.m,date:x.date,pts:[]});o.pts.push(x.p)});return out};
+const lessonRows=(g,a,b,wd)=>{const L=dayLessons(g,a,b);return L.length?`<div class="lessons"><b>${a===b?'Lessons for this day':'Lessons this '+S.settings.span}</b>${L.map(o=>{const n=cnt(o.pts);return `<div class="lsn"><span class="code">${n[0]===n[1]?'✓':'·'}</span><span>${wd?`<span class="note">${nice(o.date,{weekday:'short',day:'numeric'})} · </span>`:''}<a href="#syl-${g.id}" data-act="lesson" data-m="${o.m.id}" data-id="${o.s.id}">${esc(o.l.name)}</a><span class="note"> · ${deckLine(o.l.d)}</span></span></div>`}).join('')}</div>`:''};
+/* ---------- review tests: each finished subtopic comes back about a week later, then about a month later, on Sundays ---------- */
+const isReview=d=>{const w=pd(d).getDay();return (w===0&&!freeDay(d))||(w===3&&freeDay(addDays(d,4)))};
+const sunOnOrAfter=d=>{let k=d;for(let i=0;i<15;i++,k=addDays(k,1))if(isReview(k))return k;return k};
+const subDone=s=>s.pts.length&&s.pts.every(p=>p.done)?s.pts.reduce((a,p)=>p.at&&p.at>a?p.at:a,'')||today():null;
+function lastRating(gid,sid){const r=(S.retro[gid]||{})[sid]||{};const ks=Object.keys(r).sort();return ks.length?r[ks[ks.length-1]]:0}
+function testsFor(d){const out=[];PAIR.forEach(gid=>{const g=S.goals.find(x=>x.id===gid);if(!g)return;sortedMs(g).forEach(m=>(m.subs||[]).forEach(s=>{const fin=subDone(s);if(!fin||fin>d)return;
+  const h=(S.tests[s.id]||[]).filter(x=>x.d<=d);const taken=h.find(x=>x.d===d);const prior=h.filter(x=>x.d<d);let passes=0;for(let i=prior.length-1;i>=0&&prior[i].r==='good';i--)passes++;
+  const last=prior.length?prior[prior.length-1].d:fin;const rate=lastRating(gid,s.id);
+  let due=passes===0?sunOnOrAfter(addDays(last,prior.length&&prior[prior.length-1].r==='weak'?3:7)):passes===1?sunOnOrAfter(addDays(last,30)):null;
+  if(!due&&(rate===1||rate===2))due=sunOnOrAfter(addDays(last,7));
+  if(taken||(due&&due<=d))out.push({g,m,s,taken,stage:passes,rate,due})}))});
+ return out.sort((a,b)=>((a.rate||2.5)-(b.rate||2.5))||(a.due<b.due?-1:1))}
+const RCOL=['','#e5534b','#e8a93a','#3ec7a8'];
+function testsCard(d){if(!isReview(d))return '';const ts=testsFor(d);const fut=d>today();
+ return `<div class="card" style="margin-bottom:14px;border-color:var(--acc)"><h2 style="font-size:24px">${pd(d).getDay()===0?'Sunday review tests':'Review tests (moved here: free weekend this week)'}</h2><p class="note" style="margin:4px 0 8px">${pd(d).getDay()===0?'No new points today. ':''}Test yourself on topics you've already covered: close your notes, answer exam-style questions on each one, then mark it. "Shaky" brings it back next week; "Got it" moves it to about a month later.${fut?' This list may grow as you finish more topics.':''}</p>
+ ${ts.length?ts.map(t=>{const r=t.taken&&t.taken.r;return `<div class="row"><span class="dot" style="background:${t.rate?RCOL[t.rate]:t.g.color}"></span><div style="flex:1"><button class="btn ghost sm" style="border:0;padding:0;min-height:0;font-weight:700;text-align:left" data-act="ropen2" data-g="${t.g.id}" data-id="${t.s.id}">${esc(t.s.c)} ${esc(t.s.t)}</button><div class="note">${esc(t.g.title)} · ${t.stage===0?'1-week check':'1-month check'} · ${t.s.pts.length} points${(D=>D?' · Asai practice: '+D.map((d,i)=>(deckNo(D,i)+' slides '+(d[2]+1)+' to '+(d[3]-1)+', answers '+d[3]+' to '+d[4]).trim()).join('; '):'')(decksOf(t.g,t.s))}${t.rate?' · last rated '+RLBL[t.rate].toLowerCase():''}</div></div>
+  ${fut?'<span class="note">Coming up</span>':`<button class="btn sm${r==='good'?'':' ghost'}" data-act="test" data-r="good" data-id="${t.s.id}" aria-pressed="${r==='good'}">${r==='good'?tick:''} Got it</button><button class="btn sm${r==='weak'?'':' ghost'}" style="${r==='weak'?'background:#e5534b;color:#fff':''}" data-act="test" data-r="weak" data-id="${t.s.id}" aria-pressed="${r==='weak'}">Shaky</button>`}</div>`}).join(''):'<p class="note">Nothing to test yet. Topics show up here a week after you tick off every point in them.</p>'}</div>`}
+function inRange(g,a,b){const pts=planPts(g).filter(x=>x.date>=a&&x.date<=b);const due=sortedMs(g).filter(m=>m.date>=a&&m.date<=b);
+ const late=planPts(g).filter(x=>x.date<a&&!x.p.done);const days=Math.max(0,dayDiff(a>g.start?a:g.start,b<g.end?b:g.end)+1);return {pts,due,late,hrs:(()=>{let m=0;for(let k=a;k<=b;k=addDays(k,1))m+=baseMin(g,k);return Math.round(m/6)/10})()}}
+V.span=()=>{
+ const [a,b]=range(),sp=S.settings.span;const gs=S.goals.filter(g=>g.start<=b&&g.end>=a).sort((x,y)=>x.start<y.start?-1:1);
+ const lbl=sp==='week'?`${nice(a,{weekday:'short',day:'numeric',month:'short'})} to ${nice(b,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}`:pd(a).toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const info=gs.map(g=>[g,inRange(g,a,b)]);const tp=info.reduce((s,[,r])=>s+r.pts.length,0),th=info.reduce((s,[,r])=>s+r.hrs,0);
+ const head=`<div class="title"><div><h1>${sp==='week'?"This week's journey":"This month's journey"}</h1><div class="sub">${lbl}${gs.length?` · ${gs.length} goal${gs.length>1?'s':''}${tp?` · ${tp} syllabus points`:''} · about ${Math.round(th)}h`:''}</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost sm" data-act="day" data-n="-1" aria-label="Previous ${sp}">‹</button><button class="btn ghost sm" data-act="today">${sp==='week'?'This week':'This month'}</button><button class="btn ghost sm" data-act="day" data-n="1" aria-label="Next ${sp}">›</button>${spanSeg()}${seg3('home',S.settings.home,[['mixed','Mixed'],['topo','Topo'],['road','Road']])}</div></div>`;
+ if(!gs.length){const up=S.goals.map(g=>g.start).filter(d=>d>b).sort()[0];return head+`<div class="card empty"><h2 style="font-size:30px">Nothing planned for this ${sp}</h2>${up?`<p class="note">Your next goal starts on ${nice(up,{weekday:'long',day:'numeric',month:'long'})}.</p><button class="btn" data-act="goto" data-d="${up}">Show that ${sp}</button>`:''}</div>`}
+ return head+`<div class="mapbox" id="map"></div>${foldersHTML()}${sp==='month'?`<div class="card" style="margin-top:16px"><h2 style="font-size:24px">Month at a glance</h2>${monthGrid(a,b)}</div>`:''}
+ ${sp==='week'?(()=>{let rd=null;for(let k=a;k<=b;k=addDays(k,1))if(isReview(k))rd=k;return rd&&testsFor(rd).length?`<h2 class="cat">Review tests · ${nice(rd,{weekday:'long',day:'numeric',month:'short'})}</h2>${testsCard(rd)}`:''})():''}
+ <h2 class="cat">The plan for this ${sp}</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">${info.map(([g,r])=>{const all=sortedMs(g);const c0=cnt(r.pts.map(x=>x.p));
+  return `<div class="card"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${g.color}"></span><a href="#goal-${g.id}" style="font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;flex:1">${esc(g.title)}</a><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>
+  <div class="note" style="margin:4px 0 6px">About ${r.hrs}h${r.pts.length?` · ${c0[0]} of ${c0[1]} points covered`:''}${r.late.length?` · ${r.late.length} earlier point${r.late.length>1?'s':''} still open`:''}</div>
+  ${r.due.length?r.due.map(m=>`<div class="row"><button class="box${m.done?' on':''}" data-act="mtick2" data-g="${g.id}" data-id="${m.id}" aria-pressed="${m.done}" aria-label="Milestone done: ${esc(m.text)}" style="${m.done?`background:${BRIGHT[all.indexOf(m)%8]};border-color:${BRIGHT[all.indexOf(m)%8]}`:''}">${m.done?tick:''}</button><div style="flex:1"><b>${esc(m.text)}</b><div class="note">Milestone due ${nice(m.date,{weekday:'short',day:'numeric',month:'short'})}</div></div></div>`).join(''):(r.pts.length?'':'<p class="note">No milestone due. Keep chipping away.</p>')}
+  ${lessonRows(g,a,b,true)}
+  ${r.pts.length?(()=>{const shown=r.pts.slice(0,sp==='week'?12:8);return `<div style="margin-top:6px">${shown.map(x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]).replace('<span class="ptxt">',`<span class="ptxt"><span class="note">${nice(x.date,{weekday:'short',day:'numeric'})} · </span>`)).join('')}${r.pts.length>shown.length?`<p class="note">and ${r.pts.length-shown.length} more on <a href="#goal-${g.id}" style="color:var(--acc)">the goal's page</a></p>`:''}</div>`})():''}
+  </div>`}).join('')}</div>`;
+};
+function monthGrid(a,b){const first=pd(a),lead=(first.getDay()+6)%7,n=dayDiff(a,b)+1;let c='';
+ for(let i=0;i<lead;i++)c+='<span></span>';
+ for(let i=0;i<n;i++){const k=addDays(a,i);const act=S.goals.filter(g=>active(g,k));const due=S.goals.flatMap(g=>g.ms.filter(m=>m.date===k).map(m=>[g,m]));const dn=(S.dlog[k]||[]).length;
+  c+=`<button data-act="jump2" data-d="${k}" title="${esc(due.map(([g,m])=>g.title+': '+m.text).join('\n'))}" style="border:1px solid ${k===today()?'var(--acc)':'var(--line)'};border-radius:10px;padding:6px 4px;background:var(--card2);color:var(--ink);text-align:left;min-height:64px;display:flex;flex-direction:column;gap:3px"><span style="font-family:Fraunces,serif;font-size:17px">${pd(k).getDate()}</span><span style="display:flex;gap:3px;flex-wrap:wrap">${act.map(g=>`<i style="width:7px;height:7px;border-radius:50%;background:${g.color};opacity:${(S.dlog[k]||[]).includes(g.id)?1:.45}"></i>`).join('')}</span>${due.length?`<span style="font-size:11px;color:var(--acc);font-weight:800;line-height:1.2">${due.length} due</span>`:''}${freeDay(k)?'<span style="font-size:11px;color:#3ec7a8;font-weight:800;line-height:1.2">Free</span>':pairOn(k)?`<span style="font-size:11px;color:var(--mute);font-weight:700;line-height:1.2">${({math:'Maths',chem:'Chem',both:'Both',test:'Tests'})[focusOf(k)]}${isReview(k)&&testsFor(k).length?' · '+testsFor(k).length+' tests':''}</span>`:''}</button>`}
+ return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="note" style="text-align:center">${d}</span>`).join('')}${c}</div><p class="note">Dots are goals running that day (bright once ticked). Tap a day to open it.</p>`}
+/* ---------- folders under the roadmap ---------- */
+const ABOUT={gchem:'Cambridge IGCSE: the full syllabus, then past papers',gmath:'Cambridge A Level: the full syllabus, then past papers',gcc:'Anthropic Academy courses'};
+const aboutOf=g=>g.about??ABOUT[g.id]??(g.cat||'On its own');
+/* one list for the sidebar and the cards: grouped by category, A to Z, ungrouped last */
+function folderGroups(){const cats={};S.goals.forEach(g=>{(cats[g.cat||'']??=[]).push(g)});return Object.keys(cats).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).map(c=>[c,cats[c]])}
+const foldersHTML=()=>`<div class="fhead"><div><h2>My folders</h2><div class="sub">Open a folder to see its roadmap, checklist and milestones.</div></div><button class="btn" data-act="fnew">New folder</button></div><div class="fdesk">${folderGroups().flatMap(([,l])=>l).map(g=>{const c=cnt(gPts(g)),left=g.ms.filter(m=>!m.done).length,m=nextMs(g);return `<div class="fdw"><a class="fd" href="#goal-${g.id}" style="--c:${g.color}"><b>${esc(g.title)}</b><span class="ab">${esc(aboutOf(g))}</span><span class="ct">${left} milestone${left===1?'':'s'} to go${c[1]?` · ${c[0]} of ${c[1]} points covered`:''}${holds(g.id)?'<br>'+holds(g.id)+' inside':''}${m?`<br>Next due: ${esc(m.text)} (${nice(m.date)})`:'<br>All done'}</span></a><button class="fe" data-act="fedit" data-id="${g.id}" aria-label="Edit folder ${esc(g.title)}">${pencil}</button></div>`}).join('')}</div>${looseHTML()}`;
+const groupList=()=>`<datalist id="fgroups">${folderGroups().filter(([c])=>c).map(([c])=>`<option value="${esc(c)}">`).join('')}</datalist>`;
+const pencil='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/></svg>';
+const swatches=(c,act)=>`<div class="sw">${GCOL.map((x,i)=>`<button type="button" data-act="${act}" data-c="${x}" aria-label="Colour ${i+1}" aria-pressed="${x===c}" style="background:${x}"></button>`).join('')}</div>`;
+let nf=null,ftoast;
+const keepPlace=()=>{const y=scrollY;route();scrollTo(0,y)};
+function folderPanel(close){
+ if(sel.type==='fnew')return `${close}<h2 style="font-size:28px;margin:4px 0 6px">New folder</h2><form data-form="fnew">
+  <div class="prow"><label for="nf-t">Name</label><input class="inp" id="nf-t" name="t" value="${esc(nf.t)}" data-nf="t" autocomplete="off"></div><div class="prow"><label for="nf-a">Short description</label><input class="inp" id="nf-a" name="a" value="${esc(nf.a)}" data-nf="a" autocomplete="off"></div><div class="prow"><label for="nf-g">Group</label><input class="inp" id="nf-g" data-nf="g" value="${esc(nf.g)}" list="fgroups" placeholder="On its own" autocomplete="off">${groupList()}</div><div class="prow"><label>Colour</label>${swatches(nf.c,'nfcol')}</div>
+  <div class="prow"><label for="nf-s">Start</label><input class="inp" type="date" id="nf-s" data-nf="s" value="${nf.s}"></div><div class="prow"><label for="nf-e">Finish by</label><input class="inp" type="date" id="nf-e" data-nf="e" value="${nf.e}"></div>
+  <div class="prow"><label for="nf-h">Hours a week</label><input class="inp" type="number" min="1" max="80" id="nf-h" data-nf="h" value="${nf.h}"></div><p class="note" id="nf-err" role="alert"></p><button class="btn">Create folder</button></form>`;
+ const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;
+ if(sel.sure)return `${close}<h2 style="font-size:28px;margin:4px 0 10px">Delete ${esc(g.title)}?</h2><p>This removes the folder with its roadmap, dates and ticks${hasSyl(g)?', including its checklist and Friday ratings':''}${holds(g.id)?`, and what's inside: ${holds(g.id).replace(' · ',' and ')}`:''}. You can undo it straight after.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="fdelyes">Delete folder</button><button class="btn ghost" data-act="fdelno">Keep it</button></div>`;
+ return `${close}<h2 style="font-size:28px;margin:4px 0 6px">Edit folder</h2><div class="prow"><label for="fo-t">Name</label><input class="inp" id="fo-t" data-fo="title" value="${esc(g.title)}"></div><div class="prow"><label for="fo-a">Short description</label><input class="inp" id="fo-a" data-fo="about" value="${esc(aboutOf(g))}"></div><div class="prow"><label for="fo-g">Group</label><input class="inp" id="fo-g" data-fo="cat" value="${esc(g.cat)}" list="fgroups" placeholder="On its own" autocomplete="off">${groupList()}</div><div class="prow"><label>Colour</label>${swatches(g.color,'fcol')}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn ghost sm" data-act="fmore">Dates and hours</button><button class="btn ghost sm" data-act="fdel">Delete folder</button></div>`}
+let tUndo=null,tDone=null;
+function endToast(){clearTimeout(ftoast);$('#toast')?.remove();const f=tDone;tUndo=tDone=null;f?.()}
+function toast(t,undo,done){endToast();tUndo=undo;tDone=done;const d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.innerHTML=`<span>${esc(t)}</span><button data-act="fundo">Undo</button>`;document.body.append(d);ftoast=setTimeout(endToast,20000)}
+function folderAct(a,id,b){
+ if((a==='fedit'||a==='fnew')&&sideOpen&&!wideScreen())act($('.menu'));
+ if(a==='fedit')openPanel({type:'folder',gid:id});
+ if(a==='fnew'){nf={t:'',a:'',g:'',c:GCOL[S.goals.length%GCOL.length],s:today(),e:'2027-12-31',h:3};if(nf.e<nf.s)nf.e=addDays(nf.s,90);openPanel({type:'fnew'});$('#nf-t').focus()}
+ if(a==='nfcol'){nf.c=b.dataset.c;$('#panel').innerHTML=panelHTML()}
+ if(a==='fcol'){S.goals.find(x=>x.id===sel.gid).color=b.dataset.c;edited();$('#panel').innerHTML=panelHTML();keepPlace()}
+ if(a==='fmore')openPanel({type:'goal',gid:sel.gid});
+ if(a==='fdel'||a==='fdelno'){sel.sure=a==='fdel';$('#panel').innerHTML=panelHTML()}
+ if(a==='fdelyes'){const i=S.goals.findIndex(x=>x.id===sel.gid),g=S.goals[i],gone=curId&&rootOf(curId)===g.id,o=takeFolder(g.id);S.goals.splice(i,1);edited();closePanel();if(gone)location.hash='home';else keepPlace();toast(g.title+' deleted',()=>{S.goals.splice(i,0,g);o.back()},()=>o.done())}
+ if(a==='fundo'&&tUndo){const u=tUndo;tDone=null;endToast();u();save();keepPlace()}
+}
+function newFolder(){const err=t=>{$('#nf-err').textContent=t};if(!nf.t.trim())return err('Give the folder a name first.');if(!nf.s||!nf.e||nf.e<nf.s)return err('The finish date needs to be after the start date.');
+ S.goals.push({id:'g'+uid(),title:nf.t.trim(),cat:nf.g.trim(),about:nf.a.trim(),start:nf.s,end:nf.e,hours:Math.max(1,Math.min(80,parseInt(nf.h)||3)),theme:'topo',color:nf.c,ms:spread(nf.s,nf.e,['Get started','Halfway','Finish line'])});edited();closePanel();keepPlace()}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.nf)nf[t.dataset.nf]=t.value;if(t.dataset.fo&&(t.dataset.fo!=='title'||t.value.trim())){S.goals.find(x=>x.id===sel.gid)[t.dataset.fo]=t.value;edited();keepPlace()}
+ if(t.dataset.pg){clearTimeout(ftoast2);ftoast2=setTimeout(keepPlace,400)}});
+let ftoast2;
+/* ---------- sidebar folds away on computers ---------- */
+const wideScreen=()=>matchMedia('(min-width:901px)').matches;
+function applySide(){document.body.classList.toggle('noside',!!S.settings.noside);const m=document.querySelector('.menu');m.setAttribute('aria-expanded',wideScreen()?!S.settings.noside:sideOpen)}
+/* ---------- folders sidebar ---------- */
+const FOPEN=new Set();let sideOpen=false;
+const folderIcon=c=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2h8.4A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="${c}" opacity=".9"/></svg>`;
+function sideHTML(){
+ const here=location.hash.slice(1);const cg=curId;if(cg)FOPEN.add(rootOf(cg));
+ const link=(h,t)=>`<a href="#${h}"${here===h?' aria-current="page"':''}>${t}</a>`;
+ return `<div class="sidehide"><button class="btn ghost sm" data-act="side">‹ Hide</button></div><nav aria-label="Pages"><a href="#home" data-v="home">Today</a><a href="#goals" data-v="goals">All goals</a><a href="#year" data-v="year">Year</a><a href="#habits" data-v="habits">Habits</a><a href="#vision" data-v="vision">Vision board</a><a href="#calendar" data-v="calendar">Calendar</a></nav>
+ ${folderGroups().map(([c,list])=>`<h3>${c?esc(c):'On their own'}</h3>${list.map(g=>{const sy=hasSyl(g);const pc=sy?pct(cnt(gPts(g)))+'%':sortedMs(g).filter(m=>m.done).length+'/'+g.ms.length;
+  return `<div class="fold${FOPEN.has(g.id)?' open':''}"><button data-act="fold" data-id="${g.id}" aria-expanded="${FOPEN.has(g.id)}">${folderIcon(g.color)}<span style="flex:1">${esc(g.title)}</span><span class="pc">${pc}</span><span class="chev" aria-hidden="true">›</span></button>
+  <div class="kids">${link('goal-'+g.id,'Roadmap')}${sy?link('syl-'+g.id,'Checklist')+link('retro-'+g.id, 'Retrospective'):''}${sideSubs(g.id,here)}<button class="kidbtn" data-act="subnew" data-id="${g.id}">+ Folder inside</button><button class="kidbtn" data-act="fedit" data-id="${g.id}">Edit folder</button></div></div>`}).join('')}`).join('')}
+ <h3>New</h3><button class="kidbtn new" data-act="fnew">+ New folder</button><nav><a href="#add">+ Add a goal</a></nav>`;
+}
+/* ---------- syllabus checklist page ---------- */
+V.syl=id=>{const g=S.goals.find(x=>x.id===id);if(!g||!hasSyl(g))return V.goal(id);const c=cnt(gPts(g)),np=nextPt(g),ms=sortedMs(g);
+ return `<div class="title"><div><a href="#goal-${g.id}" class="note" style="text-decoration:none">← ${esc(g.title)} roadmap</a><h1 style="margin-top:4px">Checklist</h1><div class="sub">${esc(g.title)} · ${c[0]} of ${c[1]} points covered · ${pct(c)}%${np?' · next: '+esc(np.code):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost sm" data-act="sylall" data-o="1">Expand all</button><button class="btn ghost sm" data-act="sylall" data-o="0">Collapse all</button><a class="btn sm" href="#retro-${g.id}">Retrospective</a></div></div>
+ <div class="card" id="sylcard"><div class="bar" style="margin:4px 0 10px"><i style="width:${pct(c)}%;background:${g.color}"></i></div>${sylHTML(g,ms)}</div>`};
+/* ---------- retrospective: rate each topic every Friday ---------- */
+const RW={};
+function fridays(g){const out=[];let d=pd(g.start);d.setDate(d.getDate()+((5-d.getDay()+7)%7));while(ymd(d)<=g.end){out.push(ymd(d));d.setDate(d.getDate()+7)}return out}
+const thisFri=()=>{const d=pd(today());d.setDate(d.getDate()+((5-d.getDay()+7)%7));return ymd(d)};
+function retroRows(g,mode){const rows=[];sortedMs(g).filter(m=>m.subs&&m.subs.length).forEach(m=>{const kids=[];m.subs.forEach(s=>{if(mode==='pts')s.pts.forEach((p,j)=>kids.push({id:p.id,code:s.c+'.'+(j+1),t:p.t,pt:true,s}));else kids.push({id:s.id,code:s.c,t:s.t,s})});rows.push({m,kids})});return rows}
+function findRow(g,rid){for(const m of g.ms)for(const s of m.subs||[]){if(s.id===rid)return {m,s};const j=s.pts.findIndex(p=>p.id===rid);if(j>=0)return {m,s,p:s.pts[j],j}}return null}
+const RLBL=['Not rated','Need to learn','Partly','Confident'],RSYM=['','!','~','✓'];
+V.retro=id=>{const g=S.goals.find(x=>x.id===id);if(!g||!hasSyl(g))return V.goal(id);
+ const R=S.retro[g.id]??={};const mode=S.settings.retroMode||'subs';const W=fridays(g),tf=thisFri();
+ let si=W.indexOf(RW[g.id+'sel']||'');if(si<0){si=W.findIndex(d=>d>=tf);if(si<0)si=W.length-1}const sel=W[si];
+ let off=RW[g.id];if(off==null)off=Math.max(0,Math.min(W.length-6,si-2));off=Math.max(0,Math.min(Math.max(0,W.length-6),off));RW[g.id]=off;const cols=W.slice(off,off+6);
+ const rows=retroRows(g,mode),all=rows.flatMap(r=>r.kids);
+ const tally=d=>{const t=[0,0,0,0];all.forEach(k=>t[(R[k.id]||{})[d]||0]++);return t};const now=tally(sel),prev=si>0?tally(W[si-1]):null;
+ const delta=i=>prev?(now[i]-prev[i]>0?'+':'')+(now[i]-prev[i])+' since last Friday':'first week';
+ const stat=(lab,col,i)=>`<div class="card stat"><span class="note" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col};margin-right:6px"></i>${lab}</span><b>${now[i]}</b><span class="note">${delta(i)}</span></div>`;
+ return `<div class="title"><div><a href="#goal-${g.id}" class="note" style="text-decoration:none">← ${esc(g.title)} roadmap</a><h1 style="margin-top:4px">How your topics moved, week by week</h1><div class="sub">${esc(g.title)} · every Friday, rate each ${mode==='pts'?'point':'subtopic'}: tap a square to change its colour</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${seg3('rmode',mode,[['subs','Subtopics'],['pts','Points']])}<a class="btn ghost sm" href="#syl-${g.id}">Checklist</a></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:14px"><div class="card stat"><span class="note" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px">Week</span><b style="font-size:26px">${nice(sel,{weekday:'short',day:'numeric',month:'short'})}</b><span class="note">${all.length-now[0]} of ${all.length} rated</span></div>${stat('Confident','#3ec7a8',3)}${stat('Partly','#e8a93a',2)}${stat('Need to learn','#e5534b',1)}</div>
+ <div class="card"><div class="legend"><span><i style="background:#e5534b"></i>Not understood, need to learn</span><span><i style="background:#e8a93a"></i>Partly: can attempt, not confident</span><span><i style="background:#3ec7a8"></i>Confident: can answer exam questions</span><span><i style="border:1px dashed var(--line)"></i>Coming up</span></div>
+ <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button class="btn ghost sm" data-act="rshift" data-n="-1" aria-label="Earlier weeks"${off<=0?' disabled':''}>‹</button><span class="note">${nice(cols[0],{day:'numeric',month:'short'})} to ${nice(cols[cols.length-1],{day:'numeric',month:'short'})}</span><button class="btn ghost sm" data-act="rshift" data-n="1" aria-label="Later weeks"${off+6>=W.length?' disabled':''}>›</button></div>
+ <div class="scroll"><table class="rt"><thead><tr><th>Chapter</th><th>${mode==='pts'?'Point':'Topic'}</th>${cols.map(d=>`<th class="wk${d===sel?' sel':''}"><button data-act="rsel" data-d="${d}">${pd(d).toLocaleDateString(undefined,{weekday:'short'})}<br>${nice(d,{day:'numeric',month:'short'})}</button></th>`).join('')}</tr></thead><tbody>
+ ${rows.map(r=>r.kids.map((k,i)=>`<tr class="${k.pt?'rtrow-pt':''}">${i===0?`<td class="ch" rowspan="${r.kids.length}">${esc(r.m.text)}</td>`:''}<td class="tp"><button data-act="ropen" data-id="${k.id}"><span class="code">${esc(k.code)}</span><span>${esc(k.t.length>80?k.t.slice(0,78)+'…':k.t)}</span></button></td>${cols.map(d=>{const v=(R[k.id]||{})[d]||0,fut=d>tf;return `<td><button class="cell r${v}${d===sel?' selc':''}${fut?' fut':''}" data-act="rate" data-id="${k.id}" data-d="${d}" ${fut?'disabled':''} aria-label="${esc(k.code)} on ${d}: ${RLBL[v]}">${RSYM[v]}</button></td>`}).join('')}</tr>`).join('')).join('')}
+ </tbody></table></div></div>`};
+V.home=()=>{
+ if(S.settings.span!=='day')return V.span();
+ const act=S.goals.filter(g=>active(g,day));const done=S.dlog[day]||[];
+ const first=S.goals.map(g=>g.start).sort()[0];
+ const total=act.reduce((a,g)=>a+dmins(g,day),0);
+ return `<div class="title"><div><h1>Today's journey</h1><div class="sub">${pd(day).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${act.length?' · '+done.filter(id=>act.some(g=>g.id===id)).length+' of '+act.length+' stops · about '+fmtMin(total):''}</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost sm" data-act="day" data-n="-1" aria-label="Previous day">‹</button><button class="btn ghost sm" data-act="today">Today</button><button class="btn ghost sm" data-act="day" data-n="1" aria-label="Next day">›</button>${spanSeg()}${seg3('home',S.settings.home,[['mixed','Mixed'],['topo','Topo'],['road','Road']])}</div></div>
+ ${pairOn(day)&&!freeDay(day)?`<p class="note" style="margin:0 0 10px">${({math:'Maths day: Maths only, double time.',chem:'Chemistry day: Chemistry only, double time.',both:'Both subjects today.',test:'Sunday: review tests on Chemistry and Maths topics you have covered.'})[focusOf(day)]}${isReview(day)&&pd(day).getDay()===3?' Plus this week\'s review tests, because the weekend is free.':''}</p>`:''}
+ ${isReview(day)&&(pairOn(day)||testsFor(day).length)?testsCard(day):''}
+ ${day===today()&&S.replanLog.length?`<div class="card" style="margin-bottom:14px;border-color:var(--acc)"><h2 style="font-size:22px">Your plan was adjusted</h2>${S.replanLog.map(l=>`<div class="row" style="border-top-color:var(--line)"><span class="dot" style="background:${l.risk||l.type==='late'?'#ff7a59':'var(--acc)'}"></span><span style="flex:1">${esc(l.text)}</span>${l.type==='late'||l.risk?`<button class="btn sm" data-act="extend" data-id="${l.gid}">Add 4 weeks</button>`:''}</div>`).join('')}<button class="btn ghost sm" data-act="dismiss" style="margin-top:8px">Got it</button></div>`:''}
+ ${S.settings.starter?'<p class="note">These are sample goals. Swap in your own under Goals, and this page builds itself from them.</p>':''}
+ ${freeDay(day)?`<div class="card empty" style="margin-bottom:14px"><h2 style="font-size:30px">Free weekend</h2><p class="note">Nothing planned today or ${pd(day).getDay()===6?'tomorrow':'yesterday'}. Rest, see people, do something fun. Your next free weekend is in two weeks.</p></div>`:''}
+ ${act.length?'<div class="mapbox" id="map"></div>':freeDay(day)?'':`<div class="card empty"><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
+ ${(()=>{const up=S.goals.filter(g=>g.start>day).sort((a,b)=>a.start<b.start?-1:1);return up.length?`<div class="card" style="margin-top:14px"><h2 style="font-size:26px">Coming up</h2>${up.map(g=>{const np=nextPt(g),m=nextMs(g),c=hasSyl(g)?cnt(gPts(g)):null;return `<div class="row"><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">Starts ${nice(g.start,{weekday:'short',day:'numeric',month:'short'})} · ${rel(g.start)} · ${g.hours}h a week${c?` · ${c[1]} points`:''}<br>First up: ${esc(np?np.code+' '+np.p.t:(m?m.text:'Get started'))}</div></div><a class="btn ghost sm" href="#goal-${g.id}">Open</a></div>`}).join('')}</div>`:''})()}`}
+ ${foldersHTML()}
+ ${act.length?`<div class="two"><div class="card"><h2 style="font-size:26px">Stops</h2>${act.map(g=>{const on=done.includes(g.id),m=nextMs(g);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}" aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${esc(m?m.text:'Keep going')} · ${fmtMin(dmins(g,day))}${(()=>{const np=m&&nextPt(g,m);return np?`<br>Next point ${esc(np.code)}: ${esc(np.p.t.length>90?np.p.t.slice(0,88)+'…':np.p.t)}${np.sl?` <b>(${np.sl[0].toLowerCase()==='s'?np.sl.toLowerCase():np.sl})</b>`:''}`:''})()}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>`}).join('')}</div>
+ <div class="card"><h2 style="font-size:26px">This week</h2>${week()}</div></div>`:''}`;
+};
+function week(){
+ const d0=pd(day),mon=new Date(d0);mon.setDate(d0.getDate()-((d0.getDay()+6)%7));
+ return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center">${[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=ymd(d);const a=S.goals.filter(g=>active(g,k)).length;const dn=(S.dlog[k]||[]).length;const p=a?dn/a:0;return `<button data-act="jump" data-d="${k}" style="border:1px solid var(--line);border-radius:10px;padding:6px 0;background:${k===day?'var(--acc)':'var(--card2)'};color:${k===day?'var(--accink)':'var(--ink)'}"><div style="font-size:12px">${d.toLocaleDateString(undefined,{weekday:'short'})}</div><div style="font-family:Fraunces,serif;font-size:20px">${d.getDate()}</div><div style="height:5px;margin:2px 6px;border-radius:3px;background:var(--line)"><div style="height:100%;width:${Math.round(p*100)}%;background:${BRIGHT[i%8]};border-radius:3px"></div></div></button>`}).join('')}</div>`;
+}
+V.goals=()=>{
+ const cats={};S.goals.forEach(g=>{(cats[g.cat||'']??=[]).push(g)});
+ const order=Object.keys(cats).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b));
+ return `<div class="title"><div><h1>Goals</h1><div class="sub">Every goal is its own journey</div></div><a class="btn" href="#add">+ Add a goal</a></div>
+ ${order.map(c=>`<h2 class="cat">${c?esc(c):'On their own'}</h2><div class="grid">${cats[c].map(g=>{const ms=sortedMs(g);const dn=ms.filter(m=>m.done).length;return `<a class="card gcard" href="#goal-${g.id}"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${g.color}"></span><span style="font-family:Fraunces,serif;font-size:24px;font-weight:700">${esc(g.title)}</span></div><span class="note">${nice(g.start)} → ${nice(g.end,{day:'numeric',month:'short',year:'numeric'})} · ${g.hours}h a week · ${g.theme==='road'?'Road':'Topo'}</span><div class="bar">${ms.map((m,i)=>`<i style="flex:1;background:${m.done?BRIGHT[i%8]:'transparent'};${i?'border-left:2px solid var(--card)':''}"></i>`).join('')}</div><span class="note">${dn} of ${ms.length} unlocked${hasSyl(g)?(()=>{const c=cnt(gPts(g));return ` · ${c[0]} of ${c[1]} syllabus points (${pct(c)}%)`})():''}</span></a>`}).join('')}</div>`).join('')}
+ <div class="card" id="add" style="margin-top:28px"><h2 style="font-size:28px;margin-bottom:12px">Add a goal</h2>
+ <form class="add" data-form="goal">
+ <label class="wide">Goal<input class="inp" id="f-title" name="gtitle" placeholder="e.g. Learn to drive"></label>
+ <label>Category<input class="inp" id="f-cat" name="cat" list="cats" placeholder="Leave empty if it stands alone"></label>
+ <label>Start<input class="inp" id="f-start" name="start" type="date" value="2027-01-01"></label>
+ <label>Finish by<input class="inp" id="f-end" name="end" type="date" value="2027-06-30"></label>
+ <label>Hours a week<input class="inp" id="f-hours" name="hours" type="number" min="1" max="80" step="1" value="5"></label>
+ <label>Style<select class="inp" id="f-theme" name="theme"><option value="topo">Topo</option><option value="road">Road</option></select></label>
+ <label class="wide">Milestones, one per line. I'll space out the dates, and you can change them on the map.<textarea class="inp" id="f-ms" name="ms" placeholder="Pass the theory test&#10;First 10 lessons&#10;Pass the driving test"></textarea></label>
+ <p class="note wide" id="f-err" aria-live="polite" style="margin:0;color:#ff7a59"></p>
+ <div class="wide"><button class="btn">Add goal and draw its map</button></div></form>
+ <datalist id="cats">${order.filter(Boolean).map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+ <div class="card" style="margin-top:16px"><h2 style="font-size:22px">Backup</h2><p class="note">${mode==='db'?'Your planner syncs to your account. ':'Your planner saves in this browser. '}Copy a backup if you want a spare.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="export">Copy backup</button><button class="btn ghost sm" data-act="import">Restore a backup</button></div><textarea class="inp" id="bk" style="margin-top:10px;display:none" aria-label="Backup text"></textarea><p class="note" id="bkmsg" aria-live="polite"></p></div>`;
+};
+V.goal=id=>{
+ const g=S.goals.find(x=>x.id===id);if(!g)return '<div class="empty"><h2>That goal is gone</h2><a class="btn" href="#goals">Back to goals</a></div>';
+ const ms=sortedMs(g),dn=ms.filter(m=>m.done).length;
+ return `<div class="title"><div><a href="#goals" class="note" style="text-decoration:none">← All goals</a><h1 style="margin-top:4px">${esc(g.title)}</h1><div class="sub">${nice(g.start,{day:'numeric',month:'long'})} → ${nice(g.end,{day:'numeric',month:'long',year:'numeric'})} · ${dn} of ${ms.length} unlocked · ${g.hours}h a week</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${seg3('gtheme',g.theme,[['topo','Topo'],['road','Road']])}<button class="btn ghost sm" data-act="editgoal">Edit goal</button><button class="btn sm" data-act="addms">+ Milestone</button></div></div>
+ <div class="mapbox" id="map"></div>
+ ${insideHTML(g.id)}
+ ${hasSyl(g)?(()=>{const c=cnt(gPts(g)),np=nextPt(g);return `<div class="card" style="margin-top:16px" id="sylcard"><div class="sylhead"><div><h2 style="font-size:24px">Syllabus</h2><div class="note">${c[0]} of ${c[1]} points covered · ${pct(c)}%${np?` · next: ${esc(np.code)}`:' · all covered'}</div></div><div style="display:flex;gap:6px"><button class="btn ghost sm" data-act="sylall" data-o="1">Expand all</button><button class="btn ghost sm" data-act="sylall" data-o="0">Collapse all</button></div></div><div class="bar" style="margin:10px 0 6px"><i style="width:${pct(c)}%;background:${g.color}"></i></div><p class="note" style="margin:0 0 6px">Tap a topic to open its subtopics, then a subtopic to see every point. Tick each point when you've covered it.</p>${sylHTML(g,ms)}</div>`})():''}
+ <div class="card" style="margin-top:16px"><h2 style="font-size:24px">Milestones</h2>${ms.map((m,i)=>`<div class="row"><button class="box${m.done?' on':''}" style="${m.done?`background:${BRIGHT[i%8]};border-color:${BRIGHT[i%8]}`:''}" data-act="mtick" data-id="${m.id}" aria-pressed="${m.done}" aria-label="Done: ${esc(m.text)}">${m.done?tick:''}</button><div style="flex:1"><b>${esc(m.text)}</b><div class="note">${nice(m.date,{day:'numeric',month:'long'})} · ${rel(m.date)}${m.subs&&m.subs.length?' · '+cnt(msPts(m)).join('/')+' points':''}${m.steps.length?' · '+m.steps.filter(s=>s.done).length+'/'+m.steps.length+' steps':''}</div></div><button class="btn ghost sm" data-act="openms" data-id="${m.id}">Edit</button></div>`).join('')}</div>`;
+};
+V.year=()=>{
+ const yr=2027,gs=[...S.goals].sort((a,b)=>a.start<b.start?-1:1);
+ const pos=s=>{const a=new Date(yr,0,1),b=new Date(yr+1,0,1);return Math.max(0,Math.min(100,(pd(s)-a)/(b-a)*100))};
+ const tp=pos(today());
+ return `<div class="title"><div><h1>The year</h1><div class="sub">Every goal across 2027. Bright means unlocked.</div></div></div>
+ <div class="card"><div class="lane" style="border-top:0"><span></span><div class="months">${'JFMAMJJASOND'.split('').map(m=>`<span>${m}</span>`).join('')}</div></div>
+ ${gs.map(g=>{const ms=sortedMs(g);const a=pos(g.start),b=pos(g.end);let lastDone=g.start;ms.forEach(m=>{if(m.done)lastDone=m.date});const ld=pos(lastDone);
+  return `<div class="lane"><a href="#goal-${g.id}" style="color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${g.color}"></span><b style="font-family:Fraunces,serif;font-size:18px;line-height:1.15">${esc(g.title)}</b></a><div class="track"><svg role="img" aria-label="${esc(g.title)}, ${nice(g.start)} to ${nice(g.end)}">
+  <rect x="${a}%" y="15" width="${Math.max(.5,b-a)}%" height="10" rx="5" fill="var(--card2)" stroke="var(--line)"/>
+  ${ld>a?`<rect x="${a}%" y="15" width="${ld-a}%" height="10" rx="5" fill="${g.color}"/>`:''}
+  ${ms.map((m,i)=>`<circle cx="${pos(m.date)}%" cy="20" r="7" fill="${m.done?BRIGHT[i%8]:'var(--card)'}" stroke="${m.done?'var(--card)':'var(--line)'}" stroke-width="2"><title>${esc(m.text)} · ${nice(m.date)}</title></circle>`).join('')}
+  ${tp>0&&tp<100?`<line x1="${tp}%" y1="0" x2="${tp}%" y2="40" stroke="var(--acc)" stroke-width="2" stroke-dasharray="3 3"/>`:''}</svg></div></div>`}).join('')}</div>
+ <h2 class="cat">Hours per week, month by month</h2><div class="card">${busy(yr)}</div>`;
+};
+function busy(yr){
+ const m=[...Array(12)].map((_,i)=>{const a=ymd(new Date(yr,i,1)),b=ymd(new Date(yr,i+1,0));return S.goals.filter(g=>g.start<=b&&g.end>=a).reduce((s,g)=>s+g.hours,0)});
+ const mx=Math.max(1,...m);
+ return m.map((h,i)=>`<div style="display:grid;grid-template-columns:3em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:5px 0"><span class="note">${new Date(yr,i,1).toLocaleDateString(undefined,{month:'short'})}</span><div class="bar" style="height:12px"><i style="width:${Math.round(h/mx*100)}%;background:${h>=mx*.85?'#ff7a59':'var(--acc)'}"></i></div><span class="note">${h}h a week</span></div>`).join('');
+}
+V.habits=()=>{
+ const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+ return `<div class="title"><div><h1>Habits</h1><div class="sub">Small things, every day</div></div></div>
+ <div class="card"><div class="scroll"><table class="ht"><thead><tr><th></th>${days.map(d=>`<th>${d.toLocaleDateString(undefined,{weekday:'short'})} ${d.getDate()}</th>`).join('')}<th></th></tr></thead><tbody>
+ ${S.habits.map((h,i)=>`<tr><td><input class="inp" style="background:transparent;border-color:transparent" data-h="${i}" value="${esc(h.name)}" aria-label="Habit name"></td>${days.map((d,j)=>{const k=ymd(d),on=(S.hlog[k]||[]).includes(h.id),fut=d>now;return `<td><button class="box${on?' on':''}" style="margin:auto;${on?`background:${BRIGHT[(i+j)%8]};border-color:${BRIGHT[(i+j)%8]}`:''}${fut?';opacity:.35':''}" ${fut?'disabled':''} data-act="htick" data-id="${h.id}" data-d="${k}" aria-pressed="${on}" aria-label="${esc(h.name)} on ${k}">${on?tick:''}</button></td>`}).join('')}<td><button class="btn ghost sm" data-act="hdel" data-i="${i}" aria-label="Remove ${esc(h.name)}">×</button></td></tr>`).join('')}
+ </tbody></table></div><form class="row" data-form="habit" style="border:0"><input class="inp" id="f-habit" name="t" placeholder="New habit…" aria-label="New habit"><button class="btn sm">Add</button></form></div>
+ <div class="card" style="margin-top:16px"><h2 style="font-size:22px">Consistency, last 20 weeks</h2>${heat(20)}</div>`;
+};
+function heat(w){
+ const end=new Date(),start=new Date(end);start.setDate(end.getDate()-((end.getDay()+6)%7)-(w-1)*7);
+ const n=S.habits.length||1;let c='';
+ for(let i=0;i<w*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);const p=(S.hlog[k]||[]).length/n;c+=`<span title="${k}" style="background:${p?BRIGHT[Math.floor(i/7)%8]:'var(--card2)'};opacity:${p?(0.35+p*0.65).toFixed(2):1}"></span>`}
+ return `<div class="heat" role="img" aria-label="Habit consistency over ${w} weeks" style="grid-template-columns:repeat(${w},minmax(0,1fr))">${c}</div>`;
+}
+
+/* ---------- vision board ---------- */
+const nHTML=(n,pos='')=>{const g=S.goals.find(x=>x.id===n.g);return `<button class="nt ${n.k}" data-act="note" data-id="${n.id}" style="--r:${n.r}deg;${pos}"><span>${esc(n.t||'New note')}</span>${g?`<small>${esc(g.title)}</small>`:''}</button>`};
+const addN=g=>`<button class="btn ghost sm" data-act="nadd" data-g="${g||''}">Add note</button>`;
+V.vision=()=>`<div class="title"><div><h1>Vision board</h1><div class="sub">Drag notes around. Tap one to edit it.</div></div>${addN()}</div><div class="nboard" id="nboard">${S.notes.map(n=>nHTML(n,`left:min(${n.x*100}%,calc(100% - 252px));top:${n.y}px`)).join('')}</div>`;
+let nMoved=false,nd=null;
+function notePanel(close){const n=S.notes.find(x=>x.id===sel.id);if(!n)return close;
+ return `${close}<h2 style="font-size:28px;margin:4px 0 6px">Sticky note</h2><div class="prow"><label for="sn-t">Note</label><textarea class="inp" id="sn-t" data-sn="t">${esc(n.t)}</textarea></div><div class="prow"><label for="sn-k">Style</label><select class="inp" id="sn-k" data-sn="k">${[['hand','Orange, handwritten'],['cream','Cream, bold'],['slate','Slate, outlined']].map(([k,t])=>`<option value="${k}"${k===n.k?' selected':''}>${t}</option>`).join('')}</select></div><div class="prow"><label for="sn-g">Folder</label><select class="inp" id="sn-g" data-sn="g"><option value="">None</option>${S.goals.map(g=>`<option value="${g.id}"${g.id===n.g?' selected':''}>${esc(g.title)}</option>`).join('')}</select></div><button class="btn ghost sm" data-act="nadd">Add another note</button> <button class="btn ghost sm" data-act="ndel">Delete note</button>`}
+function noteAct(a,id,b){
+ if(a==='note'){if(nMoved){nMoved=false;return}openPanel({type:'note',id})}
+ if(a==='nadd'){const n={id:uid(),t:'',k:'hand',g:b.dataset.g||'',x:.4,y:240,r:-1.5};S.notes.push(n);save();keepPlace();openPanel({type:'note',id:n.id});$('#sn-t').focus()}
+ if(a==='ndel'){S.notes=S.notes.filter(x=>x.id!==sel.id);save();closePanel();keepPlace()}
+}
+document.addEventListener('input',e=>{const k=e.target.dataset.sn;if(k){S.notes.find(x=>x.id===sel.id)[k]=e.target.value;save();keepPlace()}});
+document.addEventListener('pointerdown',e=>{nMoved=false;const p=e.target.closest('#nboard .nt');if(p&&getComputedStyle(p).position==='absolute')nd={p,n:S.notes.find(x=>x.id===p.dataset.id),x:e.clientX,y:e.clientY,l:p.offsetLeft,t:p.offsetTop}});
+document.addEventListener('pointermove',e=>{if(!nd)return;const dx=e.clientX-nd.x,dy=e.clientY-nd.y;if(!nd.on&&Math.hypot(dx,dy)<5)return;nd.on=true;const b=$('#nboard'),c=(v,m)=>Math.max(0,Math.min(m,v));nd.p.classList.add('lift');nd.n.x=c(nd.l+dx,b.clientWidth-nd.p.offsetWidth)/b.clientWidth;nd.n.y=Math.round(c(nd.t+dy,b.clientHeight-nd.p.offsetHeight));nd.p.style.left=nd.n.x*100+'%';nd.p.style.top=nd.n.y+'px'});
+const nDrop=()=>{if(nd?.on){nMoved=true;setTimeout(()=>nMoved=false,50);nd.p.classList.remove('lift');save()}nd=null};
+addEventListener('pointerup',nDrop);addEventListener('pointercancel',nDrop);
+/* ---------- calendar: the owner's own Google Calendar, shown live ----------
+   This site is public, so the calendar's address is typed in on the page and kept only in this browser: never in this file, the saved plan or a backup. */
+const CALKEY='route01-calendar';let calEdit=false,CAL={};
+try{CAL=JSON.parse(localStorage.getItem(CALKEY)||'{}')||{}}catch(e){}
+const saveCal=()=>{try{localStorage.setItem(CALKEY,JSON.stringify(CAL))}catch(e){}};
+const calGo=path=>'https://calendar.google.com/calendar/r'+path+(CAL.id?'?authuser='+encodeURIComponent(CAL.id):'');
+const calSrc=()=>'https://calendar.google.com/calendar/embed?'+new URLSearchParams({src:CAL.id,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',mode:CAL.view||(wideScreen()?'MONTH':'AGENDA'),wkst:2,showTitle:0,showPrint:0,showTabs:0,showCalendars:0});
+V.calendar=()=>{const framed=!!window.claude,view=CAL.view||(wideScreen()?'MONTH':'AGENDA');
+ const head=`<div class="title"><div><h1>Calendar</h1><div class="sub">Your Google Calendar. Edit it there and it updates here.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn ghost sm" href="${esc(calGo('/eventedit'))}" target="_blank" rel="noopener">Add event</a><a class="btn sm" href="${esc(calGo(''))}" target="_blank" rel="noopener">Open Google Calendar</a></div></div>`;
+ if(framed)return head+'<div class="card"><p style="margin:0">The calendar can\'t be shown inside Claude. Open it with the button above, or use this page on your planner website.</p></div>';
+ if(!CAL.id||calEdit)return head+`<form class="card" data-form="cal" novalidate style="max-width:560px"><h2 style="font-size:24px;margin-bottom:8px">Show your calendar here</h2><label for="cal-id">Your Google account email</label><input class="inp" id="cal-id" name="calid" type="email" autocomplete="email" value="${esc(CAL.id||'')}" style="margin:6px 0"><div class="note">Saved only in this browser. You also need to be signed in to Google here.</div><div class="note" id="cal-err" role="alert" style="color:#ff8a80"></div><div style="display:flex;gap:6px;margin-top:12px"><button class="btn">Show calendar</button>${CAL.id?'<button type="button" class="btn ghost" data-act="calcancel">Cancel</button><button type="button" class="btn ghost" data-act="calforget">Remove</button>':''}</div></form>`;
+ return head+`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px"><div class="seg" role="group" aria-label="Calendar view">${[['MONTH','Month'],['WEEK','Week'],['AGENDA','List']].map(([k,t])=>`<button data-act="calview" data-k="${k}" aria-pressed="${k===view}">${t}</button>`).join('')}</div><button class="btn ghost sm" data-act="caledit">Change account</button></div>
+ <div class="calbox"><iframe src="${esc(calSrc())}" title="Your Google Calendar" referrerpolicy="no-referrer"></iframe></div>
+ <p class="note">Blank, or no events? Sign in to Google in this browser. Some browsers, like Safari, block it anyway: use Open Google Calendar instead. Moving a day in Google Calendar doesn't move it in this planner.</p>`};
+function calAct(a,b){
+ if(a==='calview'){CAL.view=b.dataset.k;saveCal();route()}
+ if(a==='caledit'){calEdit=true;route();$('#cal-id').focus()}
+ if(a==='calcancel'){calEdit=false;route()}
+ if(a==='calforget'){CAL={};calEdit=false;saveCal();route()}
+}
+function calForm(f){const v=f.elements.calid.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#cal-err').textContent='Enter a full email address.';f.elements.calid.focus();return}CAL.id=v;calEdit=false;saveCal();route()}
+/* ---------- folders inside folders, and uploaded files ----------
+   Subfolders are plain folders in S.folders ({id,p,name}, p = parent goal or subfolder): no dates, never part of the plan.
+   Files live in this browser's IndexedDB, apart from the saved plan, so they can't fill its storage. S.fbin lists deleted files still to be cleared. */
+const MAXMB=50;let FILES=[],fdb=null;const furl={};
+const openFdb=()=>fdb??=new Promise((ok,no)=>{const q=indexedDB.open('route01-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('files',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}).catch(e=>{fdb=null;throw e});
+const fstore=async(mode,fn)=>{const d=await openFdb();return new Promise((ok,no)=>{const t=d.transaction('files',mode),q=fn(t.objectStore('files'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})};
+async function clearBin(ids){if(!ids.length)return;try{for(const id of ids){await fstore('readwrite',s=>s.delete(id));if(furl[id]){URL.revokeObjectURL(furl[id]);delete furl[id]}}S.fbin=S.fbin.filter(x=>!ids.includes(x));save()}catch(e){}}
+async function loadFiles(){try{await clearBin([...S.fbin]);FILES=(await fstore('readonly',s=>s.getAll())).filter(f=>!S.fbin.includes(f.id)).sort((a,b)=>a.added-b.added);if(FILES.length)keepPlace()}catch(e){}}
+const subOf=id=>S.folders.find(f=>f.id===id);
+const kidsOf=id=>S.folders.filter(f=>f.p===id).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+const filesIn=id=>FILES.filter(f=>f.f===id);
+const rootOf=id=>{let f;while((f=subOf(id)))id=f.p;return id};
+const pathOf=id=>{const out=[];let f;while((f=subOf(id))){out.unshift(f);id=f.p}return out};
+const under=id=>{const ids=[id];for(let i=0;i<ids.length;i++)S.folders.forEach(f=>{if(f.p===ids[i])ids.push(f.id)});return ids};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const holds=id=>{const u=under(id),n=u.length-1,m=FILES.filter(f=>u.includes(f.f)).length;return [n&&plural(n,'folder'),m&&plural(m,'file')].filter(Boolean).join(' · ')};
+const size=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+const extOf=n=>(/\.[a-z0-9]{1,8}$/i.exec(n)||[''])[0];
+const canOpen=f=>/^(application\/pdf|text\/plain|image\/(png|jpe?g|gif|webp|avif|bmp)|audio\/.+|video\/.+)$/.test(f.type);
+const urlOf=f=>furl[f.id]??=URL.createObjectURL(f.blob);
+/* take a folder's contents (or one file) out; back() puts them in again, done() clears the files for good */
+function takeOut(ids,files){const subs=S.folders.filter(f=>ids.includes(f.id)),fids=files.map(f=>f.id);S.folders=S.folders.filter(f=>!ids.includes(f.id));FILES=FILES.filter(f=>!fids.includes(f.id));S.fbin.push(...fids);
+ return {back(){S.folders.push(...subs);FILES.push(...files);FILES.sort((a,b)=>a.added-b.added);S.fbin=S.fbin.filter(x=>!fids.includes(x))},done(){clearBin(fids)}}}
+const takeFolder=id=>{const u=under(id);return takeOut(u,FILES.filter(f=>u.includes(f.f)))};
+const fileRow=f=>`<div class="fdrow"><span class="fthumb">${/^image\//.test(f.type)&&canOpen(f)?`<img src="${urlOf(f)}" alt="" loading="lazy">`:esc(extOf(f.name).slice(1,5).toUpperCase()||'FILE')}</span><button class="fname" data-act="${canOpen(f)?'fopen':'fsave'}" data-id="${f.id}">${esc(f.name)}<span class="note">${size(f.size)}, added ${nice(ymd(new Date(f.added)))}</span></button><span class="fbtns"><button class="btn ghost sm" data-act="fsave" data-id="${f.id}" aria-label="Download ${esc(f.name)}">Download</button><button class="btn ghost sm" data-act="ffile" data-id="${f.id}" aria-label="Rename or delete ${esc(f.name)}">Edit</button></span></div>`;
+function insideHTML(id){const g=S.goals.find(x=>x.id===rootOf(id)),k=kidsOf(id),fs=filesIn(id);
+ return `<div class="card inside" data-drop="${id}"><div class="sylhead"><h2 style="font-size:24px">Inside this folder</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost sm" data-act="subnew" data-id="${id}">+ New folder</button><button class="btn sm" data-act="upload" data-id="${id}">Upload files</button></div></div>
+ ${k.length?`<div class="fdesk">${k.map(f=>`<div class="fdw"><a class="fd" href="#sub-${f.id}" style="--c:${g?.color||'var(--acc)'}"><b>${esc(f.name)}</b><span class="ct">${holds(f.id)||'Empty'}</span></a><button class="fe" data-act="subedit" data-id="${f.id}" aria-label="Edit folder ${esc(f.name)}">${pencil}</button></div>`).join('')}</div>`:''}${fs.map(fileRow).join('')}
+ ${!k.length&&!fs.length?'<p class="note" style="margin:10px 0 0">Nothing here yet. Add a folder, or drop past papers, notes or pictures here.</p>':''}<p class="note" id="upmsg" role="status" style="margin:10px 0 0">Files stay in this browser on this device, up to ${MAXMB} MB each. Backup doesn't include them.</p></div>`}
+const looseHTML=()=>{const l=FILES.filter(f=>{const r=rootOf(f.f);return !S.goals.some(g=>g.id===r)});return l.length?`<div class="card inside" style="margin-bottom:28px"><h2 style="font-size:24px">Files without a folder</h2><p class="note">Their folder isn't in the plan you restored.</p>${l.map(fileRow).join('')}</div>`:''};
+V.sub=id=>{const f=subOf(id),g=f&&S.goals.find(x=>x.id===rootOf(id));if(!g)return '<div class="empty"><h2>That folder is gone</h2><a class="btn" href="#home">Back to Today</a></div>';
+ return `<div class="title"><div><nav class="crumbs" aria-label="Folder path"><a href="#goal-${g.id}">${esc(g.title)}</a>${pathOf(id).slice(0,-1).map(x=>`<span>›</span><a href="#sub-${x.id}">${esc(x.name)}</a>`).join('')}</nav><h1 style="margin-top:4px;overflow-wrap:anywhere">${esc(f.name)}</h1><div class="sub">${holds(id)||'Empty folder'}</div></div><button class="btn ghost sm" data-act="subedit" data-id="${id}">Edit folder</button></div>${insideHTML(id)}`};
+const sideSubs=(id,here,d=0)=>kidsOf(id).map(f=>`<a class="subf" style="--d:${d}" href="#sub-${f.id}"${here==='sub-'+f.id?' aria-current="page"':''}>${folderIcon(S.goals.find(g=>g.id===rootOf(id))?.color||'#888')}<span>${esc(f.name)}</span></a>${sideSubs(f.id,here,d+1)}`).join('');
+function insidePanel(close){
+ if(sel.type==='subnew')return `${close}<h2 style="font-size:28px;margin:4px 0 6px">New folder</h2><p class="note">Inside ${esc(subOf(sel.id)?.name||S.goals.find(g=>g.id===sel.id)?.title||'')}</p><form data-form="subnew"><div class="prow"><label for="sf-n">Name</label><input class="inp" id="sf-n" name="t" autocomplete="off"></div><button class="btn">Create folder</button></form>`;
+ if(sel.type==='sub'){const f=subOf(sel.id);if(!f)return close;const h=holds(f.id);
+  if(sel.sure)return `${close}<h2 style="font-size:28px;margin:4px 0 10px">Delete ${esc(f.name)}?</h2><p>${h?`This also deletes what's inside: ${h.replace(' · ',' and ')}. `:''}You can undo it straight after.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="subdelyes">Delete folder</button><button class="btn ghost" data-act="subdelno">Keep it</button></div>`;
+  return `${close}<h2 style="font-size:28px;margin:4px 0 6px">Edit folder</h2><div class="prow"><label for="sf-e">Name</label><input class="inp" id="sf-e" data-sf="1" value="${esc(f.name)}"></div><button class="btn ghost sm" data-act="subdel">Delete folder</button>`}
+ const f=FILES.find(x=>x.id===sel.id);if(!f)return close;const x=extOf(f.name);
+ return `${close}<h2 style="font-size:28px;margin:4px 0 6px">Edit file</h2><form data-form="frename"><div class="prow"><label for="ff-n">Name</label><input class="inp" id="ff-n" name="t" value="${esc(f.name.slice(0,f.name.length-x.length))}" autocomplete="off">${x?`<span class="note">Stays a ${esc(x)} file</span>`:''}</div><button class="btn">Save name</button></form><button class="btn ghost sm" data-act="ffiledel" style="margin-top:14px">Delete file</button>`}
+let upTo=null;
+async function addFiles(list,to){const bad=[];let n=0;const say=t=>{const m=$('#upmsg');if(m)m.textContent=t};
+ navigator.storage?.persist?.().catch(()=>{});
+ for(const x of list){
+  if(x.size>MAXMB*1048576){bad.push(`${x.name} is over ${MAXMB} MB`);continue}
+  say(`Saving ${x.name}…`);
+  try{const f={id:'u'+uid()+uid(),f:to,name:x.name,type:x.type,size:x.size,added:Date.now()+n,blob:new Blob([await x.arrayBuffer()],{type:x.type})};await fstore('readwrite',s=>s.add(f));FILES.push(f);n++}
+  catch(e){bad.push(e?.name==='QuotaExceededError'?`${x.name} didn't fit: this browser is out of space`:`${x.name} couldn't be saved in this browser`)}}
+ keepPlace();say([n&&`${plural(n,'file')} saved.`,bad.length&&'Not saved: '+bad.join('; ')+'.'].filter(Boolean).join(' '))}
+function insideAct(a,id,b){
+ if(a==='subnew'){if(sideOpen&&!wideScreen())act($('.menu'));openPanel({type:'subnew',id});$('#sf-n').focus()}
+ if(a==='subedit')openPanel({type:'sub',id});
+ if(a==='subdel'||a==='subdelno'){sel.sure=a==='subdel';$('#panel').innerHTML=panelHTML()}
+ if(a==='subdelyes'){const f=subOf(sel.id),gone=under(f.id).includes(curId),o=takeFolder(f.id);save();closePanel();if(gone)location.hash=(subOf(f.p)?'sub-':'goal-')+f.p;else keepPlace();toast(f.name+' deleted',()=>o.back(),()=>o.done())}
+ if(a==='upload'){upTo=id;$('#upl').value='';$('#upl').click()}
+ const f=FILES.find(x=>x.id===(id||sel?.id));
+ if(a==='fopen'&&f){const l=document.createElement('a');l.href=urlOf(f);l.target='_blank';l.rel='noopener';l.click()}
+ if(a==='fsave'&&f){const l=document.createElement('a');l.href=urlOf(f);l.download=f.name;l.click()}
+ if(a==='ffile')openPanel({type:'file',id});
+ if(a==='ffiledel'&&f){const o=takeOut([],[f]);save();closePanel();keepPlace();toast(f.name+' deleted',()=>o.back(),()=>o.done())}
+}
+function insideForm(f){const t=f.elements.t.value.trim();if(!t)return f.elements.t.focus();
+ if(f.dataset.form==='subnew'){S.folders.push({id:'s'+uid(),p:sel.id,name:t});save();closePanel();keepPlace();return}
+ const x=FILES.find(y=>y.id===sel.id);if(!x)return;const old=x.name;x.name=t+extOf(old);fstore('readwrite',s=>s.put(x)).catch(()=>{x.name=old;keepPlace()});closePanel();keepPlace()}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.sf&&t.value.trim()){subOf(sel.id).name=t.value;save();keepPlace()}});
+$('#upl').addEventListener('change',e=>{if(e.target.files.length)addFiles([...e.target.files],upTo)});
+const dropBox=e=>[...(e.dataTransfer?.types||[])].includes('Files')&&e.target.closest?.('[data-drop]');
+document.addEventListener('dragover',e=>{const d=dropBox(e);document.querySelectorAll('.drop').forEach(x=>x!==d&&x.classList.remove('drop'));if(d){e.preventDefault();d.classList.add('drop')}});
+document.addEventListener('drop',e=>{const d=dropBox(e);document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));if(d){e.preventDefault();addFiles([...e.dataTransfer.files],d.dataset.drop)}});
+/* ---------- side panel (editing) ---------- */
+let sel=null;
+function openPanel(s){sel=s;const p=$('#panel');p.innerHTML=panelHTML();p.classList.add('open');p.setAttribute('aria-hidden','false');p.querySelector('input,textarea,button')?.focus()}
+function closePanel(){sel=null;const p=$('#panel');p.classList.remove('open');p.setAttribute('aria-hidden','true')}
+function panelHTML(){
+ const close='<button class="btn ghost sm" data-act="close" style="float:right" aria-label="Close">Close</button>';
+ if(sel.type==='note')return notePanel(close);
+ if(['sub','subnew','file'].includes(sel.type))return insidePanel(close);
+ if(sel.type==='folder'||sel.type==='fnew')return folderPanel(close);
+ if(sel.type==='ms'){const g=S.goals.find(x=>x.id===sel.gid),m=g&&g.ms.find(x=>x.id===sel.mid);if(!m)return close;
+  return `${close}<div class="note">${esc(g.title)}</div><h2 style="font-size:28px;margin:4px 0 6px">${m.done?'Unlocked':'Milestone'}</h2>
+  <button class="btn${m.done?' ghost':''}" data-act="pmdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>
+  <div class="prow"><label for="p-text">Milestone</label><input class="inp" id="p-text" data-p="text" value="${esc(m.text)}"></div>
+  <div class="prow"><label for="p-date">Date</label><input class="inp" type="date" id="p-date" data-p="date" value="${m.date}"><span class="note">${rel(m.date)}</span></div>
+  ${m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m));return `<div class="prow"><label>Syllabus points · ${c[0]} of ${c[1]} covered</label>${sylHTML(g,[m],true)}</div>`})():''}
+  <div class="prow"><label for="p-notes">Notes</label><textarea class="inp" id="p-notes" data-p="notes" placeholder="What does done look like? Anything to remember?">${esc(m.notes)}</textarea></div>
+  <div class="prow"><label>Steps</label>${m.steps.map(s=>`<div class="steprow"><button class="box${s.done?' on':''}" data-act="pstep" data-id="${s.id}" aria-pressed="${s.done}" aria-label="Step done">${s.done?tick:''}</button><input class="inp" data-ps="${s.id}" value="${esc(s.text)}" aria-label="Step"><button class="btn ghost sm" data-act="pstepdel" data-id="${s.id}" aria-label="Remove step">×</button></div>`).join('')}
+  <form class="steprow" data-form="step"><input class="inp" id="p-newstep" name="t" placeholder="Add a step…" aria-label="New step"><button class="btn sm">Add</button></form></div>
+  <button class="btn ghost sm" data-act="pmdel" style="margin-top:10px">Delete milestone</button>`}
+ if(sel.type==='goal'){const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;
+  return `${close}<h2 style="font-size:28px;margin:4px 0 6px">Edit goal</h2>
+  <div class="prow"><label for="g-title">Goal</label><input class="inp" id="g-title" data-pg="title" value="${esc(g.title)}"></div>
+  <div class="prow"><label for="g-cat">Category</label><input class="inp" id="g-cat" data-pg="cat" value="${esc(g.cat)}" placeholder="On its own"></div>
+  <div class="prow"><label for="g-start">Start</label><input class="inp" type="date" id="g-start" data-pg="start" value="${g.start}"></div>
+  <div class="prow"><label for="g-end">Finish by</label><input class="inp" type="date" id="g-end" data-pg="end" value="${g.end}"></div>
+  <div class="prow"><label for="g-hours">Hours a week</label><input class="inp" type="number" min="1" max="80" step="1" id="g-hours" data-pg="hours" value="${g.hours}"><span class="note">About ${fmtMin(mins(g))} a day on Today's journey.</span></div>
+  <div class="prow"><label for="g-color">Colour</label><input class="inp" type="color" id="g-color" data-pg="color" value="${g.color}" style="padding:3px"></div>
+  <button class="btn ghost sm" data-act="gdel">Delete this goal</button>`}
+ if(sel.type==='retro'){const g=S.goals.find(x=>x.id===sel.gid);const f=g&&findRow(g,sel.rid);if(!f)return close;const c=BRIGHT[sortedMs(g).indexOf(f.m)%8];const R=(S.retro[g.id]||{})[sel.rid]||{};const W=fridays(g).filter(d=>d<=thisFri());
+  return `${close}<div class="note">${esc(g.title)} · ${esc(f.m.text)}</div><h2 style="font-size:26px;margin:4px 0 10px">${esc(f.p?f.s.c+'.'+(f.j+1):f.s.c+' '+f.s.t)}</h2>
+  <div class="prow"><label>Week by week</label><div style="display:flex;flex-wrap:wrap;gap:6px">${W.map(d=>{const v=R[d]||0;return `<button class="cell r${v}" style="width:64px;height:auto;padding:4px;font-size:11px;font-weight:700" data-act="rate" data-id="${sel.rid}" data-d="${d}" aria-label="${d}: ${RLBL[v]}">${nice(d,{day:'numeric',month:'short'})}<br>${RLBL[v]}</button>`}).join('')||'<span class="note">Your first Friday review hasn\'t come yet.</span>'}</div></div>
+  <div class="prow"><label>${f.p?'Point':'Points to know'}</label>${slideBox(g,f.s)}${f.p?ptRow(g,f.m,f.s,f.p,f.j,c):f.s.pts.map((p,j)=>ptRow(g,f.m,f.s,p,j,c)).join('')}</div>`}
+ if(sel.type==='step'){const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;const m=nextMs(g);const on=(S.dlog[day]||[]).includes(g.id);
+  return `${close}<div class="note">${pd(day).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="font-size:28px;margin:4px 0 6px">${esc(g.title)}</h2>
+  <p>Today: <b>${fmtMin(dmins(g,day))}</b> towards <b>${esc(m?m.text:'the finish')}</b>${m?` (due ${nice(m.date,{day:'numeric',month:'long'})}, ${rel(m.date)})`:''}.</p>
+  ${m&&m.subs&&m.subs.length?(()=>{const c=BRIGHT[sortedMs(g).indexOf(m)%8];const rows=[];for(const s of m.subs)lessonsOf(g,s).flatMap(l=>l.js).forEach(j=>{const p=s.pts[j];if(!p.done&&rows.length<4)rows.push(ptRow(g,m,s,p,j,c))});return rows.length?`<div class="prow"><label>Next syllabus points</label>${rows.join('')}</div>`:''})():''}
+  ${m&&m.steps.length?`<div class="prow"><label>Steps for this milestone</label>${m.steps.map(s=>`<div class="steprow"><button class="box${s.done?' on':''}" data-act="pstep2" data-m="${m.id}" data-id="${s.id}" aria-pressed="${s.done}" aria-label="Step done">${s.done?tick:''}</button><span>${esc(s.text)}</span></div>`).join('')}</div>`:''}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>${m?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a></div>`}
+ return close;
+}
+const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
+
+/* ---------- routing & drawing ---------- */
+let cur='home',curId=null;
+function applySkin(){applySide();document.documentElement.dataset.skin=S.settings.skin;['topo','road'].forEach(s=>$('#sk-'+s).setAttribute('aria-pressed',S.settings.skin===s))}
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('goal-')){cur='goal';curId=h.slice(5)}else if(h.startsWith('sub-')){cur='sub';curId=h.slice(4)}else if(h.startsWith('syl-')){cur='syl';curId=h.slice(4)}else if(h.startsWith('retro-')){cur='retro';curId=h.slice(6)}else{cur=V[h]?h:(h==='add'?'goals':'home');curId=null}
+ $('#side').innerHTML=sideHTML();
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.v===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#view').innerHTML=['goal','syl','retro','sub'].includes(cur)?V[cur](curId):V[cur]();
+ draw();if(h==='add')$('#add')?.scrollIntoView();
+}
+function draw(){
+ const box=$('#map');if(!box)return;const skin=S.settings.skin;
+ if(cur==='home'&&S.settings.span!=='day'){
+  const [a,b]=range();const stops=S.goals.filter(g=>g.start<=b&&g.end>=a).sort((x,y)=>x.start<y.start?-1:1).map(g=>{const r=inRange(g,a,b);const c=cnt(r.pts.map(x=>x.p));const fin=(!r.pts.length||c[0]===c[1])&&r.due.every(m=>m.done)&&(r.pts.length||r.due.length);
+   return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
+    lines:[`About ${r.hrs}h this ${S.settings.span}`,...r.due.slice(0,2).map(m=>'Due '+nice(m.date,{day:'numeric',month:'short'})+': '+m.text),...(r.pts.length?[`${c[0]} of ${c[1]} points covered`,(()=>{const nx=r.pts.find(x=>!x.p.done);return nx?'Next '+nx.s.c+'.'+(nx.j+1)+': '+nx.p.t:'All points covered'})()]:[]),r.late.length?r.late.length+' earlier points still open':'Tap to open its map'].filter(Boolean)}});
+  stops.sort((x,y)=>(y.done-x.done));
+  mountMap(box,stops,{key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:S.settings.span==='week'?'Week done':'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
+  return;
+ }
+ if(cur==='home'){
+  const done=S.dlog[day]||[];
+  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g);return {id:g.id,label:g.title,sub:(m?m.text:'Keep going')+' · '+fmtMin(dmins(g,day)),done:done.includes(g.id),theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[m?'Next: '+m.text:'All milestones done',...(()=>{const np=m&&nextPt(g,m);return np?['Point '+np.code+': '+np.p.t]:[]})(),m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',`${g.hours}h a week · ${fmtMin(dmins(g,day))} today`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
+  stops.sort((a,b)=>(b.done-a.done));
+  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:'Day done',aria:"Today's journey"},id=>openPanel({type:'step',gid:id}));
+ }
+ if(cur==='goal'){
+  const g=S.goals.find(x=>x.id===curId);if(!g)return;
+  const ms=sortedMs(g);
+  const stops=ms.map(m=>({id:m.id,label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
+  mountMap(box,stops,{key:'goal-'+g.id+'-'+skin,skin,finish:g.title.length>18?'Finish':g.title,aria:g.title+' roadmap'},id=>openPanel({type:'ms',gid:g.id,mid:id}));
+ }
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,200)});
+let rd;const redraw=()=>{clearTimeout(rd);rd=setTimeout(()=>{if(cur==='goal'){const sc=scrollY;$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else draw()},350)};
+
+/* ---------- confetti: a small burst for one task, the whole screen when the day is done ---------- */
+const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','htick','test'];
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+const doneCount=()=>sum(S.goals,g=>sum(g.ms,m=>!!m.done+m.steps.filter(s=>s.done).length+msPts(m).filter(p=>p.done).length))+[S.dlog,S.hlog,S.tests].reduce((n,o)=>n+sum(Object.values(o),l=>l.length),0);
+function dayDone(d){const stops=S.goals.filter(g=>active(g,d)),tests=isReview(d)?testsFor(d):[],log=S.dlog[d]||[];
+ return stops.length+tests.length>0&&stops.every(g=>log.includes(g.id))&&tests.every(t=>t.taken)}
+let bits=[],confRaf=0,confLast=0,cheerT;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function throwBits(n,x,y,angle,fan,speed){for(let i=0;i<n;i++){const a=angle+(Math.random()-.5)*fan,v=speed*(.45+Math.random()*.75);
+ bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*6,h:8+Math.random()*8,c:BRIGHT[Math.floor(Math.random()*BRIGHT.length)],round:Math.random()<.25,rot:Math.random()*6.3,spin:(Math.random()-.5)*12,flip:Math.random()*6.3,age:0,life:1.6+Math.random()*1.8})}}
+function runConfetti(){let cv=$('#confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';cv.setAttribute('aria-hidden','true');document.body.append(cv)}
+ if(!confRaf){confLast=performance.now();confRaf=requestAnimationFrame(confFrame)}}
+function confFrame(now){const cv=$('#confetti'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),dt=Math.min(.05,Math.max(0,(now-confLast)/1000));confLast=now;
+ if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+ const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
+ const drag=Math.exp(-1.7*dt);
+ bits=bits.filter(b=>{b.age+=dt;b.vx*=drag;b.vy=b.vy*drag+900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.spin*dt;b.flip+=9*dt;return b.age<b.life&&b.y<H+30});
+ bits.forEach(b=>{c.save();c.globalAlpha=Math.min(1,(b.life-b.age)/.5);c.translate(b.x,b.y);c.rotate(b.rot);c.scale(1,Math.cos(b.flip));c.fillStyle=b.c;if(b.round){c.beginPath();c.arc(0,0,b.w/2,0,7);c.fill()}else c.fillRect(-b.w/2,-b.h/2,b.w,b.h);c.restore()});
+ if(bits.length)confRaf=requestAnimationFrame(confFrame);else{confRaf=0;cv.remove()}}
+function burst(x,y){if(calm())return;throwBits(45,x,y,-Math.PI/2,Math.PI*1.3,620);runConfetti()}
+function celebrateDay(){
+ clearTimeout(cheerT);$('#cheer')?.remove();const d=document.createElement('div');d.id='cheer';d.setAttribute('role','status');d.innerHTML='<b>Day done</b>Everything planned is finished';document.body.append(d);cheerT=setTimeout(()=>d.remove(),3600);
+ if(calm())return;
+ const W=innerWidth,H=innerHeight,n=W<600?70:120,v=Math.max(1100,H*1.9);
+ const go=()=>{throwBits(n,0,H,-Math.PI*.36,.7,v);throwBits(n,W,H,-Math.PI*.64,.7,v);runConfetti()};
+ go();setTimeout(go,450);setTimeout(()=>{throwBits(n,W/2,H*.34,-Math.PI/2,Math.PI*2,900);runConfetti()},900)}
+/* run a tick, then celebrate only if something got finished (never when unticking) */
+function actAndCheer(b){if(!TICKS.includes(b.dataset.act))return act(b);
+ const q=b.getBoundingClientRect(),n=doneCount(),was=dayDone(day);act(b);
+ if(doneCount()<=n)return;
+ if(!was&&dayDone(day))celebrateDay();else burst(q.left+q.width/2,q.top+q.height/2)}
+
+/* ---------- events ---------- */
+function act(b){
+ const a=b.dataset.act,id=b.dataset.id;
+ folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);
+ if(a==='skin'){S.settings.skin=b.dataset.s;save();applySkin();route()}
+ if(a==='home'){S.settings.home=b.dataset.t;save();route()}
+ if(a==='gtheme'){S.goals.find(x=>x.id===curId).theme=b.dataset.t;edited();route()}
+ if(a==='dtick'){const l=S.dlog[day]||(S.dlog[day]=[]);const i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);save();route()}
+ if(a==='mtick'){const g=S.goals.find(x=>x.id===curId);const m=g.ms.find(x=>x.id===id);m.done=!m.done;edited();route()}
+ if(a==='openms')openPanel({type:'ms',gid:curId,mid:id});
+ if(a==='editgoal')openPanel({type:'goal',gid:curId});
+ if(a==='addms'){const g=S.goals.find(x=>x.id===curId);const m={id:uid(),text:'New milestone',date:g.end,done:false,notes:'',steps:[]};g.ms.push(m);edited();route();openPanel({type:'ms',gid:g.id,mid:m.id});$('#p-text')?.select()}
+ if(a==='close'){closePanel()}
+ if(a==='chat'){const o=$('#chat').classList.toggle('open');$('#chatbtn').hidden=o||!SAMPLE;if(o)$('#chatin').focus()}
+ if(a==='chatundo'&&undoSnap){S=norm(undoSnap);undoSnap=null;b.hidden=true;save();route();chatAdd('t','↩ Last change undone')}
+ if(a==='side'&&wideScreen()){S.settings.noside=!S.settings.noside;save();applySide();draw()}
+ else if(a==='side'){sideOpen=!sideOpen;document.querySelector('.menu').setAttribute('aria-expanded',sideOpen);$('#side').classList.toggle('open',sideOpen);document.querySelector('.sideback').classList.toggle('open',sideOpen)}
+ if(a==='fold'){FOPEN.has(id)?FOPEN.delete(id):FOPEN.add(id);$('#side').innerHTML=sideHTML()}
+ if(a==='rmode'){S.settings.retroMode=b.dataset.t;save();route()}
+ if(a==='rsel'){RW[curId+'sel']=b.dataset.d;const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='rshift'){RW[curId]=(RW[curId]||0)+6*(+b.dataset.n);const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='ropen')openPanel({type:'retro',gid:curId,rid:id});
+ if(a==='rate'){const gid=sel&&sel.type==='retro'?sel.gid:curId;const R=S.retro[gid]??={};const r=R[id]??={};r[b.dataset.d]=((r[b.dataset.d]||0)+1)%4;if(!r[b.dataset.d])delete r[b.dataset.d];save();const inP=!!b.closest('#panel');if(sel)$('#panel').innerHTML=panelHTML();const sc=scrollY;route();scrollTo(0,sc);(inP?$('#panel'):$('#view'))?.querySelector(`[data-act=rate][data-id="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
+ if(a==='ptick'){const g=S.goals.find(x=>x.id===b.dataset.g),m=g&&g.ms.find(x=>x.id===b.dataset.m),s=m&&m.subs.find(x=>x.id===b.dataset.s),p=s&&s.pts.find(x=>x.id===id);if(!p)return;
+  p.done=!p.done;if(p.done)p.at=today();else delete p.at;m.done=msPts(m).every(q=>q.done);edited();const inPanel=!!b.closest('#panel');const sc=scrollY;
+  if(sel)$('#panel').innerHTML=panelHTML();
+  if(cur==='goal'){$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else{route();scrollTo(0,sc)}
+  (inPanel?$('#panel'):$('#view'))?.querySelector(`[data-act=ptick][data-id="${id}"]`)?.focus({preventScroll:true})}
+ if(a==='lesson'){OPEN.add(b.dataset.m);OPEN.add(id);setTimeout(()=>document.querySelector(`details[data-k="${id}"]`)?.scrollIntoView({block:'start'}),60);return}
+ if(a==='sylall'){const g=S.goals.find(x=>x.id===curId);g.ms.forEach(m=>(m.subs||[]).forEach(s=>{if(b.dataset.o==='1'){OPEN.add(m.id);OPEN.add(s.id)}else{OPEN.delete(m.id);OPEN.delete(s.id)}}));const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='dismiss'){S.replanLog=[];save();route()}
+ if(a==='extend'){const g=S.goals.find(x=>x.id===id);const ne=addDays(g.end>today()?g.end:today(),28);g.end=ne;S.settings.replanned='';replan();S.replanLog=S.replanLog.filter(l=>l.gid!==id).concat([{type:'ext',gid:id,text:`${g.title}: finish moved to ${nice(ne,{day:'numeric',month:'long',year:'numeric'})}.`}]);edited();route()}
+ if(a==='pmdone'){const [,m]=curMs();m.done=!m.done;edited();$('#panel').innerHTML=panelHTML();redraw()}
+ if(a==='pmdel'){const [g]=curMs();g.ms=g.ms.filter(x=>x.id!==sel.mid);edited();closePanel();route()}
+ if(a==='pstep'){const [,m]=curMs();const s=m.steps.find(x=>x.id===id);s.done=!s.done;edited();$('#panel').innerHTML=panelHTML();redraw()}
+ if(a==='pstepdel'){const [,m]=curMs();m.steps=m.steps.filter(x=>x.id!==id);edited();$('#panel').innerHTML=panelHTML();redraw()}
+ if(a==='pstep2'){const g=S.goals.find(x=>x.id===sel.gid);const m=g.ms.find(x=>x.id===b.dataset.m);const s=m.steps.find(x=>x.id===id);s.done=!s.done;edited();$('#panel').innerHTML=panelHTML();redraw()}
+ if(a==='pdtick'){const l=S.dlog[day]||(S.dlog[day]=[]);const i=l.indexOf(sel.gid);i<0?l.push(sel.gid):l.splice(i,1);save();$('#panel').innerHTML=panelHTML();route()}
+ if(a==='pmsdone'){const g=S.goals.find(x=>x.id===sel.gid);g.ms.find(x=>x.id===b.dataset.m).done=true;edited();$('#panel').innerHTML=panelHTML();route()}
+ if(a==='gdel'){if(b.dataset.sure){takeFolder(sel.gid).done();S.goals=S.goals.filter(x=>x.id!==sel.gid);edited();closePanel();location.hash='goals'}else{b.dataset.sure=1;b.textContent='Tap again to delete for good'}}
+ if(a==='day'){const n=+b.dataset.n,sp=S.settings.span;if(sp==='week')day=addDays(day,7*n);else if(sp==='month'){const d=pd(day);day=ymd(new Date(d.getFullYear(),d.getMonth()+n,1))}else day=addDays(day,n);route()}
+ if(a==='test'){const l=S.tests[id]??=[];const k=l.findIndex(x=>x.d===day);if(k>=0&&l[k].r===b.dataset.r)l.splice(k,1);else if(k>=0)l[k].r=b.dataset.r;else{l.push({d:day,r:b.dataset.r});l.sort((x,y)=>x.d<y.d?-1:1)}save();const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='ropen2')openPanel({type:'retro',gid:b.dataset.g,rid:id});
+ if(a==='span'){S.settings.span=b.dataset.t;save();route()}
+ if(a==='goto'){day=b.dataset.d;route()}
+ if(a==='jump2'){day=b.dataset.d;S.settings.span='day';save();if(cur!=='home')location.hash='home';else route()}
+ if(a==='mtick2'){const g=S.goals.find(x=>x.id===b.dataset.g);const m=g.ms.find(x=>x.id===id);m.done=!m.done;edited();const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='today'){day=today();route()}
+ if(a==='jump'){day=b.dataset.d;if(cur!=='home')location.hash='home';else route()}
+ if(a==='htick'){const l=S.hlog[b.dataset.d]||(S.hlog[b.dataset.d]=[]);const i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);save();route()}
+ if(a==='hdel'){S.habits.splice(+b.dataset.i,1);save();route()}
+ if(a==='export'){const t=$('#bk');t.style.display='block';t.value=JSON.stringify(S);t.select();navigator.clipboard?.writeText(t.value).then(()=>$('#bkmsg').textContent='Backup copied. It holds your plan, folders and notes, but not uploaded files.',()=>$('#bkmsg').textContent='Select the text above and copy it.')}
+ if(a==='import'){const t=$('#bk');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#bkmsg').textContent='Paste a backup above, then tap Restore again.';return}try{const v=JSON.parse(t.value);if(!Array.isArray(v.goals))throw 0;v.fbin=[];endToast();S=norm(v);save();applySkin();$('#bkmsg').textContent='Restored.';route()}catch(e){$('#bkmsg').textContent='That doesn\'t look like a backup from this planner.'}}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.closest('svg'))actAndCheer(b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)closePanel();if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chatin'){e.preventDefault();onForm($('#chatform'))}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k&&!d.closest('#panel'))d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)},true);
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.p){const [,m]=curMs();m[t.dataset.p]=t.value;edited();redraw()}
+ if(t.dataset.ps){const [,m]=curMs();m.steps.find(x=>x.id===t.dataset.ps).text=t.value;edited();redraw()}
+ if(t.dataset.pg){const g=S.goals.find(x=>x.id===sel.gid);let v=t.value;if(t.dataset.pg==='hours')v=Math.max(1,Math.min(80,parseInt(v)||1));g[t.dataset.pg]=v;edited();redraw()}
+ if(t.dataset.h!==undefined){S.habits[+t.dataset.h].name=t.value;save()}
+ if(t.id&&t.id.startsWith('f-')&&$('#f-err'))$('#f-err').textContent='';
+});
+/* forms are handled by hand: inside the Claude artifact frame, native form submission can be blocked */
+document.addEventListener('click',e=>{const b=e.target.closest('form[data-form] button');if(b&&b.type!=='button'&&!b.dataset.act){e.preventDefault();onForm(b.form)}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&!e.shiftKey&&t.form&&t.form.dataset.form&&t.tagName==='INPUT'){e.preventDefault();onForm(t.form)}},true);
+document.addEventListener('submit',e=>{e.preventDefault();onForm(e.target)});
+function onForm(f){
+ const F=f.elements;
+ if(f.dataset.form==='goal'){
+  const title=F.gtitle.value.trim(),start=F.start.value,end=F.end.value;
+  if(!title){$('#f-err').textContent='Give the goal a name first.';F.gtitle.focus();return}
+  if(!start||!end||end<start){$('#f-err').textContent='The finish date needs to be after the start date.';F.end.focus();return}
+  const names=F.ms.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const g={id:'g'+uid(),title,cat:F.cat.value.trim(),start,end,hours:Math.max(1,Math.min(80,parseInt(F.hours.value)||5)),theme:F.theme.value,color:GCOL[S.goals.length%GCOL.length],ms:spread(start,end,names.length?names:['Get started','Halfway','Finish line'])};
+  S.goals.push(g);edited();location.hash='goal-'+g.id;
+ }
+ if(f.dataset.form==='cal')return calForm(f);
+ if(['subnew','frename'].includes(f.dataset.form))return insideForm(f);
+ if(f.dataset.form==='fnew')return newFolder();
+ if(f.dataset.form==='step'){const t=F.t.value.trim();if(!t)return;const [,m]=curMs();m.steps.push({id:uid(),text:t,done:false});edited();$('#panel').innerHTML=panelHTML();$('#p-newstep')?.focus();redraw()}
+ if(f.dataset.form==='chat'){const t=F.t.value.trim();if(!t)return;F.t.value='';chatSend(t)}
+ if(f.dataset.form==='habit'){const t=F.t.value.trim();if(!t)return;S.habits.push({id:'h'+uid(),name:t});save();route();$('#f-habit')?.focus()}
+}
+/* ---------- Claude chat: edits the plan with tools (Claude artifact only) ---------- */
+let SAMPLE=null,chatHist=[],chatBusy=false,undoSnap=null;
+(async()=>{try{const c=window.claude;if(c){SAMPLE=await c.use('sample');if(SAMPLE)$('#chatbtn').hidden=false}}catch(e){}})();
+const isD=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'');
+function chatAdd(cls,text){const d=document.createElement('div');d.className='cm '+cls;d.textContent=text;$('#chatlog').appendChild(d);$('#chatlog').scrollTop=1e9;return d}
+function planSummary(){return JSON.stringify({today:today(),goals:S.goals.map(g=>({id:g.id,title:g.title,category:g.cat,start:g.start,end:g.end,hoursPerWeek:g.hours,style:g.theme,milestones:sortedMs(g).map(m=>({id:m.id,text:m.text,date:m.date,done:m.done,...(m.subs&&m.subs.length?{points:cnt(msPts(m)).join('/')}:{})}))})),habits:S.habits.map(h=>h.name)})}
+const G=id=>{const g=S.goals.find(x=>x.id===id||x.title.toLowerCase()===String(id).toLowerCase());if(!g)throw new Error('No goal '+id);return g};
+const CHAT_TOOLS=[
+ {name:'update_goal',description:'Change fields of a goal. Dates are YYYY-MM-DD. style is topo or road.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},title:{type:'string'},category:{type:'string'},start:{type:'string'},end:{type:'string'},hoursPerWeek:{type:'number'},style:{type:'string'}},required:['goal_id']},
+  execute(i){const g=G(i.goal_id);if(i.title)g.title=i.title;if(i.category!=null)g.cat=i.category;if(i.start){if(!isD(i.start))throw new Error('bad start');g.start=i.start}if(i.end){if(!isD(i.end))throw new Error('bad end');g.end=i.end}if(i.hoursPerWeek)g.hours=Math.max(1,Math.min(80,Math.round(i.hoursPerWeek)));if(i.style==='topo'||i.style==='road')g.theme=i.style;return 'ok'}},
+ {name:'shift_goal',description:'Move a whole goal (start, end and every milestone) by a number of days. Negative moves earlier.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},days:{type:'number'}},required:['goal_id','days']},
+  execute(i){const g=G(i.goal_id),n=Math.round(i.days);g.start=addDays(g.start,n);g.end=addDays(g.end,n);g.ms.forEach(m=>m.date=addDays(m.date,n));return 'ok'}},
+ {name:'respread_milestones',description:'Spread the unfinished milestones of a goal evenly (weighted by syllabus points if any) between two dates.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},from:{type:'string'},to:{type:'string'}},required:['goal_id','from','to']},
+  execute(i){const g=G(i.goal_id);if(!isD(i.from)||!isD(i.to))throw new Error('bad dates');const und=sortedMs(g).filter(m=>!m.done);const w=m=>Math.max(1,msPts(m).length);const tot=und.reduce((a,m)=>a+w(m),0);const a=pd(i.from),b=pd(i.to);let run=0;und.forEach(m=>{run+=w(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))});return 'ok'}},
+ {name:'add_goal',description:'Add a new goal with milestone names; dates get spaced out automatically.',inputSchema:{type:'object',properties:{title:{type:'string'},category:{type:'string'},start:{type:'string'},end:{type:'string'},hoursPerWeek:{type:'number'},style:{type:'string'},milestones:{type:'array',items:{type:'string'}}},required:['title','start','end']},
+  execute(i){if(!isD(i.start)||!isD(i.end)||i.end<i.start)throw new Error('bad dates');const g={id:'g'+uid(),title:i.title,cat:i.category||'',start:i.start,end:i.end,hours:Math.max(1,Math.min(80,Math.round(i.hoursPerWeek||3))),theme:i.style==='road'?'road':'topo',color:GCOL[S.goals.length%GCOL.length],ms:spread(i.start,i.end,(i.milestones&&i.milestones.length)?i.milestones:['Get started','Halfway','Finish line'])};S.goals.push(g);return {id:g.id}}},
+ {name:'delete_goal',description:'Delete a goal. Only when the person clearly asks to delete or remove it.',inputSchema:{type:'object',properties:{goal_id:{type:'string'}},required:['goal_id']},
+  execute(i){const g=G(i.goal_id);S.goals=S.goals.filter(x=>x!==g);return 'deleted'}},
+ {name:'add_milestone',description:'Add a milestone to a goal.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},text:{type:'string'},date:{type:'string'},notes:{type:'string'}},required:['goal_id','text','date']},
+  execute(i){const g=G(i.goal_id);if(!isD(i.date))throw new Error('bad date');const m={id:uid(),text:i.text,date:i.date,done:false,notes:i.notes||'',steps:[]};g.ms.push(m);return {id:m.id}}},
+ {name:'update_milestone',description:'Change a milestone: text, date, notes or done.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},milestone_id:{type:'string'},text:{type:'string'},date:{type:'string'},notes:{type:'string'},done:{type:'boolean'}},required:['goal_id','milestone_id']},
+  execute(i){const g=G(i.goal_id);const m=g.ms.find(x=>x.id===i.milestone_id);if(!m)throw new Error('no milestone');if(i.text)m.text=i.text;if(i.date){if(!isD(i.date))throw new Error('bad date');m.date=i.date}if(i.notes!=null)m.notes=i.notes;if(typeof i.done==='boolean')m.done=i.done;return 'ok'}},
+ {name:'delete_milestone',description:'Delete a milestone. Only when clearly asked.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},milestone_id:{type:'string'}},required:['goal_id','milestone_id']},
+  execute(i){const g=G(i.goal_id);g.ms=g.ms.filter(x=>x.id!==i.milestone_id);return 'ok'}},
+ {name:'find_points',description:'Search a syllabus goal for points by code prefix (e.g. "1.1" or "3.2.4") or words. Returns up to 40 points with ids.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},query:{type:'string'}},required:['goal_id','query']},
+  execute(i){const g=G(i.goal_id),q=String(i.query).toLowerCase().trim(),out=[];g.ms.forEach(m=>(m.subs||[]).forEach(s=>s.pts.forEach((p,j)=>{const code=s.c+'.'+(j+1);if(code===q||code.startsWith(q+'.')||s.c===q||(q.length>2&&!/^[\d.]+$/.test(q)&&(p.t+' '+s.t).toLowerCase().includes(q)))out.push({id:p.id,code,text:p.t.slice(0,90),done:p.done})})));return out.slice(0,40)}},
+ {name:'set_points_done',description:'Tick or untick syllabus points by id.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},point_ids:{type:'array',items:{type:'string'}},done:{type:'boolean'}},required:['goal_id','point_ids','done']},
+  execute(i){const g=G(i.goal_id);let n=0;g.ms.forEach(m=>{(m.subs||[]).forEach(s=>s.pts.forEach(p=>{if(i.point_ids.includes(p.id)){p.done=i.done;if(i.done)p.at=today();else delete p.at;n++}}));if(m.subs&&m.subs.length)m.done=msPts(m).every(q=>q.done)});return {changed:n}}},
+ {name:'add_habit',description:'Add a habit to the weekly habit grid.',inputSchema:{type:'object',properties:{name:{type:'string'}},required:['name']},execute(i){S.habits.push({id:'h'+uid(),name:i.name});return 'ok'}}
+];
+async function chatSend(text){
+ if(!SAMPLE){chatAdd('a','Claude chat only works inside the Claude version of the planner.');return}
+ if(chatBusy){chatAdd('t','Still working on your last message…');return}
+ chatBusy=true;$('#chatsend').disabled=true;chatAdd('u',text);const out=chatAdd('a','Thinking… (the first time, Claude asks you to allow it)');const ac=new AbortController();const tmo=setTimeout(()=>ac.abort(),120000);
+ const snap=clone(S);let changed=0;
+ const tools=CHAT_TOOLS.map(t=>({...t,execute:async inp=>{const r=t.execute(inp);if(t.name!=='find_points'){changed++;const el=chatAdd('t','✓ '+t.name.replace(/_/g,' '));$('#chatlog').insertBefore(el,out)}return r}}));
+ const ctx=`You edit a personal goal planner for 2027 through tools. Today is ${today()}. Current plan (JSON):\n${planSummary()}\n\nRules: make the change the person asks for using the tools, then reply in one or two short, friendly sentences saying exactly what changed (dates written like "14 Feb"). If the request is unclear, ask one short question and change nothing. Only delete when clearly asked. Use find_points before ticking syllabus points. You cannot change the design or add features; say they can ask for that in their Claude project.`;
+ const input=[...chatHist,{role:'user',content:ctx+'\n\nRequest: '+text}];
+ try{const r=await SAMPLE(input,{tools,cache:false,signal:ac.signal,onText:({text})=>{out.textContent=text||'Thinking…'}});out.textContent=r.text||'Done.';chatHist.push({role:'user',content:text},{role:'assistant',content:r.text||'Done.'});chatHist=chatHist.slice(-12);
+  if(changed){undoSnap=snap;$('#chatundo').hidden=false;edited();route()}}
+ catch(e){out.textContent=ac.signal.aborted?'No answer after 2 minutes. Check for a permission box from Claude, then try again.':e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude chat isn\'t allowed here.':'Something went wrong: '+(e&&e.message||'try again');if(changed){undoSnap=snap;$('#chatundo').hidden=false;edited();route()}}
+ clearTimeout(tmo);chatBusy=false;$('#chatsend').disabled=false;$('#chatin').focus();
+}
+addEventListener('hashchange',()=>{closePanel();if(sideOpen){sideOpen=false;$('#side').classList.remove('open');document.querySelector('.sideback').classList.remove('open')}route()});
+document.fonts?.ready.then(draw);
+boot();
+}
+</script>
+</body>
+</html>

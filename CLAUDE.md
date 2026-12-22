@@ -1,0 +1,31 @@
+# Route 01 - 2027
+
+A personal goal planner for 2027. The whole app is the single file `index.html`: plain HTML, CSS and JavaScript, with no build step.
+
+## Deploying
+GitHub Pages serves this repo from `main`. Every push to `main` goes live in a minute or two. To update the site, edit `index.html`, commit and push.
+
+**This repo is public.** Never commit personal goals, notes, backups, email addresses or study files. Personal data stays in the browser. New plans start with no goals of the owner's own (`DEF.goals`, `starterNotes()` are empty on purpose).
+
+## Keep these
+- **Two themes, switchable on every page:**
+  - **Topo:** a dark contour map with a glowing trail and gold accents.
+  - **Road:** a white page with a black road, white dashes and yellow accents.
+- **Landscape, squiggly roadmaps.** Zooming in shows more detail. Tapping a stop opens the side panel for editing.
+- **Unlocking:** finished parts are bright and colourful. The future stays dull grey with locks, and the next stop pulses.
+- **Re-planning:**
+  - Missed days are shared out over the remaining days, capped at double the normal daily time.
+  - Overdue milestones get re-spread between 3 days from today and the finish date.
+  - If catching up isn't possible, offer "Add 4 weeks".
+  - Always show a "Your plan was adjusted" note.
+- **My folders:** a card for every goal under the home page roadmap, with add, edit, delete and undo. A folder is a goal. The sidebar and the cards are the same list in the same order (`folderGroups()`).
+- **Folders inside folders:** plain subfolders in `S.folders`, with no dates and no effect on the plan. Files upload into any folder.
+- **Vision board:** draggable sticky notes on their own page (`#vision`), saved in `S.notes`.
+- **Calendar:** the owner's Google Calendar embedded on its own page (`#calendar`). The site is public, so the account email is typed in on the page and kept only in localStorage `route01-calendar`. Never put it in this repo, `S` or a backup.
+- **Confetti:** ticking off one task throws a small burst; finishing all of the day's stops and review tests fills the screen with a "Day done" message (`actAndCheer()`). Never on unticking, and no confetti under reduced motion.
+- **Asai slides:** the owner studies Chemistry from the Asai slide decks (60 decks, not in this repo). `SLIDES` maps every syllabus point to its slides. `planPts()` places a whole deck on one day, and `CHEM_DUE` holds the topic dates. Never add the decks themselves here: the site is public and they contain Cambridge past-paper questions.
+- **Sidebar:** can be hidden and brought back.
+- **Grown-up look:** no childish pastels and no sketchbook style.
+
+## Data
+Saved in the browser (localStorage key `plan2027v2`; never rename it, or saved plans disappear). When running as a Claude artifact, it also syncs through the artifact database. Backup and Restore are under Goals. Uploaded files are kept separately in the browser's IndexedDB (`route01-files`, 50 MB per file) and are not part of the backup.
