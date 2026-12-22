@@ -18,6 +18,8 @@ GitHub Pages serves this repo from `main`. Every push to `main` goes live in a m
   - Overdue milestones get re-spread between 3 days from today and the finish date.
   - If catching up isn't possible, offer "Add 4 weeks".
   - Always show a "Your plan was adjusted" note.
+- **Getting ahead:** a point ticked before its planned day comes off that day (`p.early`, `dayLoads()`, `isClear()`). The day gets lighter, or clear, and a clear day never counts as missed. No other point, date or free weekend moves, so the printed poster stays right. Each change is listed in "Your plan was adjusted" (`aheadNotes()`) and shown when ticking. Unticking puts it back.
+- **All points:** a pull-up list on the home page (`#sheet`) with every Chemistry and Maths point and its planned day. Ticks are the same ones as everywhere else.
 - **My folders:** a card for every goal under the home page roadmap, with add, edit, delete and undo. A folder is a goal. The sidebar and the cards are the same list in the same order (`folderGroups()`).
 - **Folders inside folders:** plain subfolders in `S.folders`, with no dates and no effect on the plan. Files upload into any folder.
 - **Vision board:** draggable sticky notes on their own page (`#vision`), saved in `S.notes`.
