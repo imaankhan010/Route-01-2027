@@ -319,6 +319,8 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
  [['chem',s.goals.find(x=>x.id==='gchem')?.ms],['math',s.goals.find(x=>x.id==='gmath')?.ms],['math',s.dropped?.gmath]].forEach(([k,ms])=>{const T=Object.fromEntries(SYL[k].flatMap(t=>t[1]).map(x=>[x[0],x]));(ms||[]).forEach(m=>(m.subs||[]).forEach(x=>{const n=T[x.c];if(!n||n[2].length!==x.pts.length)return;x.t=n[1];x.pts.forEach((p,j)=>{p.t=n[2][j][0];p.ext=!!n[2][j][1]})}))});
  /* The old pink and purple folder colours become green and blue, once: colours picked later stay */
  if(!s.settings.green1){const to={'#ff5fa2':'#35c24a','#c86bff':'#3b74ff','#7b6cff':'#3b74ff'};s.goals.forEach(g=>{g.color=to[String(g.color).toLowerCase()]||g.color});s.settings.green1=true}
+ /* a topic could once be marked done with its points unticked (the button moved on to the next topic): the points decide */
+ s.goals.forEach(g=>g.ms.forEach(m=>{if(m.subs?.some(x=>x.pts.length)){m.done=m.subs.every(x=>x.pts.every(p=>p.done));delete m.early;delete m.eseen}}));
  s.retro??={};s.focus??={};s.tests??={};s.goals.forEach(g=>g.ms.forEach(m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&!p.at)p.at=ymd(new Date())}))));s.notes??=starterNotes();s.folders??=[];s.fbin??=[];
  s.goals.forEach(g=>{if(!['topo','road'].includes(g.theme))g.theme='topo';g.ms.forEach(m=>{m.notes??='';m.steps??=[]})});return s}
 let S;
@@ -402,10 +404,10 @@ function sylHTML(g,list,openTop,when){
   return `<details class="syl" data-k="${m.id}"${openTop||OPEN.has(m.id)?' open':''}><summary><span class="sname">${esc(m.text)}</span>${minibar(d,n,c)}<span class="note">${d}/${n}</span></summary>${m.subs.map(s=>{const [sd,sn]=cnt(s.pts);
    return `<details class="syl2" data-k="${s.id}"${OPEN.has(s.id)?' open':''}><summary><span class="code">${esc(s.c)}</span><span class="sname">${esc(s.t)}</span>${minibar(sd,sn,c)}<span class="note">${sd}/${sn}</span></summary>${slideBox(g,s)}${s.pts.map((p,j)=>ptRow(g,m,s,p,j,c).replace('<span class="ptxt">',()=>'<span class="ptxt">'+(when?when(p):''))).join('')}</details>`}).join('')}</details>`}).join('');
 }
-/* getting ahead: a point ticked before its planned day (p.early), or a milestone reached before its date (m.early), comes off that day and makes it lighter.
+/* getting ahead: a point ticked before its planned day (p.early) comes off that day and makes it lighter.
    Nothing else moves, so the study week, free weekends, finish date and the printed wall poster stay right. Unticking puts it back. */
-const isAhead=x=>{const at=x.p.done?(x.p.early?x.p.at:''):x.m.done?x.m.early:'';return !!at&&at<x.date};
-function dayLoads(g){const o={};if(hasSyl(g))planPts(g).forEach(x=>{const w=o[x.date]??={n:0,done:0,ahead:[]};w.n++;if(x.p.done||x.m.done)w.done++;if(isAhead(x))w.ahead.push(x)});return o}
+const isAhead=x=>!!(x.p.done&&x.p.early&&x.p.at<x.date);
+function dayLoads(g){const o={};if(hasSyl(g))planPts(g).forEach(x=>{const w=o[x.date]??={n:0,done:0,ahead:[]};w.n++;if(x.p.done)w.done++;if(isAhead(x))w.ahead.push(x)});return o}
 const shareOf=w=>w?1-w.ahead.length/w.n:1;
 const isClear=(g,d,L)=>active(g,d)&&shareOf((L||dayLoads(g))[d])===0;
 /* every point planned for the day is ticked: the stop is finished by itself, and nothing from later days is pulled in */
@@ -413,11 +415,13 @@ const isFin=(g,d,L)=>{const w=(L||dayLoads(g))[d];return active(g,d)&&!!w&&w.don
 const doneOn=(g,d,L)=>(S.dlog[d]||[]).includes(g.id)||isFin(g,d,L);
 /* what one day holds for a goal: its own points, the topics they belong to, and points still open from earlier days */
 function dayWork(g,d){const P=hasSyl(g)?planPts(g):[],pts=P.filter(x=>x.date===d),m=nextMs(g);
- return {pts,n:cnt(pts.map(x=>x.p)),open:pts.find(x=>!x.p.done&&!x.m.done),fin:isFin(g,d),clr:isClear(g,d),late:P.filter(x=>x.date<d&&x.date<today()&&!x.m.done&&(!x.p.done||x.p.at===today()&&!x.p.early)),
+ return {pts,n:cnt(pts.map(x=>x.p)),open:pts.find(x=>!x.p.done),fin:isFin(g,d),clr:isClear(g,d),late:P.filter(x=>x.date<d&&x.date<today()&&(!x.p.done||x.p.at===today()&&!x.p.early)),
   topic:pts.length?andList([...new Set(pts.map(x=>x.m.text))]):m?m.text:''}}
 const finText=w=>w.clr?'Done early':'Done for '+(day===today()?'today':'this day');
 function setPt(g,m,p,on){p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
-function setMs(m,on){m.done=on;delete m.early;delete m.eseen;if(on&&m.date>today())m.early=today()}
+/* a topic with syllabus points is done only when every point is ticked, never by hand. Other milestones are ticked by hand */
+const byPts=m=>msPts(m).length>0;
+function setMs(m,on){if(byPts(m)){if(!tDone)toast(`${m.text} finishes by itself when all its points are ticked.`);return}m.done=on}
 const dayName=d=>d===today()?'today':nice(d,{weekday:'short',day:'numeric',month:'short'});
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 /* "2.1 Elements, compounds and mixtures" for a whole subtopic, "1.1.1 to 1.1.3" for part of one */
@@ -425,13 +429,13 @@ function ptNames(xs){const by=new Map();xs.forEach(x=>by.set(x.s,[...(by.get(x.s
  js.sort((a,b)=>a-b);const runs=[];js.forEach(j=>{const l=runs[runs.length-1];if(l&&l[1]===j-1)l[1]=j;else runs.push([j,j])});return runs.flatMap(([a,b])=>b>a+1?[`${s.c}.${a+1} to ${s.c}.${b+1}`]:[...new Set([a,b])].map(j=>`${s.c}.${j+1}`))}))}
 function aheadLine(g,d,xs){const p=plan(g,d),D=cap(dayName(d));return `${g.title}: ${ptNames(xs)} ${xs.length>1?'are':'is'} already done, so ${p.today?`${D==='Today'?'today':D} is now ${p.today<p.full?`${fmtMin(p.today)} instead of ${fmtMin(p.full)}`:'a little lighter'}`:`there is nothing left for it ${D==='Today'?'today':'on '+D}`}.`}
 /* every change from getting ahead that has not been dismissed yet, from today on */
-function aheadNotes(){const t=today(),out=[];S.goals.forEach(g=>{const L=dayLoads(g),fresh=x=>x.p.done?!x.p.eseen:!x.m.eseen;
+function aheadNotes(){const t=today(),out=[];S.goals.forEach(g=>{const L=dayLoads(g),fresh=x=>!x.p.eseen;
   const days=Object.keys(L).filter(d=>d>=t&&active(g,d)&&L[d].ahead.some(fresh)).sort();if(!days.length)return;
   days.forEach(d=>out.push(aheadLine(g,d,L[d].ahead)));
-  if(PAIR.includes(g.id)){const all=planPts(g),subs=[...new Set(days.flatMap(d=>L[d].ahead.filter(x=>x.p.done&&fresh(x)).map(x=>x.s)))];
+  if(PAIR.includes(g.id)){const all=planPts(g),subs=[...new Set(days.flatMap(d=>L[d].ahead.filter(fresh).map(x=>x.s)))];
    const mv=subs.map(s=>{const fin=subDone(s);if(!fin||(S.tests[s.id]||[]).length)return null;const was=sunOnOrAfter(addDays(all.filter(x=>x.s===s).reduce((a,x)=>x.date>a?x.date:a,''),7)),now=sunOnOrAfter(addDays(fin,7));return now<was&&now>=t?`${s.c} on ${dayName(now)} (was ${dayName(was)})`:null}).filter(Boolean);
    if(mv.length)out.push(`${g.title}: review tests come up sooner for ${andList(mv.length>4?[...mv.slice(0,3),mv.length-3+' more']:mv)}.`)}
-  const late=planPts(g).filter(x=>x.date<t&&!x.p.done&&!x.m.done).length;
+  const late=planPts(g).filter(x=>x.date<t&&!x.p.done).length;
   if(late)out.push(`${g.title}: ${late} earlier point${late>1?'s are':' is'} still open, so use the freed time for ${late>1?'those':'that'} first.`)});
  return out}
 function adjustedCard(){const A=aheadNotes();if(!S.replanLog.length&&!A.length)return '';
@@ -941,7 +945,7 @@ function panelHTML(){
  if(sel.type==='folder'||sel.type==='fnew')return folderPanel(close);
  if(sel.type==='ms'){const g=S.goals.find(x=>x.id===sel.gid),m=g&&g.ms.find(x=>x.id===sel.mid);if(!m)return close;
   return `${close}<div class="note">${esc(g.title)}</div><h2 style="font-size:28px;margin:4px 0 6px">${m.done?'Unlocked':'Milestone'}</h2>
-  <button class="btn${m.done?' ghost':''}" data-act="pmdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>
+  ${byPts(m)?`<p class="note">${m.done?'All its points are ticked. Untick one to reopen it.':'Unlocks by itself when every point below is ticked.'}</p>`:`<button class="btn${m.done?' ghost':''}" data-act="pmdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`}
   <div class="prow"><label for="p-text">Milestone</label><input class="inp" id="p-text" data-p="text" value="${esc(m.text)}"></div>
   <div class="prow"><label for="p-date">Date</label><input class="inp" type="date" id="p-date" data-p="date" value="${m.date}"><span class="note">${rel(m.date)}</span></div>
   ${m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m));return `<div class="prow"><label>Syllabus points · ${c[0]} of ${c[1]} covered</label>${sylHTML(g,[m],true)}</div>`})():''}
@@ -967,7 +971,7 @@ function panelHTML(){
   <p>${fin?`<b>${finText(w)}.</b> You've ticked all ${w.n[1]} points planned for ${day===today()?'today':'this day'}. Anything more is extra, and it makes later days lighter.${PAIR.includes(g.id)?`<br><button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin-top:12px">See what else you can tick off</button>`:''}`:`${day===today()?'Today':'This day'}: <b>${fmtMin(dmins(g,day))}</b> on <b>${esc(w.topic||'the finish')}</b>${w.pts.length?`, ${w.n[0]} of ${w.n[1]} points done`:m?` (due ${nice(m.date,{day:'numeric',month:'long'})}, ${rel(m.date)})`:''}.`}</p>
   ${/* only this day's points, ticked ones crossed off, so the list never refills; then anything still open from earlier days */(()=>{const all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]),L=w.late;return (w.pts.length?`<div class="prow"><label>Points for ${day===today()?'today':'this day'}</label>${w.pts.map(row).join('')}</div>`:hasSyl(g)&&m&&m.subs?.length?'<p class="note">No new points planned for this day. Go over what you have covered.</p>':'')+(L.length?`<div class="prow"><label>Still open from earlier days</label>${L.slice(0,8).map(row).join('')}${L.length>8?`<p class="note">and ${L.length-8} more in All points</p>`:''}</div>`:'')})()}
   ${m&&m.steps.length?`<div class="prow"><label>Steps for this milestone</label>${m.steps.map(s=>`<div class="steprow"><button class="box${s.done?' on':''}" data-act="pstep2" data-m="${m.id}" data-id="${s.id}" aria-pressed="${s.done}" aria-label="Step done">${s.done?tick:''}</button><span>${esc(s.text)}</span></div>`).join('')}</div>`:''}
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${fin?'':`<button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>`}${m?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a>${PAIR.includes(g.id)&&hasSyl(g)&&!fin?`<button class="btn ghost" data-act="sheet" data-id="${g.id}">All points</button>`:''}</div>`}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${fin?'':`<button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>`}${m&&!byPts(m)?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a>${PAIR.includes(g.id)&&hasSyl(g)&&!fin?`<button class="btn ghost" data-act="sheet" data-id="${g.id}">All points</button>`:''}</div>`}
  return close;
 }
 const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
@@ -1079,7 +1083,7 @@ function act(b){
  if(a==='ropen')openPanel({type:'retro',gid:curId,rid:id});
  if(a==='rate'){const gid=sel&&sel.type==='retro'?sel.gid:curId;const R=S.retro[gid]??={};const r=R[id]??={};r[b.dataset.d]=((r[b.dataset.d]||0)+1)%4;if(!r[b.dataset.d])delete r[b.dataset.d];save();const inP=!!b.closest('#panel');if(sel)$('#panel').innerHTML=panelHTML();const sc=scrollY;route();scrollTo(0,sc);(inP?$('#panel'):$('#view'))?.querySelector(`[data-act=rate][data-id="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
  if(a==='ptick'){const g=S.goals.find(x=>x.id===b.dataset.g),m=g&&g.ms.find(x=>x.id===b.dataset.m),s=m&&m.subs.find(x=>x.id===b.dataset.s),p=s&&s.pts.find(x=>x.id===id);if(!p)return;
-  const wasEarly=p.early;setPt(g,m,p,!p.done);m.done=msPts(m).every(q=>q.done);if(!m.done)delete m.early;edited();sayAhead(g,p,wasEarly);const inSheet=!!b.closest('#sheet'),box=b.closest('#panel')?'#panel':inSheet?'#sheet':'#view',nth=[...$(box).querySelectorAll(`[data-act=ptick][data-id="${id}"]`)].indexOf(b);const sc=scrollY;
+  const wasEarly=p.early;setPt(g,m,p,!p.done);m.done=msPts(m).every(q=>q.done);edited();sayAhead(g,p,wasEarly);const inSheet=!!b.closest('#sheet'),box=b.closest('#panel')?'#panel':inSheet?'#sheet':'#view',nth=[...$(box).querySelectorAll(`[data-act=ptick][data-id="${id}"]`)].indexOf(b);const sc=scrollY;
   if(sel)$('#panel').innerHTML=panelHTML();
   if(cur==='goal'){$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else{route();scrollTo(0,sc)}
   if(inSheet)drawSheet();
@@ -1089,7 +1093,7 @@ function act(b){
  if(a==='shtab'){SH=id;$('#shbody').scrollTop=0;drawSheet();$(`#sheet [data-act=shtab][data-id="${id}"]`)?.focus()}
  if(a==='lesson'){OPEN.add(b.dataset.m);OPEN.add(id);setTimeout(()=>document.querySelector(`details[data-k="${id}"]`)?.scrollIntoView({block:'start'}),60);return}
  if(a==='sylall'){const g=S.goals.find(x=>x.id===curId);g.ms.forEach(m=>(m.subs||[]).forEach(s=>{if(b.dataset.o==='1'){OPEN.add(m.id);OPEN.add(s.id)}else{OPEN.delete(m.id);OPEN.delete(s.id)}}));const sc=scrollY;route();scrollTo(0,sc)}
- if(a==='dismiss'){S.replanLog=[];S.goals.forEach(g=>g.ms.forEach(m=>{if(m.early)m.eseen=true;msPts(m).forEach(p=>{if(p.early)p.eseen=true})}));save();route()}
+ if(a==='dismiss'){S.replanLog=[];S.goals.forEach(g=>g.ms.forEach(m=>{msPts(m).forEach(p=>{if(p.early)p.eseen=true})}));save();route()}
  if(a==='extend'){const g=S.goals.find(x=>x.id===id);const ne=addDays(g.end>today()?g.end:today(),28);g.end=ne;S.settings.replanned='';replan();S.replanLog=S.replanLog.filter(l=>l.gid!==id).concat([{type:'ext',gid:id,text:`${g.title}: finish moved to ${nice(ne,{day:'numeric',month:'long',year:'numeric'})}.`}]);edited();route()}
  if(a==='pmdone'){const [,m]=curMs();setMs(m,!m.done);edited();$('#panel').innerHTML=panelHTML();redraw()}
  if(a==='pmdel'){const [g]=curMs();g.ms=g.ms.filter(x=>x.id!==sel.mid);edited();closePanel();route()}
@@ -1166,13 +1170,13 @@ const CHAT_TOOLS=[
  {name:'add_milestone',description:'Add a milestone to a goal.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},text:{type:'string'},date:{type:'string'},notes:{type:'string'}},required:['goal_id','text','date']},
   execute(i){const g=G(i.goal_id);if(!isD(i.date))throw new Error('bad date');const m={id:uid(),text:i.text,date:i.date,done:false,notes:i.notes||'',steps:[]};g.ms.push(m);return {id:m.id}}},
  {name:'update_milestone',description:'Change a milestone: text, date, notes or done.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},milestone_id:{type:'string'},text:{type:'string'},date:{type:'string'},notes:{type:'string'},done:{type:'boolean'}},required:['goal_id','milestone_id']},
-  execute(i){const g=G(i.goal_id);const m=g.ms.find(x=>x.id===i.milestone_id);if(!m)throw new Error('no milestone');if(i.text)m.text=i.text;if(i.date){if(!isD(i.date))throw new Error('bad date');m.date=i.date}if(i.notes!=null)m.notes=i.notes;if(typeof i.done==='boolean')setMs(m,i.done);return 'ok'}},
+  execute(i){const g=G(i.goal_id);const m=g.ms.find(x=>x.id===i.milestone_id);if(!m)throw new Error('no milestone');if(i.text)m.text=i.text;if(i.date){if(!isD(i.date))throw new Error('bad date');m.date=i.date}if(i.notes!=null)m.notes=i.notes;if(typeof i.done==='boolean'){if(byPts(m))throw new Error('This topic is done when all its points are ticked. Use set_points_done');m.done=i.done}return 'ok'}},
  {name:'delete_milestone',description:'Delete a milestone. Only when clearly asked.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},milestone_id:{type:'string'}},required:['goal_id','milestone_id']},
   execute(i){const g=G(i.goal_id);g.ms=g.ms.filter(x=>x.id!==i.milestone_id);return 'ok'}},
  {name:'find_points',description:'Search a syllabus goal for points by code prefix (e.g. "1.1" or "3.2.4") or words. Returns up to 40 points with ids.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},query:{type:'string'}},required:['goal_id','query']},
   execute(i){const g=G(i.goal_id),q=String(i.query).toLowerCase().trim(),out=[];g.ms.forEach(m=>(m.subs||[]).forEach(s=>s.pts.forEach((p,j)=>{const code=s.c+'.'+(j+1);if(code===q||code.startsWith(q+'.')||s.c===q||(q.length>2&&!/^[\d.]+$/.test(q)&&(p.t+' '+s.t).toLowerCase().includes(q)))out.push({id:p.id,code,text:p.t.slice(0,90),done:p.done})})));return out.slice(0,40)}},
  {name:'set_points_done',description:'Tick or untick syllabus points by id.',inputSchema:{type:'object',properties:{goal_id:{type:'string'},point_ids:{type:'array',items:{type:'string'}},done:{type:'boolean'}},required:['goal_id','point_ids','done']},
-  execute(i){const g=G(i.goal_id);let n=0;g.ms.forEach(m=>{(m.subs||[]).forEach(s=>s.pts.forEach(p=>{if(i.point_ids.includes(p.id)){setPt(g,m,p,i.done);n++}}));if(m.subs&&m.subs.length){m.done=msPts(m).every(q=>q.done);if(!m.done)delete m.early}});return {changed:n}}},
+  execute(i){const g=G(i.goal_id);let n=0;g.ms.forEach(m=>{(m.subs||[]).forEach(s=>s.pts.forEach(p=>{if(i.point_ids.includes(p.id)){setPt(g,m,p,i.done);n++}}));if(m.subs&&m.subs.length)m.done=msPts(m).every(q=>q.done)});return {changed:n}}},
  {name:'add_habit',description:'Add a habit to the weekly habit grid.',inputSchema:{type:'object',properties:{name:{type:'string'}},required:['name']},execute(i){S.habits.push({id:'h'+uid(),name:i.name});return 'ok'}}
 ];
 async function chatSend(text){
