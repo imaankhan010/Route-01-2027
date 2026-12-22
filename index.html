@@ -171,6 +171,7 @@ details.syl2>summary .sname{flex:1;font-weight:600}
 .lessons{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:14px}.lsn{display:flex;gap:8px;padding:4px 0}.lsn a{color:var(--ink);font-weight:700}
 .slides{margin:2px 4px 6px 34px;font-size:13px;color:var(--mute)}.slides b{color:var(--ink)}.sref{display:block;font-size:13px;font-weight:700;color:var(--acc)}
 .ptxt{flex:1;font-size:15px;padding-top:3px}
+.pt .box.on~.pnum,.pt .box.on~.ptxt .pword{color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
 .ext{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .sylhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 @media(max-width:640px){.sbar{width:44px}.pt{padding-left:6px}details.syl2{margin-left:8px}.slides{margin-left:6px}}
@@ -377,7 +378,7 @@ const pct=([d,n])=>n?Math.round(d/n*100):0;
 function nextPt(g,m){for(const x of m?[m]:sortedMs(g))for(const s of x.subs||[]){const j=lessonsOf(g,s).flatMap(l=>l.js).find(k=>!s.pts[k].done);if(j!==undefined)return {m:x,s,p:s.pts[j],code:s.c+'.'+(j+1),sl:slideOf(g,s,j)}}return null}
 const OPEN=new Set();
 const minibar=(d,n,c)=>`<span class="sbar" aria-hidden="true"><i style="width:${n?Math.round(d/n*100):0}%;background:${c}"></i></span>`;
-const ptRow=(g,m,s,p,j,c)=>`<div class="pt"><button class="box${p.done?' on':''}" style="${p.done?`background:${c};border-color:${c}`:''}" data-act="ptick" data-g="${g.id}" data-m="${m.id}" data-s="${s.id}" data-id="${p.id}" aria-pressed="${p.done}" aria-label="Covered ${esc(s.c)}.${j+1}">${p.done?tick:''}</button><span class="pnum">${esc(s.c)}.${j+1}</span><span class="ptxt">${esc(p.t)}${p.ext?'<em class="ext">Extended</em>':''}${(r=>r?`<span class="sref">${r}</span>`:'')(slideOf(g,s,j))}</span></div>`;
+const ptRow=(g,m,s,p,j,c)=>`<div class="pt"><button class="box${p.done?' on':''}" style="${p.done?`background:${c};border-color:${c}`:''}" data-act="ptick" data-g="${g.id}" data-m="${m.id}" data-s="${s.id}" data-id="${p.id}" aria-pressed="${p.done}" aria-label="Covered ${esc(s.c)}.${j+1}">${p.done?tick:''}</button><span class="pnum">${esc(s.c)}.${j+1}</span><span class="ptxt"><span class="pword">${esc(p.t)}</span>${p.ext?'<em class="ext">Extended</em>':''}${(r=>r?`<span class="sref">${r}</span>`:'')(slideOf(g,s,j))}</span></div>`;
 function sylHTML(g,list,openTop){
  const all=sortedMs(g);
  return list.filter(m=>m.subs&&m.subs.length).map(m=>{const c=BRIGHT[all.indexOf(m)%8];const [d,n]=cnt(msPts(m));
@@ -900,7 +901,7 @@ function panelHTML(){
  if(sel.type==='step'){const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;const m=nextMs(g);const on=(S.dlog[day]||[]).includes(g.id);
   return `${close}<div class="note">${pd(day).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="font-size:28px;margin:4px 0 6px">${esc(g.title)}</h2>
   <p>Today: <b>${fmtMin(dmins(g,day))}</b> towards <b>${esc(m?m.text:'the finish')}</b>${m?` (due ${nice(m.date,{day:'numeric',month:'long'})}, ${rel(m.date)})`:''}.</p>
-  ${m&&m.subs&&m.subs.length?(()=>{const c=BRIGHT[sortedMs(g).indexOf(m)%8];const rows=[];for(const s of m.subs)lessonsOf(g,s).flatMap(l=>l.js).forEach(j=>{const p=s.pts[j];if(!p.done&&rows.length<4)rows.push(ptRow(g,m,s,p,j,c))});return rows.length?`<div class="prow"><label>Next syllabus points</label>${rows.join('')}</div>`:''})():''}
+  ${/* points ticked while this panel is open stay listed, crossed off, so a mistake can be unticked */(()=>{const rows=[];let left=4;sortedMs(g).forEach((x,i)=>{for(const s of x.subs||[])lessonsOf(g,s).flatMap(l=>l.js).forEach(j=>{const p=s.pts[j];if(sel.ticked?.includes(p.id)||(x===m&&!p.done&&left>0&&left--))rows.push(ptRow(g,x,s,p,j,BRIGHT[i%8]))})});return rows.length?`<div class="prow"><label>Next syllabus points</label>${rows.join('')}</div>`:''})()}
   ${m&&m.steps.length?`<div class="prow"><label>Steps for this milestone</label>${m.steps.map(s=>`<div class="steprow"><button class="box${s.done?' on':''}" data-act="pstep2" data-m="${m.id}" data-id="${s.id}" aria-pressed="${s.done}" aria-label="Step done">${s.done?tick:''}</button><span>${esc(s.text)}</span></div>`).join('')}</div>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>${m?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a></div>`}
  return close;
@@ -1001,6 +1002,7 @@ function act(b){
  if(a==='rate'){const gid=sel&&sel.type==='retro'?sel.gid:curId;const R=S.retro[gid]??={};const r=R[id]??={};r[b.dataset.d]=((r[b.dataset.d]||0)+1)%4;if(!r[b.dataset.d])delete r[b.dataset.d];save();const inP=!!b.closest('#panel');if(sel)$('#panel').innerHTML=panelHTML();const sc=scrollY;route();scrollTo(0,sc);(inP?$('#panel'):$('#view'))?.querySelector(`[data-act=rate][data-id="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
  if(a==='ptick'){const g=S.goals.find(x=>x.id===b.dataset.g),m=g&&g.ms.find(x=>x.id===b.dataset.m),s=m&&m.subs.find(x=>x.id===b.dataset.s),p=s&&s.pts.find(x=>x.id===id);if(!p)return;
   p.done=!p.done;if(p.done)p.at=today();else delete p.at;m.done=msPts(m).every(q=>q.done);edited();const inPanel=!!b.closest('#panel');const sc=scrollY;
+  if(sel&&sel.type==='step'&&p.done)(sel.ticked??=[]).push(p.id);
   if(sel)$('#panel').innerHTML=panelHTML();
   if(cur==='goal'){$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else{route();scrollTo(0,sc)}
   (inPanel?$('#panel'):$('#view'))?.querySelector(`[data-act=ptick][data-id="${id}"]`)?.focus({preventScroll:true})}
