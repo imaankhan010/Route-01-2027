@@ -25,6 +25,7 @@ GitHub Pages serves this repo from `main`. Every push to `main` goes live in a m
 - **Confetti:** ticking off one task throws a small burst; finishing all of the day's stops and review tests fills the screen with a "Day done" message (`actAndCheer()`). Never on unticking, and no confetti under reduced motion.
 - **Asai slides:** the owner studies Chemistry from the Asai slide decks (60 decks, not in this repo). `SLIDES` maps every syllabus point to its slides. `planPts()` places a whole deck on one day, and `CHEM_DUE` holds the topic dates. Never add the decks themselves here: the site is public and they contain Cambridge past-paper questions.
 - **Maths papers:** the owner sits P1, P3, P5 and P6 (`MATH_PAPERS`, dates in `MATH_DUE`), 12 hours a week. Study starts Tue 22 Dec, and the days match the printed wall poster, so do not move them unasked. P2 and P4 stay in `SYL`, and a saved plan's own copies are kept in `S.dropped.gmath`.
+- **Syllabus wording:** `SYL` holds every point of 0620 and of 9709 P1, P3, P5 and P6, checked against Cambridge's 2027 syllabuses, in their order. `norm()` copies it into saved plans by code and position, so never reorder or drop points: ticks and ratings hang on them.
 - **Sidebar:** can be hidden and brought back.
 - **Grown-up look:** no childish pastels and no sketchbook style.
 
