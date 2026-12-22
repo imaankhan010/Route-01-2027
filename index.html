@@ -247,7 +247,7 @@ const nice=(s,o={day:'numeric',month:'short'})=>pd(s).toLocaleDateString(undefin
 const uid=()=>Math.random().toString(36).slice(2,9);
 const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-const BRIGHT=['#35c24a','#ffb627','#3ec7a8','#3b74ff','#ff7a59','#40b4ff','#c98546','#9be15d'];
+const BRIGHT=['#3b74ff','#ffb627','#3ec7a8','#ff7a59','#35c24a','#c98546','#40b4ff','#9be15d'];
 const GCOL=['#ff7a59','#40b4ff','#3ec7a8','#3b74ff','#ffb627','#35c24a'];
 
 function spread(start,end,names){const a=pd(start),b=pd(end),n=names.length;return names.map((t,i)=>({id:uid(),text:t,date:ymd(new Date(a.getTime()+(b-a)*((i+1)/n))),done:false,notes:'',steps:[]}))}
@@ -502,6 +502,10 @@ function buildMap(stops,opts){
  const doneN=stops.findIndex(s=>!s.done);const progress=doneN<0?n:doneN; // stops unlocked in order
  const unlocked=i=>stops[i].done;
  const col=i=>BRIGHT[i%BRIGHT.length];
+ // the current stop (the next one, or the last once all are done) is green and fades to yellow; the trail melts into it and out of it
+ const GO='#35c24a',YEL=skin==='topo'?'#ffb627':'#f7c600',now=progress<n?progress:n-1,gid='now'+hash(opts.key);
+ const fade=(k,a,b,cs)=>`<linearGradient id="${gid+k}" gradientUnits="userSpaceOnUse" x1="${a.x}" y1="0" x2="${b.x}" y2="0">${cs.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const fades=n?`<linearGradient id="${gid}m"><stop offset=".15" stop-color="${GO}"/><stop offset=".9" stop-color="${YEL}"/></linearGradient>`+fade('in',P[idx[now]],P[idx[now+1]],[[0,col(now)],[.55,col(now)],[.95,GO]])+fade('out',P[idx[n]],P[idx[n+1]],[[.05,GO],[.75,YEL]]):'';
  // background
  let bg='';
  if(skin==='topo'){
@@ -520,7 +524,7 @@ function buildMap(stops,opts){
  let lower='',upper='';
  for(let i=0;i<=n;i++){
   const d=seg(P,idx[i],idx[i+1]);const lit=i<n?unlocked(i):(n>0&&stops.every(s=>s.done));
-  const th=i<n?stops[i].theme:(stops[n-1]?.theme||skin);const c=i<n?col(i):'#ffb627';
+  const th=i<n?stops[i].theme:(stops[n-1]?.theme||skin);const c=i===n?`url(#${gid}out)`:i===now?`url(#${gid}in)`:col(i);
   if(th==='road'){
    if(lit)lower+=`<path d="${d}" stroke="#000" stroke-width="44" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${c}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="2.6" stroke-dasharray="12 16" fill="none" class="flow"/>`;
    else lower+=`<path d="${d}" stroke="${skin==='topo'?'#26262b':'#2c2c30'}" stroke-width="40" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${skin==='topo'?'#3c3c42':'#6a6a70'}" stroke-width="2" stroke-dasharray="12 16" fill="none"/>`;
@@ -531,16 +535,16 @@ function buildMap(stops,opts){
  }
  // stops
  let marks='';
- stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=i===progress,c=col(i),th=s.theme;
+ stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=i===progress,c=i===now?GO:col(i),th=s.theme;
   const up=p.y>VH/2;const ly=up?p.y-58:p.y+62;
   const txt=lit?'#ffffff':(skin==='topo'?'#8a8b91':'#8f8f94');
   const subc=skin==='topo'?(lit?c:'#6a6b70'):(lit?'#f7c600':'#6e6e73');
   let mk;
   if(th==='road')mk=lit?`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${c}" stroke="#141414" stroke-width="4"/><path d="M${p.x-10} ${p.y} l7 7 l13-14" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
-   :`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${isNext?'#fff':'#1c1c20'}" stroke="${isNext?'#141414':'#3c3c42'}" stroke-width="4"/>${isNext?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#141414" stroke-width="3"/>`:`<rect x="${p.x-8}" y="${p.y-2}" width="16" height="12" rx="2" fill="none" stroke="#9a9a94" stroke-width="2.4"/><path d="M${p.x-4.5} ${p.y-2} v-4 a4.5 4.5 0 0 1 9 0 v4" fill="none" stroke="#9a9a94" stroke-width="2.4"/>`}`;
+   :`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${isNext?`url(#${gid}m)`:'#1c1c20'}" stroke="${isNext?'#141414':'#3c3c42'}" stroke-width="4"/>${isNext?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#141414" stroke-width="3"/>`:`<rect x="${p.x-8}" y="${p.y-2}" width="16" height="12" rx="2" fill="none" stroke="#9a9a94" stroke-width="2.4"/><path d="M${p.x-4.5} ${p.y-2} v-4 a4.5 4.5 0 0 1 9 0 v4" fill="none" stroke="#9a9a94" stroke-width="2.4"/>`}`;
   else mk=lit?`<rect class="mk" x="${p.x-13}" y="${p.y-13}" width="26" height="26" transform="rotate(45 ${p.x} ${p.y})" fill="${c}" filter="url(#glow)"/>`
-   :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?(skin==='topo'?'#e8a93a':'#f7c600'):'#55565c'}" stroke-width="2.5"/>`;
-  const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="${skin==='topo'?'#e8a93a':'#f7c600'}" stroke-width="3" class="pulse"/>`:'';
+   :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${isNext?`url(#${gid}m)`:skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?`url(#${gid}m)`:'#55565c'}" stroke-width="2.5"/>`;
+  const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
   const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
   marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit?', done':''}. Open to edit">${ring}${mk}
@@ -560,7 +564,7 @@ function buildMap(stops,opts){
  const trav=(stops[Math.max(0,progress-1)]?.theme||skin)==='road'
   ?`<g class="bob"><g transform="translate(${tp.x} ${tp.y-44})"><circle cx="0" cy="-10" r="6" fill="${ink}"/><path d="M0 -4 v13 M0 0 l-8 4 M0 0 l8 -3 M0 9 l-6 10 M0 9 l6 9" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g></g>`
   :`<circle cx="${tp.x}" cy="${tp.y}" r="9" fill="#fff" filter="url(#glow)" class="bob"/>`;
- return {VW,VH,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${bg}${lower}${upper}${ends}${marks}${n?trav:''}`};
+ return {VW,VH,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${fades}</defs>${bg}${lower}${upper}${ends}${marks}${n?trav:''}`};
 }
 
 /* zoomable map mount */
