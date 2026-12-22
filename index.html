@@ -247,8 +247,8 @@ const nice=(s,o={day:'numeric',month:'short'})=>pd(s).toLocaleDateString(undefin
 const uid=()=>Math.random().toString(36).slice(2,9);
 const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-const BRIGHT=['#ff5fa2','#ffb627','#3ec7a8','#7b6cff','#ff7a59','#40b4ff','#c86bff','#9be15d'];
-const GCOL=['#ff7a59','#40b4ff','#3ec7a8','#c86bff','#ffb627','#ff5fa2'];
+const BRIGHT=['#35c24a','#ffb627','#3ec7a8','#3b74ff','#ff7a59','#40b4ff','#c98546','#9be15d'];
+const GCOL=['#ff7a59','#40b4ff','#3ec7a8','#3b74ff','#ffb627','#35c24a'];
 
 function spread(start,end,names){const a=pd(start),b=pd(end),n=names.length;return names.map((t,i)=>({id:uid(),text:t,date:ymd(new Date(a.getTime()+(b-a)*((i+1)/n))),done:false,notes:'',steps:[]}))}
 const DEF={
@@ -289,7 +289,7 @@ const CC=[
  ['Introduction to agent skills','2027-01-08',[['1','Lessons',['What are skills?','Creating your first skill','Configuration and multi-file skills','Skills vs. other Claude Code features','Sharing skills','Troubleshooting skills']]]]];
 function ccGoal(){
  const ms=CC.map((c,i)=>({id:uid(),text:(i+1)+'. '+c[0],date:c[1],done:false,notes:'Anthropic Academy: anthropic.skilljar.com',steps:[],subs:c[2].map(x=>({id:uid(),c:(i+1)+'.'+x[0],t:x[1],pts:x[2].map(t=>({id:uid(),t,ext:false,done:false}))}))}));
- return {id:'gcc',title:'Claude Code classes',cat:'Learning',start:'2026-12-28',end:'2027-01-08',hours:6,theme:'topo',color:'#c86bff',ms};
+ return {id:'gcc',title:'Claude Code classes',cat:'Learning',start:'2026-12-28',end:'2027-01-08',hours:6,theme:'topo',color:'#3b74ff',ms};
 }
 function starterNotes(){return []}
 /* a date on a free weekend moves back to the Friday */
@@ -317,6 +317,8 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
  if(!s.settings.start22){const g=PAIR.map(id=>s.goals.find(x=>x.id===id)).filter(g=>g&&g.start==='2026-12-21');g.forEach(x=>{x.start='2026-12-22'});if(g.some(x=>x.id==='gmath'))s.settings.startNote=true;s.settings.start22=true}
  /* Saved plans carry their own copy of the syllabus wording: keep it the same as SYL. Matched by code and position, so ids, ticks and ratings stay */
  [['chem',s.goals.find(x=>x.id==='gchem')?.ms],['math',s.goals.find(x=>x.id==='gmath')?.ms],['math',s.dropped?.gmath]].forEach(([k,ms])=>{const T=Object.fromEntries(SYL[k].flatMap(t=>t[1]).map(x=>[x[0],x]));(ms||[]).forEach(m=>(m.subs||[]).forEach(x=>{const n=T[x.c];if(!n||n[2].length!==x.pts.length)return;x.t=n[1];x.pts.forEach((p,j)=>{p.t=n[2][j][0];p.ext=!!n[2][j][1]})}))});
+ /* The old pink and purple folder colours become green and blue, once: colours picked later stay */
+ if(!s.settings.green1){const to={'#ff5fa2':'#35c24a','#c86bff':'#3b74ff','#7b6cff':'#3b74ff'};s.goals.forEach(g=>{g.color=to[String(g.color).toLowerCase()]||g.color});s.settings.green1=true}
  s.retro??={};s.focus??={};s.tests??={};s.goals.forEach(g=>g.ms.forEach(m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&!p.at)p.at=ymd(new Date())}))));s.notes??=starterNotes();s.folders??=[];s.fbin??=[];
  s.goals.forEach(g=>{if(!['topo','road'].includes(g.theme))g.theme='topo';g.ms.forEach(m=>{m.notes??='';m.steps??=[]})});return s}
 let S;

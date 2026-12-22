@@ -31,7 +31,7 @@ GitHub Pages serves this repo from `main`. Every push to `main` goes live in a m
 - **Maths papers:** the owner sits P1, P3, P5 and P6 (`MATH_PAPERS`, dates in `MATH_DUE`), 12 hours a week. Study starts Tue 22 Dec, and the days match the printed wall poster, so do not move them unasked. P2 and P4 stay in `SYL`, and a saved plan's own copies are kept in `S.dropped.gmath`.
 - **Syllabus wording:** `SYL` holds every point of 0620 and of 9709 P1, P3, P5 and P6, checked against Cambridge's 2027 syllabuses, in their order. `norm()` copies it into saved plans by code and position, so never reorder or drop points: ticks and ratings hang on them.
 - **Sidebar:** can be hidden and brought back.
-- **Grown-up look:** no childish pastels and no sketchbook style.
+- **Grown-up look:** no childish pastels and no sketchbook style. No pink or purple: the owner asked for green instead, paired with a strong blue (`BRIGHT`, `GCOL`).
 
 ## Data
 Saved in the browser (localStorage key `plan2027v2`; never rename it, or saved plans disappear). When running as a Claude artifact, it also syncs through the artifact database. Backup and Restore are under Goals. Uploaded files are kept separately in the browser's IndexedDB (`route01-files`, 50 MB per file) and are not part of the backup.
