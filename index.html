@@ -228,7 +228,7 @@ details.syl2>summary .sname{flex:1;font-weight:600}
 #sheet.open{transform:translate(-50%,0);visibility:visible}
 #sheet header{position:relative;padding:22px 20px 12px;border-bottom:1px solid var(--line)}
 #shbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 20px 96px}
-#shbody .pt{padding-left:4px}
+#shbody .pt,.daypts .pt{padding-left:4px}.daypts{padding:2px 0 10px}
 @media(max-width:640px){#sheet header{padding:22px 14px 10px}#shbody{padding:10px 12px 96px}}
 </style>
 <button id="pull" data-act="sheet" aria-haspopup="dialog" hidden></button>
@@ -403,10 +403,17 @@ function sylHTML(g,list,openTop,when){
 /* getting ahead: a point ticked before its planned day (p.early), or a milestone reached before its date (m.early), comes off that day and makes it lighter.
    Nothing else moves, so the study week, free weekends, finish date and the printed wall poster stay right. Unticking puts it back. */
 const isAhead=x=>{const at=x.p.done?(x.p.early?x.p.at:''):x.m.done?x.m.early:'';return !!at&&at<x.date};
-function dayLoads(g){const o={};if(hasSyl(g))planPts(g).forEach(x=>{const w=o[x.date]??={n:0,ahead:[]};w.n++;if(isAhead(x))w.ahead.push(x)});return o}
+function dayLoads(g){const o={};if(hasSyl(g))planPts(g).forEach(x=>{const w=o[x.date]??={n:0,done:0,ahead:[]};w.n++;if(x.p.done||x.m.done)w.done++;if(isAhead(x))w.ahead.push(x)});return o}
 const shareOf=w=>w?1-w.ahead.length/w.n:1;
 const isClear=(g,d,L)=>active(g,d)&&shareOf((L||dayLoads(g))[d])===0;
-const doneOn=(g,d,L)=>(S.dlog[d]||[]).includes(g.id)||isClear(g,d,L);
+/* every point planned for the day is ticked: the stop is finished by itself, and nothing from later days is pulled in */
+const isFin=(g,d,L)=>{const w=(L||dayLoads(g))[d];return active(g,d)&&!!w&&w.done===w.n};
+const doneOn=(g,d,L)=>(S.dlog[d]||[]).includes(g.id)||isFin(g,d,L);
+/* what one day holds for a goal: its own points, the topics they belong to, and points still open from earlier days */
+function dayWork(g,d){const P=hasSyl(g)?planPts(g):[],pts=P.filter(x=>x.date===d),m=nextMs(g);
+ return {pts,n:cnt(pts.map(x=>x.p)),open:pts.find(x=>!x.p.done&&!x.m.done),fin:isFin(g,d),clr:isClear(g,d),late:P.filter(x=>x.date<d&&x.date<today()&&!x.m.done&&(!x.p.done||x.p.at===today()&&!x.p.early)),
+  topic:pts.length?andList([...new Set(pts.map(x=>x.m.text))]):m?m.text:''}}
+const finText=w=>w.clr?'Done early':'Done for '+(day===today()?'today':'this day');
 function setPt(g,m,p,on){p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
 function setMs(m,on){m.done=on;delete m.early;delete m.eseen;if(on&&m.date>today())m.early=today()}
 const dayName=d=>d===today()?'today':nice(d,{weekday:'short',day:'numeric',month:'short'});
@@ -446,7 +453,7 @@ function replan(){
  if(!S.settings.ahead1){S.goals.forEach(g=>planPts(g).forEach(x=>{if(x.p.done&&x.p.at&&x.p.at<x.date)x.p.early=true}));S.settings.ahead1=true}
  if(S.settings.replanned===t){if(log.length){S.replanLog=[...S.replanLog,...log];save()}return}
  /* days cleared by getting ahead count as done, never as missed, even if dates move later */
- S.goals.forEach(g=>{const L=dayLoads(g);for(let k=S.settings.replanned||t;k<t;k=addDays(k,1))if(isClear(g,k,L)&&!(S.dlog[k]||[]).includes(g.id))(S.dlog[k]??=[]).push(g.id)});
+ S.goals.forEach(g=>{const L=dayLoads(g);for(let k=S.settings.replanned||t;k<t;k=addDays(k,1))if(isFin(g,k,L)&&!(S.dlog[k]||[]).includes(g.id))(S.dlog[k]??=[]).push(g.id)});
  S.goals.forEach(g=>{
   const und=sortedMs(g).filter(m=>!m.done);
   if(und.length&&und[0].date<t){
@@ -739,7 +746,7 @@ V.home=()=>{
  ${act.length?'<div class="mapbox" id="map"></div>':freeDay(day)?'':`<div class="card empty"><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
  ${(()=>{const up=S.goals.filter(g=>g.start>day).sort((a,b)=>a.start<b.start?-1:1);return up.length?`<div class="card" style="margin-top:14px"><h2 style="font-size:26px">Coming up</h2>${up.map(g=>{const np=nextPt(g),m=nextMs(g),c=hasSyl(g)?cnt(gPts(g)):null;return `<div class="row"><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">Starts ${nice(g.start,{weekday:'short',day:'numeric',month:'short'})} · ${rel(g.start)} · ${g.hours}h a week${c?` · ${c[1]} points`:''}<br>First up: ${esc(np?np.code+' '+np.p.t:(m?m.text:'Get started'))}</div></div><a class="btn ghost sm" href="#goal-${g.id}">Open</a></div>`}).join('')}</div>`:''})()}`}
  ${foldersHTML()}
- ${act.length?`<div class="two"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:26px">Stops</h2>${shGoals().length?'<button class="btn ghost sm" data-act="sheet">All points</button>':''}</div>${act.map(g=>{const on=done.includes(g.id),m=nextMs(g),clr=isClear(g,day);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}"${clr?' disabled':''} aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${clr?'Done early, so nothing is left for this day':`${esc(m?m.text:'Keep going')} · ${fmtMin(dmins(g,day))}`}${(()=>{const np=m&&nextPt(g,m);return np?`<br>${clr?'To get further ahead, next':'Next'} point ${esc(np.code)}: ${esc(np.p.t.length>90?np.p.t.slice(0,88)+'…':np.p.t)}${np.sl?` <b>(${np.sl[0].toLowerCase()==='s'?np.sl.toLowerCase():np.sl})</b>`:''}`:''})()}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>`}).join('')}</div>
+ ${act.length?`<div class="two"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:26px">Stops</h2>${shGoals().length?'<button class="btn ghost sm" data-act="sheet">All points</button>':''}</div>${act.map(g=>{const on=done.includes(g.id),w=dayWork(g,day),all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}"${w.fin?' disabled':''} aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${w.fin?`<b>${finText(w)}.</b> All ${w.n[1]} points planned for ${day===today()?'today':'this day'} are ticked.`:`${esc(w.topic||'Keep going')} · ${fmtMin(dmins(g,day))}${w.pts.length?` · ${w.n[0]} of ${w.n[1]} points done`:''}`}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>${w.fin&&PAIR.includes(g.id)?`<button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin:4px 0 12px">See what else you can tick off</button>`:''}${w.pts.length||w.late.length?`<div class="daypts">${w.pts.map(row).join('')}${w.late.length?`<p class="note"><b>Still open from earlier days</b></p>${w.late.slice(0,8).map(row).join('')}${w.late.length>8?`<p class="note">and ${w.late.length-8} more in All points</p>`:''}`:''}</div>`:''}`}).join('')}</div>
  <div class="card"><h2 style="font-size:26px">This week</h2>${week()}</div></div>`:''}`;
 };
 function week(){
@@ -949,12 +956,12 @@ function panelHTML(){
   return `${close}<div class="note">${esc(g.title)} · ${esc(f.m.text)}</div><h2 style="font-size:26px;margin:4px 0 10px">${esc(f.p?f.s.c+'.'+(f.j+1):f.s.c+' '+f.s.t)}</h2>
   <div class="prow"><label>Week by week</label><div style="display:flex;flex-wrap:wrap;gap:6px">${W.map(d=>{const v=R[d]||0;return `<button class="cell r${v}" style="width:64px;height:auto;padding:4px;font-size:11px;font-weight:700" data-act="rate" data-id="${sel.rid}" data-d="${d}" aria-label="${d}: ${RLBL[v]}">${nice(d,{day:'numeric',month:'short'})}<br>${RLBL[v]}</button>`}).join('')||'<span class="note">Your first Friday review hasn\'t come yet.</span>'}</div></div>
   <div class="prow"><label>${f.p?'Point':'Points to know'}</label>${slideBox(g,f.s)}${f.p?ptRow(g,f.m,f.s,f.p,f.j,c):f.s.pts.map((p,j)=>ptRow(g,f.m,f.s,p,j,c)).join('')}</div>`}
- if(sel.type==='step'){const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;const m=nextMs(g),clr=isClear(g,day);const on=(S.dlog[day]||[]).includes(g.id);
+ if(sel.type==='step'){const g=S.goals.find(x=>x.id===sel.gid);if(!g)return close;const m=nextMs(g),w=dayWork(g,day),fin=w.fin;const on=(S.dlog[day]||[]).includes(g.id);
   return `${close}<div class="note">${pd(day).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="font-size:28px;margin:4px 0 6px">${esc(g.title)}</h2>
-  <p>${clr?`You finished this day's points early, so it is clear. Next up: `:`${day===today()?'Today':'This day'}: <b>${fmtMin(dmins(g,day))}</b> towards `}<b>${esc(m?m.text:'the finish')}</b>${m?` (due ${nice(m.date,{day:'numeric',month:'long'})}, ${rel(m.date)})`:''}.</p>
-  ${/* points ticked while this panel is open stay listed, crossed off, so a mistake can be unticked */(()=>{const rows=[];let left=4;sortedMs(g).forEach((x,i)=>{for(const s of x.subs||[])lessonsOf(g,s).flatMap(l=>l.js).forEach(j=>{const p=s.pts[j];if(sel.ticked?.includes(p.id)||(x===m&&!p.done&&left>0&&left--))rows.push(ptRow(g,x,s,p,j,BRIGHT[i%8]))})});return rows.length?`<div class="prow"><label>Next syllabus points</label>${rows.join('')}</div>`:''})()}
+  <p>${fin?`<b>${finText(w)}.</b> You've ticked all ${w.n[1]} points planned for ${day===today()?'today':'this day'}. Anything more is extra, and it makes later days lighter.${PAIR.includes(g.id)?`<br><button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin-top:12px">See what else you can tick off</button>`:''}`:`${day===today()?'Today':'This day'}: <b>${fmtMin(dmins(g,day))}</b> on <b>${esc(w.topic||'the finish')}</b>${w.pts.length?`, ${w.n[0]} of ${w.n[1]} points done`:m?` (due ${nice(m.date,{day:'numeric',month:'long'})}, ${rel(m.date)})`:''}.`}</p>
+  ${/* only this day's points, ticked ones crossed off, so the list never refills; then anything still open from earlier days */(()=>{const all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]),L=w.late;return (w.pts.length?`<div class="prow"><label>Points for ${day===today()?'today':'this day'}</label>${w.pts.map(row).join('')}</div>`:hasSyl(g)&&m&&m.subs?.length?'<p class="note">No new points planned for this day. Go over what you have covered.</p>':'')+(L.length?`<div class="prow"><label>Still open from earlier days</label>${L.slice(0,8).map(row).join('')}${L.length>8?`<p class="note">and ${L.length-8} more in All points</p>`:''}</div>`:'')})()}
   ${m&&m.steps.length?`<div class="prow"><label>Steps for this milestone</label>${m.steps.map(s=>`<div class="steprow"><button class="box${s.done?' on':''}" data-act="pstep2" data-m="${m.id}" data-id="${s.id}" aria-pressed="${s.done}" aria-label="Step done">${s.done?tick:''}</button><span>${esc(s.text)}</span></div>`).join('')}</div>`:''}
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${clr?'':`<button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>`}${m?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a>${PAIR.includes(g.id)&&hasSyl(g)?`<button class="btn ghost" data-act="sheet" data-id="${g.id}">All points</button>`:''}</div>`}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${fin?'':`<button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>`}${m?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a>${PAIR.includes(g.id)&&hasSyl(g)&&!fin?`<button class="btn ghost" data-act="sheet" data-id="${g.id}">All points</button>`:''}</div>`}
  return close;
 }
 const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
@@ -996,7 +1003,7 @@ function draw(){
   return;
  }
  if(cur==='home'){
-  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),clr=isClear(g,day);return {id:g.id,label:g.title,sub:clr?'Done early · day clear':(m?m.text:'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[m?'Next: '+m.text:'All milestones done',...(()=>{const np=m&&nextPt(g,m);return np?['Point '+np.code+': '+np.p.t]:[]})(),m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',`${g.hours}h a week · ${clr?'this day is clear':fmtMin(dmins(g,day))+' today'}`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
+  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),w=dayWork(g,day),x=w.open;return {id:g.id,label:g.title,sub:w.fin?finText(w):(w.topic||'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[w.topic||'All milestones done',...(x?['Point '+x.s.c+'.'+(x.j+1)+': '+x.p.t]:[]),w.pts.length?`${w.n[0]} of ${w.n[1]} points done`:m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',w.fin?'Nothing left for this day':`${fmtMin(dmins(g,day))} this day`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
   stops.sort((a,b)=>(b.done-a.done));
   mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:'Day done',aria:"Today's journey"},id=>openPanel({type:'step',gid:id}));
  }
@@ -1067,7 +1074,6 @@ function act(b){
  if(a==='rate'){const gid=sel&&sel.type==='retro'?sel.gid:curId;const R=S.retro[gid]??={};const r=R[id]??={};r[b.dataset.d]=((r[b.dataset.d]||0)+1)%4;if(!r[b.dataset.d])delete r[b.dataset.d];save();const inP=!!b.closest('#panel');if(sel)$('#panel').innerHTML=panelHTML();const sc=scrollY;route();scrollTo(0,sc);(inP?$('#panel'):$('#view'))?.querySelector(`[data-act=rate][data-id="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
  if(a==='ptick'){const g=S.goals.find(x=>x.id===b.dataset.g),m=g&&g.ms.find(x=>x.id===b.dataset.m),s=m&&m.subs.find(x=>x.id===b.dataset.s),p=s&&s.pts.find(x=>x.id===id);if(!p)return;
   const wasEarly=p.early;setPt(g,m,p,!p.done);m.done=msPts(m).every(q=>q.done);if(!m.done)delete m.early;edited();sayAhead(g,p,wasEarly);const inSheet=!!b.closest('#sheet'),box=b.closest('#panel')?'#panel':inSheet?'#sheet':'#view',nth=[...$(box).querySelectorAll(`[data-act=ptick][data-id="${id}"]`)].indexOf(b);const sc=scrollY;
-  if(sel&&sel.type==='step'&&p.done)(sel.ticked??=[]).push(p.id);
   if(sel)$('#panel').innerHTML=panelHTML();
   if(cur==='goal'){$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else{route();scrollTo(0,sc)}
   if(inSheet)drawSheet();
