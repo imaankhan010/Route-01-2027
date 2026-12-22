@@ -24,6 +24,7 @@ GitHub Pages serves this repo from `main`. Every push to `main` goes live in a m
 - **Calendar:** the owner's Google Calendar embedded on its own page (`#calendar`). The site is public, so the account email is typed in on the page and kept only in localStorage `route01-calendar`. Never put it in this repo, `S` or a backup.
 - **Confetti:** ticking off one task throws a small burst; finishing all of the day's stops and review tests fills the screen with a "Day done" message (`actAndCheer()`). Never on unticking, and no confetti under reduced motion.
 - **Asai slides:** the owner studies Chemistry from the Asai slide decks (60 decks, not in this repo). `SLIDES` maps every syllabus point to its slides. `planPts()` places a whole deck on one day, and `CHEM_DUE` holds the topic dates. Never add the decks themselves here: the site is public and they contain Cambridge past-paper questions.
+- **Maths papers:** the owner sits P1, P3, P5 and P6 (`MATH_PAPERS`, dates in `MATH_DUE`), 12 hours a week. P2 and P4 stay in `SYL`, and a saved plan's own copies are kept in `S.dropped.gmath`.
 - **Sidebar:** can be hidden and brought back.
 - **Grown-up look:** no childish pastels and no sketchbook style.
 
