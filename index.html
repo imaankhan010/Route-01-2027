@@ -278,6 +278,7 @@ function ccGoal(){
 function starterNotes(){return []}
 /* a date on a free weekend moves back to the Friday */
 const offFree=k=>{const w=pd(k).getDay();if(w!==6&&w!==0)return k;const sat=w===6?k:addDays(k,-1),n=dayDiff('2026-12-26',sat);return n>=0&&n%14===0?addDays(sat,-1):k};
+const PAIR=['gchem','gmath'];
 function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assign(clone(DEF.settings),s.settings||{});
  if(!s.settings.syl1){['chem','math'].forEach(k=>{const g=sylGoal(k);if(!s.goals.some(x=>x.id===g.id))s.goals.push(g)});s.settings.syl1=true}
  if(!s.settings.syl3){s.goals.filter(g=>(g.id==='gchem'||g.id==='gmath')&&g.start==='2027-01-04').forEach(g=>{g.start='2026-12-21';const np=m=>m.subs.reduce((x,y)=>x+y.pts.length,0),tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),tot=tops.reduce((x,m)=>x+np(m),0),a=pd(g.start),b=pd('2027-04-30');let run=0;tops.forEach(m=>{run+=np(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))})});s.settings.syl3=true}
@@ -296,6 +297,8 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
   if(out.length){g.ms=g.ms.filter(m=>!out.includes(m));(s.dropped??={}).gmath=out;const tops=MATH_PAPERS.map(n=>g.ms.find(m=>paper(m)===n));
    if(tops.every((m,i)=>m&&!m.done&&offFree(m.date)===MATH_WAS[i]))tops.forEach((m,i)=>{m.date=MATH_DUE[i]});
    if(g.hours===16)g.hours=12;s.settings.papersNote=true}}s.settings.stats1=true}
+ /* Study starts Tue 22 Dec, like the printed wall poster (planPts moves Monday's Maths to Wed 23 and Thu 24) */
+ if(!s.settings.start22){const g=PAIR.map(id=>s.goals.find(x=>x.id===id)).filter(g=>g&&g.start==='2026-12-21');g.forEach(x=>{x.start='2026-12-22'});if(g.some(x=>x.id==='gmath'))s.settings.startNote=true;s.settings.start22=true}
  s.retro??={};s.focus??={};s.tests??={};s.goals.forEach(g=>g.ms.forEach(m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&!p.at)p.at=ymd(new Date())}))));s.notes??=starterNotes();s.folders??=[];s.fbin??=[];
  s.goals.forEach(g=>{if(!['topo','road'].includes(g.theme))g.theme='topo';g.ms.forEach(m=>{m.notes??='';m.steps??=[]})});return s}
 let S;
@@ -337,7 +340,6 @@ async function boot(){
 /* ---------- goal helpers ---------- */
 const inDates=(g,d)=>g.start<=d&&d<=g.end;
 /* Chemistry + Maths days: mostly both; each week one Maths-only and one Chemistry-only day, picked at random but fixed per week. the owner can override any day. */
-const PAIR=['gchem','gmath'];
 const pairOn=d=>PAIR.every(id=>{const g=S.goals.find(x=>x.id===id);return g&&inDates(g,d)});
 /* set week: Mon & Thu Maths only, Tue & Fri Chemistry only, Wed & Sat both, Sun review tests (no new points) */
 const WEEK_FOCUS=['math','chem','both','math','chem','both','test'];
@@ -392,6 +394,7 @@ const dmins=(g,d)=>active(g,d)?plan(g,d).today:mins(g);
 function replan(){
  const t=today(),log=[];
  if(S.settings.papersNote){delete S.settings.papersNote;const g=S.goals.find(x=>x.id==='gmath');if(g)log.push({type:'papers',gid:g.id,text:`${g.title}: now P1, P3, P5 and P6 (statistics). P2 and P4 are out, and the time is shared between the other papers, at about ${g.hours}h a week.`})}
+ if(S.settings.startNote){delete S.settings.startNote;const g=S.goals.find(x=>x.id==='gmath');if(g)log.push({type:'start',gid:g.id,text:`${g.title}: starts Tue 22 Dec. Monday's points are now on Wed 23 and Thu 24, the same as your wall poster.`})}
  if(S.settings.replanned===t){if(log.length){S.replanLog=[...S.replanLog,...log];save()}return}
  S.goals.forEach(g=>{
   const und=sortedMs(g).filter(m=>!m.done);
@@ -539,9 +542,10 @@ function range(){const d0=pd(day);if(S.settings.span==='week'){const a=new Date(
  if(S.settings.span==='month')return [ymd(new Date(d0.getFullYear(),d0.getMonth(),1)),ymd(new Date(d0.getFullYear(),d0.getMonth()+1,0))];return [day,day]}
 /* each syllabus point gets a planned date, spread evenly between the previous milestone and its own. Chemistry moves a whole slide deck at a time, so no lesson is split over two days */
 const dayW=(g,d)=>!active(g,d)?0:solo(g,d)?2:1;
-function planPts(g){const out=[];let prev=addDays(g.start,-1);for(const m of sortedMs(g)){const pts=[];const les=[];(m.subs||[]).forEach(s=>lessonsOf(g,s).forEach(l=>{if(l.js.length)les.push(l);l.js.forEach(j=>pts.push({m,s,p:s.pts[j],j,l,n:les.length-1}))}));if(!pts.length){prev=m.date;continue}
- const a=prev<m.date?prev:addDays(m.date,-7),days=[];let W=0;for(let k=addDays(a,1);k<=m.date;k=addDays(k,1)){const w=dayW(g,k);if(w){W+=w;days.push([k,W])}}
- pts.forEach((x,i)=>{const t=(x.l.d?(x.n+0.5)/les.length:(i+0.5)/pts.length)*W;const hit=days.find(([,c])=>c>=t);x.date=hit?hit[0]:m.date;out.push(x)});prev=m.date}return out}
+/* Maths was first spread from Mon 21 Dec: that day's double share is kept, but its points go to Wed 23 (1.1) and Thu 24 */
+function planPts(g){const out=[],mon=g.id==='gmath'&&g.start==='2026-12-22';let prev=addDays(g.start,-1);for(const m of sortedMs(g)){const pts=[];const les=[];(m.subs||[]).forEach(s=>lessonsOf(g,s).forEach(l=>{if(l.js.length)les.push(l);l.js.forEach(j=>pts.push({m,s,p:s.pts[j],j,l,n:les.length-1}))}));if(!pts.length){prev=m.date;continue}
+ const a=prev<m.date?prev:addDays(m.date,-7),days=[];let W=mon&&!out.length?2:0;for(let k=addDays(a,1);k<=m.date;k=addDays(k,1)){const w=dayW(g,k);if(w){W+=w;days.push([k,W])}}
+ pts.forEach((x,i)=>{const t=(x.l.d?(x.n+0.5)/les.length:(i+0.5)/pts.length)*W;const hit=days.find(([,c])=>c>=t);x.date=hit?hit[0]:m.date;if(mon&&x.date==='2026-12-23'&&x.s.c!=='1.1')x.date='2026-12-24';out.push(x)});prev=m.date}return out}
 const dayLessons=(g,a,b)=>{const out=[];planPts(g).forEach(x=>{if(!x.l.d||x.date<a||x.date>b)return;let o=out.find(y=>y.l===x.l);if(!o)out.push(o={l:x.l,s:x.s,m:x.m,date:x.date,pts:[]});o.pts.push(x.p)});return out};
 const lessonRows=(g,a,b,wd)=>{const L=dayLessons(g,a,b);return L.length?`<div class="lessons"><b>${a===b?'Lessons for this day':'Lessons this '+S.settings.span}</b>${L.map(o=>{const n=cnt(o.pts);return `<div class="lsn"><span class="code">${n[0]===n[1]?'✓':'·'}</span><span>${wd?`<span class="note">${nice(o.date,{weekday:'short',day:'numeric'})} · </span>`:''}<a href="#syl-${g.id}" data-act="lesson" data-m="${o.m.id}" data-id="${o.s.id}">${esc(o.l.name)}</a><span class="note"> · ${deckLine(o.l.d)}</span></span></div>`}).join('')}</div>`:''};
 /* ---------- review tests: each finished subtopic comes back about a week later, then about a month later, on Sundays ---------- */
