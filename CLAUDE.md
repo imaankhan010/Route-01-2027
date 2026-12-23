@@ -13,6 +13,7 @@ GitHub Pages serves this repo from `main`. Every push to `main` goes live in a m
   - **Road:** a white page with a black road, white dashes and yellow accents.
 - **Landscape, squiggly roadmaps.** Zooming in shows more detail. Tapping a stop opens the side panel for editing.
 - **Unlocking:** finished parts are bright and colourful. The future stays dull grey with locks, and the next stop pulses.
+- **Progress in colour:** the home page roadmap starts with the finished work of earlier days (`pastStops()`, one stop a day, older days share one), then the day's own stops. A stop that is part done colours the same share of the trail leading to it (`part` in `buildMap()`). Every map opens where the progress is, not in the middle.
 - **Current stop:** green fading to yellow. The trail around it is its own colour (blue for the first stop), turns green at the stop, then fades to yellow towards the finish (`fades` in `buildMap()`).
 - **Re-planning:**
   - Missed days are shared out over the remaining days, capped at double the normal daily time.

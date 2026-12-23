@@ -417,6 +417,16 @@ const doneOn=(g,d,L)=>(S.dlog[d]||[]).includes(g.id)||isFin(g,d,L);
 function dayWork(g,d){const P=hasSyl(g)?planPts(g):[],pts=P.filter(x=>x.date===d),m=nextMs(g);
  return {pts,n:cnt(pts.map(x=>x.p)),open:pts.find(x=>!x.p.done),fin:isFin(g,d),clr:isClear(g,d),late:P.filter(x=>x.date<d&&x.date<today()&&(!x.p.done||x.p.at===today()&&!x.p.early)),
   topic:pts.length?andList([...new Set(pts.map(x=>x.m.text))]):m?m.text:''}}
+/* the days before d with work done on them, oldest first: the coloured part of the home page roadmap. Points count on the day they were ticked */
+function pastDone(d){const o={},add=(k,g,n)=>{const l=o[k]??=[],x=l.find(y=>y.g===g);x?x.n+=n:l.push({g,n})};
+ S.goals.forEach(g=>{gPts(g).forEach(p=>{if(p.done&&p.at&&p.at<d)add(p.at,g,1)});const L=dayLoads(g);
+  Object.keys(S.dlog).forEach(k=>{if(k<d&&S.dlog[k].includes(g.id)&&!isFin(g,k,L))add(k,g,0)})});
+ return Object.keys(o).sort().map(k=>({d:k,gs:o[k]}))}
+/* one finished stop a day for the last few days; anything older shares one stop */
+function pastStops(d){const all=pastDone(d),keep=all.length>4?3:4,old=all.slice(0,-keep),pts=n=>n?`${n} point${n>1?'s':''} done`:'Done',tot=x=>sum(x.gs,y=>y.n);
+ const stop=(x,o)=>({id:'day-'+x.d,done:true,theme:S.settings.home==='mixed'?x.gs[0].g.theme:S.settings.home,...o});
+ return [...(old.length?[stop(old[old.length-1],{label:'Earlier',sub:pts(sum(old,tot)),lines:[`${old.length} day${old.length>1?'s':''} of work`,'Tap to see the last of them']})]:[]),
+  ...all.slice(-keep).map(x=>stop(x,{label:x.d===addDays(today(),-1)?'Yesterday':cap(dayName(x.d)),sub:pts(tot(x)),lines:[...x.gs.map(y=>y.g.title+(y.n?': '+y.n+' point'+(y.n>1?'s':''):'')),'Tap to see that day']}))]}
 const finText=w=>w.clr?'Done early':'Done for '+(day===today()?'today':'this day');
 function setPt(g,m,p,on){p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
 /* a topic with syllabus points is done only when every point is ticked, never by hand. Other milestones are ticked by hand */
@@ -536,6 +546,9 @@ function buildMap(stops,opts){
    if(lit)upper+=`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>`;
    else upper+=`<path d="${d}" stroke="${skin==='topo'?'#4a4b52':'#5a5a60'}" stroke-width="2.4" stroke-dasharray="4 8" fill="none" stroke-linecap="round"/>`;
   }
+  // a stop that is part done colours the same share of the trail leading to it
+  const part=!lit&&i<n?stops[i].part||0:0;
+  if(part>0){const ink=`<path class="part" d="${d}" pathLength="100" stroke-dasharray="${Math.max(3,part*100)} 200" stroke="${c}" stroke-width="${th==='road'?34:5}" fill="none"${th==='road'?'':' filter="url(#glow)"'}/>`;if(th==='road')lower+=ink;else upper+=ink}
  }
  // stops
  let marks='';
@@ -551,7 +564,7 @@ function buildMap(stops,opts){
   const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
   const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
-  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit?', done':''}. Open to edit">${ring}${mk}
+  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}. ${String(s.id).startsWith('day-')?'Open that day':'Open to edit'}">${ring}${mk}
   <text x="${p.x}" y="${ly}" text-anchor="middle" font-family="${skin==='topo'?'Fraunces,serif':'Manrope,sans-serif'}" font-weight="${skin==='topo'?700:800}" font-size="21" fill="${txt}">${esc(lab)}</text>
   <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>
   <g class="det"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${skin==='topo'?'#16161a':'#1a1a1c'}" stroke="${lit?c:'#34353b'}" stroke-width="1.5"/>
@@ -578,7 +591,7 @@ function mountMap(box,stops,opts,onPick){
  const w=box.clientWidth||900,h=Math.min(600,Math.max(340,w*0.52));
  let vb=VB[opts.key];
  const fitW=Math.max(VW,VH*w/h);
- if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const prog=Math.max(0,stops.findIndex(s=>!s.done));const cx=w<700?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
+ if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const open=stops.findIndex(s=>!s.done),prog=(open<0?stops.length:open)+.5;/* between the last finished stop and the next one */const cx=startW<fitW?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
  vb.h=vb.w*h/w;VB[opts.key]=vb;
  box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to edit</span>`;
  const el=box.querySelector('svg');
@@ -753,7 +766,7 @@ V.home=()=>{
  ${day===today()?adjustedCard():''}
  ${S.settings.starter?'<p class="note">These are sample goals. Swap in your own under Goals, and this page builds itself from them.</p>':''}
  ${freeDay(day)?`<div class="card empty" style="margin-bottom:14px"><h2 style="font-size:30px">Free weekend</h2><p class="note">Nothing planned today or ${pd(day).getDay()===6?'tomorrow':'yesterday'}. Rest, see people, do something fun. Your next free weekend is in two weeks.</p></div>`:''}
- ${act.length?'<div class="mapbox" id="map"></div>':freeDay(day)?'':`<div class="card empty"><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
+ ${act.length||pastDone(day).length?'<div class="mapbox" id="map"></div>':''}${act.length||freeDay(day)?'':`<div class="card empty"${pastDone(day).length?' style="margin-top:14px"':''}><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
  ${(()=>{const up=S.goals.filter(g=>g.start>day).sort((a,b)=>a.start<b.start?-1:1);return up.length?`<div class="card" style="margin-top:14px"><h2 style="font-size:26px">Coming up</h2>${up.map(g=>{const np=nextPt(g),m=nextMs(g),c=hasSyl(g)?cnt(gPts(g)):null;return `<div class="row"><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">Starts ${nice(g.start,{weekday:'short',day:'numeric',month:'short'})} · ${rel(g.start)} · ${g.hours}h a week${c?` · ${c[1]} points`:''}<br>First up: ${esc(np?np.code+' '+np.p.t:(m?m.text:'Get started'))}</div></div><a class="btn ghost sm" href="#goal-${g.id}">Open</a></div>`}).join('')}</div>`:''})()}`}
  ${foldersHTML()}
  ${act.length?`<div class="two"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:26px">Stops</h2>${shGoals().length?'<button class="btn ghost sm" data-act="sheet">All points</button>':''}</div>${act.map(g=>{const on=done.includes(g.id),w=dayWork(g,day),all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}"${w.fin?' disabled':''} aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${w.fin?`<b>${finText(w)}.</b> All ${w.n[1]} points planned for ${day===today()?'today':'this day'} are ticked.`:`${esc(w.topic||'Keep going')} · ${fmtMin(dmins(g,day))}${w.pts.length?` · ${w.n[0]} of ${w.n[1]} points done`:''}`}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>${w.fin&&PAIR.includes(g.id)?`<button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin:4px 0 12px">See what else you can tick off</button>`:''}${w.pts.length||w.late.length?`<div class="daypts">${w.pts.map(row).join('')}${w.late.length?`<p class="note"><b>Still open from earlier days</b></p>${w.late.slice(0,8).map(row).join('')}${w.late.length>8?`<p class="note">and ${w.late.length-8} more in All points</p>`:''}`:''}</div>`:''}`}).join('')}</div>
@@ -1006,21 +1019,22 @@ function draw(){
  const box=$('#map');if(!box)return;const skin=S.settings.skin;
  if(cur==='home'&&S.settings.span!=='day'){
   const [a,b]=range();const stops=S.goals.filter(g=>g.start<=b&&g.end>=a).sort((x,y)=>x.start<y.start?-1:1).map(g=>{const r=inRange(g,a,b);const c=cnt(r.pts.map(x=>x.p));const fin=(!r.pts.length||c[0]===c[1])&&r.due.every(m=>m.done)&&(r.pts.length||r.due.length);
-   return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
+   return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,part:c[1]?c[0]/c[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
     lines:[`About ${r.hrs}h this ${S.settings.span}`,...r.due.slice(0,2).map(m=>'Due '+nice(m.date,{day:'numeric',month:'short'})+': '+m.text),...(r.pts.length?[`${c[0]} of ${c[1]} points covered`,(()=>{const nx=r.pts.find(x=>!x.p.done);return nx?'Next '+nx.s.c+'.'+(nx.j+1)+': '+nx.p.t:'All points covered'})()]:[]),r.late.length?r.late.length+' earlier points still open':'Tap to open its map'].filter(Boolean)}});
   stops.sort((x,y)=>(y.done-x.done));
   mountMap(box,stops,{key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:S.settings.span==='week'?'Week done':'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
   return;
  }
  if(cur==='home'){
-  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),w=dayWork(g,day),x=w.open;return {id:g.id,label:g.title,sub:w.fin?finText(w):(w.topic||'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[w.topic||'All milestones done',...(x?['Point '+x.s.c+'.'+(x.j+1)+': '+x.p.t]:[]),w.pts.length?`${w.n[0]} of ${w.n[1]} points done`:m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',w.fin?'Nothing left for this day':`${fmtMin(dmins(g,day))} this day`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
+  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),w=dayWork(g,day),x=w.open;return {id:g.id,label:g.title,sub:w.fin?finText(w):(w.topic||'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),part:w.pts.length?w.n[0]/w.n[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[w.topic||'All milestones done',...(x?['Point '+x.s.c+'.'+(x.j+1)+': '+x.p.t]:[]),w.pts.length?`${w.n[0]} of ${w.n[1]} points done`:m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',w.fin?'Nothing left for this day':`${fmtMin(dmins(g,day))} this day`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
   stops.sort((a,b)=>(b.done-a.done));
-  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:'Day done',aria:"Today's journey"},id=>openPanel({type:'step',gid:id}));
+  const free=!stops.length;stops.unshift(...pastStops(day));
+  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:free?'So far':'Day done',aria:"Today's journey"},id=>{if(id.startsWith('day-')){day=id.slice(4);route()}else openPanel({type:'step',gid:id})});
  }
  if(cur==='goal'){
   const g=S.goals.find(x=>x.id===curId);if(!g)return;
   const ms=sortedMs(g);
-  const stops=ms.map(m=>({id:m.id,label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
+  const stops=ms.map(m=>({id:m.id,label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,part:(([d,k])=>k?d/k:0)(cnt(byPts(m)?msPts(m):m.steps)),theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
   mountMap(box,stops,{key:'goal-'+g.id+'-'+skin,skin,finish:g.title.length>18?'Finish':g.title,aria:g.title+' roadmap'},id=>openPanel({type:'ms',gid:g.id,mid:id}));
  }
 }
