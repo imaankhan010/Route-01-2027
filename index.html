@@ -184,6 +184,9 @@ aside#panel.open{transform:none}
 .chtabs{flex:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.chtabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-weight:700}
 @media(max-width:480px){.chtabs{gap:6px}.chtabs button{padding:6px 8px;gap:6px;font-size:14px}.chtabs .chwhen{font-size:13px}}
 .chtopic{display:flex;gap:10px;justify-content:space-between;font:700 14px/1.4 inherit;font-size:14px;color:var(--go);margin:8px 0 0}.chtopic span:first-child{flex:1}
+.tstrip{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 16px;border:1px solid #3b74ff;border-radius:14px;background:var(--card);color:var(--ink);text-align:left}.tstrip:hover{background:var(--card2)}
+.tstrip svg{flex:none;color:#8fb0ff}.tstrip>span{flex:1;min-width:0}.tstrip b,.tstrip .note{display:block}.tstrip i{flex:none;font-style:normal;font-weight:700;color:#8fb0ff}
+.chtopics{margin:0;padding:0 0 4px;list-style:none}.chtopics li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;line-height:1.35}.chtopics .dot{margin-top:6px}.chtopics li>span:nth-child(2){flex:1}.chtopics .note{display:block;margin:0}
 .chtest{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0}.chtest span{flex:1 1 170px}
 .chedit{flex:none;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;min-height:40px;margin:4px 0 -10px}.chedit:hover{color:var(--ink)}
 </style>
@@ -397,6 +400,7 @@ S=norm(S);
 let db=null,uidv=null,mode='local',ready=false,chain=Promise.resolve(),st;
 const docPath=()=>'data/users/'+uidv+'/state';
 function save(){
+ TC=null;
  try{localStorage.setItem('plan2027v2',JSON.stringify(S))}catch(e){}
  if(!ready)return;
  clearTimeout(st);st=setTimeout(()=>{
@@ -638,10 +642,10 @@ function buildMap(stops,opts){
    :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${isNext?`url(#${gid}m)`:skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?`url(#${gid}m)`:s.open?YEL:'#55565c'}" stroke-width="2.5"/>`;
   const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:s.sel?`<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="${skin==='topo'?'#ece6d8':'#f3f3ef'}" stroke-width="2.5"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
-  const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
-  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}${fl.map(f=>`, flag: ${esc(f.a+' '+f.b)}${f.done?', reached':''}`).join('')}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${fl.length?flagSVG(p,fl,skin,i===progress-1):''}${ring}${mk}
+  const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=(up?ly-ch-34:ly+34)+(s.test?up?-32:32:0);
+  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}${fl.map(f=>`, flag: ${esc(f.a+' '+f.b)}${f.done?', reached':''}`).join('')}${s.test?', '+esc(s.test.text):''}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${fl.length?flagSVG(p,fl,skin,i===progress-1):''}${ring}${mk}
   <text x="${p.x}" y="${ly}" text-anchor="middle" font-family="${skin==='topo'?'Fraunces,serif':'Manrope,sans-serif'}" font-weight="${skin==='topo'?700:800}" font-size="21" fill="${txt}">${esc(lab)}</text>
-  <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>
+  <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>${s.test?testTagSVG(p.x,up?ly-50:ly+32,s.test):''}
   <g class="det"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${skin==='topo'?'#16161a':'#1a1a1c'}" stroke="${lit?c:'#34353b'}" stroke-width="1.5"/>
   ${lines.map((l,j)=>`<text x="${cx+12}" y="${cy+22+j*17}" font-family="Manrope,sans-serif" font-size="12.5" fill="${skin==='topo'?'#cfc9bc':'#d8d8d2'}">${esc(l.length>34?l.slice(0,33)+'…':l)}</text>`).join('')}</g></g>`;});
  // start & finish
@@ -711,7 +715,7 @@ function spanInfo(a,b,PP=roadPts()){let rd=null;const R=roadGoals().filter(g=>g.
   if(!pts.length&&P.some(x=>x.date>b))days.length=0;const n=pts.length?cnt(pts.map(x=>x.p)):[days.filter(has).length,days.length];
   return {g,P,pts,days,n,run:pts.length+days.length>0,fin:n[1]>0&&n[0]===n[1]||a===b&&has(a),ms:sortedMs(g).find(m=>m.date>=a&&!byPts(m))||nextMs(g)}});
  for(let k=a;k<=b;k=addDays(k,1))if(isReview(k)&&pairOn(k))rd=k;
- const run=R.filter(x=>x.run),tests=rd?testsFor(rd):[],pts=run.flatMap(x=>x.pts),one=a===b,must=run.length+(one?tests.length:0);
+ const run=R.filter(x=>x.run),tests=rd?testsOn(rd):[],pts=run.flatMap(x=>x.pts),one=a===b,must=run.length+(one?tests.length:0);
  return {a,b,R,run,rd,tests,pts,n:cnt(pts.map(x=>x.p)),u:[sum(run,x=>x.n[0]),sum(run,x=>x.n[1])],fin:must?run.every(x=>x.fin)&&(!one||tests.every(t=>t.taken)):b<today()}}
 function roadStop(I){/* every tick made now moves today's stretch along, also one for a point planned for another day */
  const now=I.a<=today()&&today()<=I.b,more=now?sum(I.R,x=>x.P.filter(y=>y.p.done&&y.p.at>=I.a&&y.p.at<=I.b&&(y.date<I.a||y.date>I.b)).length):0,ts=I.a===I.b?I.tests:[],all=I.u[1]+ts.length,share=all+more?(I.u[0]+ts.filter(x=>x.taken).length+more)/((all||1)+more):0;
@@ -721,7 +725,7 @@ function roadStop(I){/* every tick made now moves today's stretch along, also on
  const sub=[what.length>34?what.slice(0,33)+'…':what,count].filter(Boolean).join(' · ');
  return {id:'span-'+a,done:fin,open:past&&!fin,sel:day>=a&&day<=b,part:share,theme:S.settings.home==='mixed'?S.settings.skin:S.settings.home,
   label:one?(a===t?'Today':wdm(a)):dm(a)+' to '+dm(b),sub:cap(sub||'Free'),
-  lines:[...run.slice(0,3).map(x=>shortOf(x.g)+': '+(x.pts.length?`${x.n[0]} of ${x.n[1]} points done`:x.ms?x.ms.text:'keep going')),...(tests.length?[plural(tests.length,'review test')]:[]),one?'Tap to see the day':'Tap to see every objective']}}
+  test:testTag(I),lines:[...run.slice(0,3).map(x=>shortOf(x.g)+': '+(x.pts.length?`${x.n[0]} of ${x.n[1]} points done`:x.ms?x.ms.text:'keep going')),...(tests.length?[plural(tests.length,'review test')+(one?'':' on '+wdm(I.rd))]:[]),one?'Tap to see the day':'Tap to see every objective']}}
 function roadSpans(){const G=S.goals;if(!G.length)return [];const first=G.map(g=>g.start).sort()[0],last=G.map(g=>g.end).sort().pop(),out=[];
  if(S.settings.span==='week'){for(let k=monOf(first);k<=last;k=addDays(k,7)){const e=addDays(k,6);out.push([k<first?first:k,e>last?last:e])}return out}
  for(let i=0,k=monOf(day);i<7;i++,k=addDays(k,1))if(G.some(g=>inDates(g,k)))out.push([k,k]);return out}
@@ -786,9 +790,35 @@ function testsFor(d){const out=[];PAIR.forEach(gid=>{const g=S.goals.find(x=>x.i
   if(!due&&(rate===1||rate===2))due=sunOnOrAfter(addDays(last,7));
   if(taken||(due&&due<=d))out.push({g,m,s,taken,stage:passes,rate,due})}))});
  return out.sort((a,b)=>((a.rate||2.5)-(b.rate||2.5))||(a.due<b.due?-1:1))}
+/* the coming tests, worked out from the plan: a finished topic comes back when it is due, and an unfinished one counts as finished on the day of its last planned point. Each test is taken to go well,
+   so a topic stands on its next test day and not on every one after it. Nothing is saved: ticks and marks change it. sure: the topic is finished, so the test is certain */
+let TC=null;
+function testPlan(){if(TC)return TC;const out=new Map(),t=today(),max=(a,b)=>a>b?a:b;
+ PAIR.forEach(gid=>{const g=S.goals.find(x=>x.id===gid);if(!g||!hasSyl(g))return;const end=new Map();planPts(g).forEach(x=>{if(!x.p.done)end.set(x.s,max(end.get(x.s)||t,x.date))});
+  sortedMs(g).forEach(m=>(m.subs||[]).forEach(s=>{const fin=subDone(s)||end.get(s);if(!fin)return;const h=(S.tests[s.id]||[]).filter(x=>x.d<=t),rate=lastRating(gid,s.id);
+   let n=0,last=h.length?h[h.length-1]:null;for(let i=h.length-1;i>=0&&h[i].r==='good';i--)n++;
+   for(;;n++){const from=last?last.d:fin,extra=n>1&&(rate===1||rate===2);if(n>1&&!extra)break;const d=sunOnOrAfter(max(t,addDays(from,n===1?30:last&&last.r==='weak'?3:7)));
+    out.set(d,[...(out.get(d)||[]),{g,m,s,stage:n,rate,due:d,fin,sure:!!subDone(s)}]);last={d,r:'good'};if(extra)break}}))});
+ queueMicrotask(()=>{TC=null});return TC=new Map([...out].sort((a,b)=>a[0]<b[0]?-1:1))}
+/* what a test day holds: the real list up to today, the planned one after it */
+const testsOn=d=>d>today()?testPlan().get(d)||[]:testsFor(d);
+/* test days still to come, today's too while it has tests left to mark */
+const nextTests=()=>{const t=today(),now=isReview(t)?testsFor(t).filter(x=>!x.taken):[];return [...(now.length?[[t,now]]:[]),...[...testPlan()].filter(([d])=>d>t)]};
+const testIcon='<svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h11l5 5v15H3zM7 11l2 2 4-4M7 18h8"/></svg>';
+const perSubject=T=>PAIR.map(id=>T.filter(x=>x.g.id===id)).filter(l=>l.length).map(l=>`${l.length} ${shortOf(l[0].g)}`).join(' and ')+(T.length===1?' topic':' topics');
+/* above the home page roadmap: when the next tests are. Tapping it opens every test day with its topics */
+function testStrip(){const N=nextTests();if(!N.length)return '';const [d,T]=N[0],q=N[1];
+ return `<button class="tstrip" data-act="tests" aria-haspopup="dialog">${testIcon}<span><b>${d===today()?'Test today':`Next test: ${pd(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}, ${rel(d)}`}</b><span class="note">${perSubject(T)}${q?`. After that: ${wdm(q[0])}`:''}</span></span><i>All tests ›</i></button>`}
+function testsHTML(x){const N=nextTests();
+ return `<div class="chtop"><span>${plural(N.length,'test day')} to come</span>${x}</div><h2 id="chh">Your tests</h2><div class="chlist"><p class="note" style="margin:0 0 8px">Tests come a week after you finish a topic, and again about a month later. Dates move if you finish early or late, or mark one "Shaky".</p>${N.map(([d,T])=>`<section class="chsec"><button class="chsech" data-act="chtestday" data-id="${d}"><b>${wdm(d)}</b><span class="chwhen">${rel(d)} · ${plural(T.length,'topic')} ›</span></button><ul class="chtopics">${T.map(q=>`<li><span class="dot" style="background:${q.g.color}"></span><span>${esc(shortOf(q.g)+' '+q.s.c+' '+q.s.t)}<span class="note">${q.stage===0?'1-week check':q.stage===1?'1-month check':'Extra check'}${q.sure===false?`, if you finish it by ${dm(q.fin)}`:''}</span></span></li>`).join('')}</ul></section>`).join('')||'<p class="note">No tests to come.</p>'}</div>`}
+/* the tag on a stop with a test in it: blue for the next one, outlined for later ones, green once every topic is marked */
+function testTag(I){const T=I.rd?testsOn(I.rd):[];if(!T.length)return null;const k=T.filter(x=>x.taken).length,t=today(),done=k===T.length;if(I.rd<t&&!k)return null;
+ return {text:done?'Test done':I.rd<t?`Test: ${k} of ${T.length} done`:I.a===I.b?`Test: ${plural(T.length,'topic')}`:'Test '+wdm(I.rd),done,next:(nextTests()[0]||[])[0]===I.rd}}
+function testTagSVG(x,y,q){const w=q.text.length*7.6+40,l=x-w/2,ink=q.done?'#0b0b0c':'#fff';
+ return `<g class="ttag"><rect x="${l}" y="${y}" width="${w}" height="26" rx="8" fill="${q.done?'#35c24a':q.next?'#2f66ee':'#15192a'}" stroke="${q.done?'#35c24a':'#5b8bff'}" stroke-width="1.5"/><path d="M${l+11} ${y+6}h7l3 3v11h-10z M${l+13.500} ${y+14}l1.700 1.700 3-3.400" fill="none" stroke="${ink}" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"/><text x="${l+28}" y="${y+18}" font-family="Manrope,sans-serif" font-weight="800" font-size="13.500" fill="${ink}">${esc(q.text)}</text></g>`}
 const RCOL=['','#e5534b','#e8a93a','#3ec7a8'];
-function testsCard(d){if(!isReview(d))return '';const ts=testsFor(d);const fut=d>today();
- return `<div class="card" style="margin-bottom:14px;border-color:var(--acc)"><h2 style="font-size:24px">${pd(d).getDay()===0?'Sunday review tests':'Review tests (moved here: free weekend this week)'}</h2><p class="note" style="margin:4px 0 8px">${pd(d).getDay()===0?'No new points today. ':''}Test yourself on topics you've already covered: close your notes, answer exam-style questions on each one, then mark it. "Shaky" brings it back next week; "Got it" moves it to about a month later.${fut?' This list may grow as you finish more topics.':''}</p>
+function testsCard(d){if(!isReview(d))return '';const ts=testsOn(d);const fut=d>today();
+ return `<div class="card" style="margin-bottom:14px;border-color:var(--acc)"><h2 style="font-size:24px">${pd(d).getDay()===0?'Sunday review tests':'Review tests (moved here: free weekend this week)'}</h2><p class="note" style="margin:4px 0 8px">${pd(d).getDay()===0?'No new points today. ':''}Test yourself on topics you've already covered: close your notes, answer exam-style questions on each one, then mark it. "Shaky" brings it back next week; "Got it" moves it to about a month later.${fut?' This is the plan so far: a topic you haven\'t finished by then moves to a later test.':''}</p>
  ${ts.length?ts.map(t=>{const r=t.taken&&t.taken.r;return `<div class="row"><span class="dot" style="background:${t.rate?RCOL[t.rate]:t.g.color}"></span><div style="flex:1"><button class="btn ghost sm" style="border:0;padding:0;min-height:0;font-weight:700;text-align:left" data-act="ropen2" data-g="${t.g.id}" data-id="${t.s.id}">${esc(t.s.c)} ${esc(t.s.t)}</button><div class="note">${esc(t.g.title)} · ${t.stage===0?'1-week check':'1-month check'} · ${t.s.pts.length} points${(D=>D?' · Asai practice: '+D.map((d,i)=>(deckNo(D,i)+' slides '+(d[2]+1)+' to '+(d[3]-1)+', answers '+d[3]+' to '+d[4]).trim()).join('; '):'')(decksOf(t.g,t.s))}${t.rate?' · last rated '+RLBL[t.rate].toLowerCase():''}</div></div>
   ${fut?'<span class="note">Coming up</span>':`<button class="btn sm${r==='good'?'':' ghost'}" data-act="test" data-r="good" data-id="${t.s.id}" aria-pressed="${r==='good'}">${r==='good'?tick:''} Got it</button><button class="btn sm${r==='weak'?'':' ghost'}" style="${r==='weak'?'background:#e5534b;color:#fff':''}" data-act="test" data-r="weak" data-id="${t.s.id}" aria-pressed="${r==='weak'}">Shaky</button>`}</div>`}).join(''):'<p class="note">Nothing to test yet. Topics show up here a week after you tick off every point in them.</p>'}</div>`}
 function inRange(g,a,b){const pts=planPts(g).filter(x=>x.date>=a&&x.date<=b);const due=sortedMs(g).filter(m=>m.date>=a&&m.date<=b);
@@ -800,8 +830,8 @@ V.span=()=>{
  const head=`<div class="title"><div><h1>${sp==='week'?"This week's journey":"This month's journey"}</h1><div class="sub">${lbl}${gs.length?` · ${gs.length} goal${gs.length>1?'s':''}${tp?` · ${tp} syllabus points`:''} · about ${Math.round(th)}h`:''}</div></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost sm" data-act="day" data-n="-1" aria-label="Previous ${sp}">‹</button><button class="btn ghost sm" data-act="today">${sp==='week'?'This week':'This month'}</button><button class="btn ghost sm" data-act="day" data-n="1" aria-label="Next ${sp}">›</button>${spanSeg()}${seg3('home',S.settings.home,[['mixed','Mixed'],['topo','Topo'],['road','Road']])}</div></div>`;
  if(!gs.length){const up=S.goals.map(g=>g.start).filter(d=>d>b).sort()[0];return head+`<div class="card empty"><h2 style="font-size:30px">Nothing planned for this ${sp}</h2>${up?`<p class="note">Your next goal starts on ${nice(up,{weekday:'long',day:'numeric',month:'long'})}.</p><button class="btn" data-act="goto" data-d="${up}">Show that ${sp}</button>`:''}</div>`}
- return head+`<div class="mapbox" id="map"></div>${foldersHTML()}${sp==='month'?`<div class="card" style="margin-top:16px"><h2 style="font-size:24px">Month at a glance</h2>${monthGrid(a,b)}</div>`:''}
- ${sp==='week'?(()=>{let rd=null;for(let k=a;k<=b;k=addDays(k,1))if(isReview(k))rd=k;return rd&&testsFor(rd).length?`<h2 class="cat">Review tests · ${nice(rd,{weekday:'long',day:'numeric',month:'short'})}</h2>${testsCard(rd)}`:''})():''}
+ return head+testStrip()+`<div class="mapbox" id="map"></div>${foldersHTML()}${sp==='month'?`<div class="card" style="margin-top:16px"><h2 style="font-size:24px">Month at a glance</h2>${monthGrid(a,b)}</div>`:''}
+ ${sp==='week'?(()=>{let rd=null;for(let k=a;k<=b;k=addDays(k,1))if(isReview(k))rd=k;return rd&&testsOn(rd).length?`<h2 class="cat">Review tests · ${nice(rd,{weekday:'long',day:'numeric',month:'short'})}</h2>${testsCard(rd)}`:''})():''}
  <h2 class="cat">The plan for this ${sp}</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">${info.map(([g,r])=>{const all=sortedMs(g);const c0=cnt(r.pts.map(x=>x.p));
   return `<div class="card"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${g.color}"></span><a href="#goal-${g.id}" style="font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;flex:1">${esc(g.title)}</a><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>
   <div class="note" style="margin:4px 0 6px">About ${r.hrs}h${r.pts.length?` · ${c0[0]} of ${c0[1]} points covered`:''}${r.late.length?` · ${r.late.length} earlier point${r.late.length>1?'s':''} still open`:''}</div>
@@ -813,7 +843,7 @@ V.span=()=>{
 function monthGrid(a,b){const first=pd(a),lead=(first.getDay()+6)%7,n=dayDiff(a,b)+1,L=new Map(S.goals.map(g=>[g,dayLoads(g)]));let c='';
  for(let i=0;i<lead;i++)c+='<span></span>';
  for(let i=0;i<n;i++){const k=addDays(a,i);const act=S.goals.filter(g=>active(g,k));const due=S.goals.flatMap(g=>g.ms.filter(m=>m.date===k).map(m=>[g,m]));const dn=(S.dlog[k]||[]).length;
-  c+=`<button data-act="jump2" data-d="${k}" title="${esc(due.map(([g,m])=>g.title+': '+m.text).join('\n'))}" style="border:1px solid ${k===today()?'var(--acc)':'var(--line)'};border-radius:10px;padding:6px 4px;background:var(--card2);color:var(--ink);text-align:left;min-height:64px;display:flex;flex-direction:column;gap:3px"><span style="font-family:Fraunces,serif;font-size:17px">${pd(k).getDate()}</span><span style="display:flex;gap:3px;flex-wrap:wrap">${act.map(g=>`<i style="width:7px;height:7px;border-radius:50%;background:${g.color};opacity:${doneOn(g,k,L.get(g))?1:.45}"></i>`).join('')}</span>${due.length?`<span style="font-size:11px;color:var(--acc);font-weight:800;line-height:1.2">${due.length} due</span>`:''}${freeDay(k)?'<span style="font-size:11px;color:#3ec7a8;font-weight:800;line-height:1.2">Free</span>':pairOn(k)?`<span style="font-size:11px;color:var(--mute);font-weight:700;line-height:1.2">${({math:'Maths',chem:'Chem',both:'Both',test:'Tests'})[focusOf(k)]}${isReview(k)&&testsFor(k).length?' · '+testsFor(k).length+' tests':''}</span>`:''}</button>`}
+  c+=`<button data-act="jump2" data-d="${k}" title="${esc(due.map(([g,m])=>g.title+': '+m.text).join('\n'))}" style="border:1px solid ${k===today()?'var(--acc)':'var(--line)'};border-radius:10px;padding:6px 4px;background:var(--card2);color:var(--ink);text-align:left;min-height:64px;display:flex;flex-direction:column;gap:3px"><span style="font-family:Fraunces,serif;font-size:17px">${pd(k).getDate()}</span><span style="display:flex;gap:3px;flex-wrap:wrap">${act.map(g=>`<i style="width:7px;height:7px;border-radius:50%;background:${g.color};opacity:${doneOn(g,k,L.get(g))?1:.45}"></i>`).join('')}</span>${due.length?`<span style="font-size:11px;color:var(--acc);font-weight:800;line-height:1.2">${due.length} due</span>`:''}${freeDay(k)?'<span style="font-size:11px;color:#3ec7a8;font-weight:800;line-height:1.2">Free</span>':pairOn(k)?`<span style="font-size:11px;color:var(--mute);font-weight:700;line-height:1.2">${({math:'Maths',chem:'Chem',both:'Both',test:'Tests'})[focusOf(k)]}${isReview(k)&&testsOn(k).length?' · '+plural(testsOn(k).length,'test'):''}</span>`:''}</button>`}
  return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="note" style="text-align:center">${d}</span>`).join('')}${c}</div><p class="note">Dots are goals running that day (bright once ticked). Tap a day to open it.</p>`}
 /* ---------- folders under the roadmap ---------- */
 const ABOUT={gchem:'Cambridge IGCSE: the full syllabus, then past papers',gmath:'Cambridge A Level: the full syllabus, then past papers'};
@@ -907,7 +937,8 @@ V.home=()=>{
  return `<div class="title"><div><h1>Today's journey</h1><div class="sub">${pd(day).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${act.length?' · '+done.filter(id=>act.some(g=>g.id===id)).length+' of '+act.length+' stops · about '+fmtMin(total):''}</div></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost sm" data-act="day" data-n="-1" aria-label="Previous day">‹</button><button class="btn ghost sm" data-act="today">Today</button><button class="btn ghost sm" data-act="day" data-n="1" aria-label="Next day">›</button>${spanSeg()}${seg3('home',S.settings.home,[['mixed','Mixed'],['topo','Topo'],['road','Road']])}</div></div>
  ${pairOn(day)&&!freeDay(day)?`<p class="note" style="margin:0 0 10px">${({math:'Maths day: Maths only, double time.',chem:'Chemistry day: Chemistry only, double time.',both:'Both subjects today.',test:'Sunday: review tests on Chemistry and Maths topics you have covered.'})[focusOf(day)]}${isReview(day)&&pd(day).getDay()===3?' Plus this week\'s review tests, because the weekend is free.':''}</p>`:''}
- ${isReview(day)&&(pairOn(day)||testsFor(day).length)?testsCard(day):''}
+ ${testStrip()}
+ ${isReview(day)&&(pairOn(day)||testsOn(day).length)?testsCard(day):''}
  ${day===today()?adjustedCard():''}
  ${S.settings.starter?'<p class="note">These are sample goals. Swap in your own under Goals, and this page builds itself from them.</p>':''}
  ${freeDay(day)?`<div class="card empty" style="margin-bottom:14px"><h2 style="font-size:30px">Free weekend</h2><p class="note">Nothing planned today or ${pd(day).getDay()===6?'tomorrow':'yesterday'}. Rest, see people, do something fun. Your next free weekend is in two weeks.</p></div>`:''}
@@ -1135,10 +1166,11 @@ function panelHTML(){
 /* ---------- chapter card: opens beside a stop on a goal's roadmap. Editing stays in the side panel, one tap away ---------- */
 let CH=null;
 const chMs=()=>{const g=S.goals.find(x=>x.id===CH.gid);return [g,g&&g.ms.find(x=>x.id===CH.mid)]};
-function chapHTML(){const [g,m]=CH.past||CH.plan?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
+function chapHTML(){const [g,m]=CH.past||CH.plan||CH.tests?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
  const x='<button data-act="chx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
  const row=(o)=>`<button class="chrow${o.done?' done':o.next?' next':''}" data-act="${o.act}" data-id="${o.id}"${o.act==='chstep'?` aria-pressed="${o.done}"`:''}><span class="chc" style="--p:${o.p||0}%">${o.done?tick:''}</span><span class="chname">${esc(o.t)}</span>${o.when?`<span class="chwhen${o.go?' go':''}">${o.when}</span>`:''}</button>`;
  if(CH.plan)return planHTML(x);
+ if(CH.tests)return testsHTML(x);
  if(CH.past){const seen=pastDone(addDays(CH.past,1)).find(y=>y.d===CH.past),gs=seen?seen.gs:[],n=sum(gs,y=>y.n);
   const rows=gs.map(({g,n})=>{const subs=g.ms.flatMap(y=>(y.subs||[]).map(z=>[z.t,z.pts.filter(p=>p.done&&p.at===CH.past).length])).filter(z=>z[1]);
    return (subs.length?subs:[[g.title,0]]).map(([t,k])=>`<div class="chrow done"><span class="chc">${tick}</span><span class="chname">${esc(t)}</span><span class="chwhen">${k?plural(k,'point'):'Done'}</span></div>`).join('')}).join('');
@@ -1156,7 +1188,7 @@ function chapHTML(){const [g,m]=CH.past||CH.plan?[]:chMs(),ms=g?sortedMs(g):[],D
  return `<div class="chtop"><span>${kind} ${n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
  ${w&&w.fin&&PAIR.includes(g.id)?`<button class="chgo" data-act="sheet" data-id="${g.id}">See what else you can tick off</button>`:w&&!pts?`<button class="chgo" data-act="chtick">${(S.dlog[day]||[]).includes(g.id)?'Not done today':'Done for today'}</button>`:!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-m="${nx.m.id}" data-id="${nx.s.id}">${nx.s.pts.some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
  <button class="chedit" data-act="chedit">${w?(day===today()?"Today's":"This day's")+' points and more':'Edit date, notes and steps'}</button>`}
-function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!CH.plan&&!chMs()[1])return closeChap();el.classList.toggle('plan',!!CH.plan);
+function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!CH.plan&&!CH.tests&&!chMs()[1])return closeChap();el.classList.toggle('plan',!!(CH.plan||CH.tests));
  const y=el.querySelector('.chlist')?.scrollTop||0;el.innerHTML=chapHTML();el.hidden=false;el.querySelector('.chlist').scrollTop=top?0:y;
  /* beside the stop where there is room, otherwise centred; always fully on screen */
  const w=el.offsetWidth,h=el.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight,q=CH.at,fit=(v,m)=>Math.max(12,Math.min(m-12,v));
@@ -1168,11 +1200,12 @@ const openChap=(gid,mid)=>showChap({gid,mid,stop:mid});
 function openToday(gid){const g=S.goals.find(x=>x.id===gid),w=dayWork(g,day),m=(w.open||w.pts[0]||{}).m||nextMs(g);m?showChap({gid,mid:m.id,home:true,stop:CH.stop,at:CH.at}):openPanel({type:'step',gid})}
 const openPast=id=>showChap({past:id.slice(4),stop:id});
 function closeChap(back){if(!CH)return;const id=CH.stop;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';playWait();if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
-function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past||CH.plan?[]:chMs();
+function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past||CH.plan||CH.tests?[]:chMs();
  if(a==='chdays'||a==='chweek'){S.settings.span=a==='chdays'?'day':'week';save();closeChap();route();return}
  if(a==='chgoal'){if(S.settings.span==='day')return openToday(id);const [p,q]=CH.plan,G=S.goals.find(y=>y.id===id),r=spanInfo(p,q).R.find(y=>y.g===G),o=r.pts.find(y=>!y.p.done)||r.pts[0],M=o?o.m:r.ms;if(M)showChap({gid:id,mid:M.id,stop:CH.stop,at:CH.at});return}
  if(a==='chto'){const l=$('#chap .chlist'),q=l.querySelector(`.chsec[data-g="${id}"]`);l.scrollTop+=q.getBoundingClientRect().top-l.getBoundingClientRect().top;return}
  if(a==='chlesson'){CH={gid:b.dataset.g,mid:b.dataset.m,sub:id,home:true,stop:CH.stop,at:CH.at};drawChap(true);$('#chap button').focus({preventScroll:true});return}
+ if(a==='chtestday'){day=id;S.settings.span='day';save();closeChap();route();return}
  if(a==='chday'){day=CH.past;closeChap();route();return}
  if(a==='chtick'){const l=S.dlog[day]??=[],i=l.indexOf(g.id);i<0?l.push(g.id):l.splice(i,1);save();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
  if(a==='chx')closeChap(true);
@@ -1385,7 +1418,7 @@ function sayWon(ids){const l=ids.filter(id=>!S.man.seen.includes(id));if(!l.leng
 const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','chstep','chdone','chtick','htick','test'];
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 const doneCount=()=>sum(S.goals,g=>sum(g.ms,m=>!!m.done+m.steps.filter(s=>s.done).length+msPts(m).filter(p=>p.done).length))+[S.dlog,S.hlog,S.tests].reduce((n,o)=>n+sum(Object.values(o),l=>l.length),0);
-function dayDone(d){const stops=S.goals.filter(g=>active(g,d)),tests=isReview(d)?testsFor(d):[];
+function dayDone(d){const stops=S.goals.filter(g=>active(g,d)),tests=isReview(d)?testsOn(d):[];
  return stops.length+tests.length>0&&stops.every(g=>doneOn(g,d))&&tests.every(t=>t.taken)}
 let bits=[],confRaf=0,confLast=0,cheerT;
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1445,6 +1478,7 @@ function act(b){
   if(inSheet)drawSheet();if(CH)drawChap();
   $(box)?.querySelectorAll(`[data-act=ptick][data-id="${id}"]`)[Math.max(0,nth)]?.focus({preventScroll:true})}
  if(a==='sheet')openSheet(id);
+ if(a==='tests')showChap({tests:true});
  if(a==='sheetx')closeSheet();
  if(a==='shtab'){SH=id;$('#shbody').scrollTop=0;drawSheet();$(`#sheet [data-act=shtab][data-id="${id}"]`)?.focus()}
  if(a==='lesson'){OPEN.add(b.dataset.m);OPEN.add(id);setTimeout(()=>document.querySelector(`details[data-k="${id}"]`)?.scrollIntoView({block:'start'}),60);return}
