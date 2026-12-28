@@ -95,7 +95,7 @@ textarea.inp{resize:vertical;min-height:80px}
 .zoomui button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800;color:var(--ink)}
 .hint{pointer-events:none;position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
 .stop{cursor:pointer}
-.stop:focus-visible{outline:none}.stop:focus-visible .mk{stroke:var(--acc);stroke-width:5}
+.stop:focus{outline:none}.stop:focus-visible .mk{stroke:var(--acc);stroke-width:5}
 .det{opacity:0;transition:opacity .25s;pointer-events:none}
 svg.zd .det{opacity:1}
 svg.zd .lbl2{opacity:0}
@@ -444,7 +444,7 @@ function pastDone(d){const o={},add=(k,g,n)=>{const l=o[k]??=[],x=l.find(y=>y.g=
   Object.keys(S.dlog).forEach(k=>{if(k<d&&S.dlog[k].includes(g.id)&&!isFin(g,k,L))add(k,g,0)})});
  return Object.keys(o).sort().map(k=>({d:k,gs:o[k]}))}
 const finText=w=>w.clr?'Done early':'Done for '+(day===today()?'today':'this day');
-function setPt(g,m,p,on){p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
+function setPt(g,m,p,on){lastG=g.id;p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
 /* a topic with syllabus points is done only when every point is ticked, never by hand. Other milestones are ticked by hand */
 const byPts=m=>msPts(m).length>0;
 function setMs(m,on){if(byPts(m)){if(!tDone)toast(`${m.text} finishes by itself when all its points are ticked.`);return}m.done=on}
@@ -529,7 +529,7 @@ function buildMap(stops,opts){
   for(const t of [1/3,2/3]){const sign=(t<.5?1:-1)*(i%2?1:-1);P.push({x:prev.x+(a.x-prev.x)*t,y:prev.y+(a.y-prev.y)*t+sign*(70+R()*40)})}
   P.push(a);idx.push(P.length-1);prev=a}
  const skin=opts.skin;
- const doneN=stops.findIndex(s=>!s.done);const progress=opts.at??(doneN<0?n:doneN); // stops unlocked in order. A road of days or weeks says itself where today is (now, -1 when it is on another road) and how many stops are behind it (at)
+ const doneN=stops.findIndex(s=>!s.done);let progress=opts.at??(doneN<0?n:doneN);if(opts.now!=null)while(stops[progress]?.done)progress++; // stops unlocked in order. A road of days or weeks says itself where today is (now, -1 when it is on another road) and how many stops are behind it (at)
  const unlocked=i=>stops[i].done;
  const col=i=>BRIGHT[i%BRIGHT.length];
  // the current stop (the next one, or the last once all are done) is green and fades to yellow; the trail melts into it and out of it
@@ -550,21 +550,20 @@ function buildMap(stops,opts){
  }else{
   bg+=`<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#2a2a2e"/></pattern></defs><rect width="${VW}" height="${VH}" fill="#111112"/><rect width="${VW}" height="${VH}" fill="url(#dots)"/>`;
  }
+ // how much of each stretch is lit, and where the traveller stands: w is the stretch plus the share of it walked. A tick lights a bit more and moves him along by the same amount; both keep clear of the stop markers
+ const pos=(q,done)=>done?1:q>0?.1+.8*Math.min(1,q):0,allDone=n>0&&stops.every(s=>s.done),q={};
+ for(let i=0;i<=n;i++)q[i<n?stops[i].id:'end']=i<n?pos(stops[i].part||0,stops[i].done):+allDone;
+ const was=opts.was||{q,w:null},w=progress+Math.max(.1,progress<n?q[stops[progress].id]:0);let masks='',rails='',bright='';
  // path segments: segment i ends at stop i (i=0..n-1), segment n ends at finish
  let lower='',upper='';
  for(let i=0;i<=n;i++){
-  const d=seg(P,idx[i],idx[i+1]);const lit=i<n?unlocked(i):(n>0&&stops.every(s=>s.done));
-  const th=i<n?stops[i].theme:(stops[n-1]?.theme||skin);const c=i===n?`url(#${gid}out)`:i===now?`url(#${gid}in)`:col(i);
-  if(th==='road'){
-   if(lit)lower+=`<path d="${d}" stroke="#000" stroke-width="44" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${c}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="2.6" stroke-dasharray="12 16" fill="none" class="flow"/>`;
-   else lower+=`<path d="${d}" stroke="${skin==='topo'?'#26262b':'#2c2c30'}" stroke-width="40" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${skin==='topo'?'#3c3c42':'#6a6a70'}" stroke-width="2" stroke-dasharray="12 16" fill="none"/>`;
-  }else{
-   if(lit)upper+=`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>`;
-   else upper+=`<path d="${d}" stroke="${skin==='topo'?'#4a4b52':'#5a5a60'}" stroke-width="2.4" stroke-dasharray="4 8" fill="none" stroke-linecap="round"/>`;
-  }
-  // a stop that is part done colours the same share of the trail leading to it
-  const part=!lit&&i<n?stops[i].part||0:0;
-  if(part>0){const ink=`<path class="part" d="${d}" pathLength="100" stroke-dasharray="${Math.max(3,part*100)} 200" stroke="${c}" stroke-width="${th==='road'?34:5}" fill="none"${th==='road'?'':' filter="url(#glow)"'}/>`;if(th==='road')lower+=ink;else upper+=ink}
+  const d=seg(P,idx[i],idx[i+1]),id=i<n?stops[i].id:'end',to=q[id],from=was.q[id]??to,cut=to<1||from<1,road=(i<n?stops[i].theme:stops[n-1]?.theme||skin)==='road';
+  const c=i===n?`url(#${gid}out)`:i===now?`url(#${gid}in)`:col(i);
+  rails+=`<path class="rail" d="${d}" fill="none"/>`;
+  if(cut){if(road)lower+=`<path d="${d}" stroke="${skin==='topo'?'#26262b':'#2c2c30'}" stroke-width="40" fill="none" stroke-linecap="round"/>`,upper+=`<path d="${d}" stroke="${skin==='topo'?'#3c3c42':'#6a6a70'}" stroke-width="2" stroke-dasharray="12 16" fill="none"/>`;
+   else upper+=`<path d="${d}" stroke="${skin==='topo'?'#4a4b52':'#5a5a60'}" stroke-width="2.4" stroke-dasharray="4 8" fill="none" stroke-linecap="round"/>`}
+  if(to>0||from>0){if(cut)masks+=`<mask id="${gid}k${i}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="${VW+120}" height="${VH+120}"><path class="grow" data-from="${from}" data-to="${to}" d="${d}" pathLength="100" stroke-dasharray="${from*100} 200" stroke="#fff" stroke-width="60" fill="none"/>${i===0&&to>0?`<circle cx="${P[0].x}" cy="${P[0].y}" r="24" fill="#fff"/>`:''}</mask>`;
+   bright+=`<g${cut?` mask="url(#${gid}k${i})"`:''}>`+(road?`<path d="${d}" stroke="#000" stroke-width="44" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="2.6" stroke-dasharray="12 16" fill="none" class="flow"/>`:`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>`)+'</g>'}
  }
  // stops
  let marks='';
@@ -593,24 +592,34 @@ function buildMap(stops,opts){
   ?`<g class="${all?'spark':''}"><path d="M${f.x-34} ${f.y} l34 -20 l34 20 l-34 20z" fill="none" stroke="${all?'#ffb627':'#55565c'}" stroke-width="3" ${all?'filter="url(#glow)"':''}/><path d="M${f.x-34} ${f.y} h68 M${f.x} ${f.y-20} v40" stroke="${all?'#ffb627':'#55565c'}" stroke-width="2"/></g><text x="${f.x}" y="${f.y+52}" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="${all?'#ffb627':'#8a8b91'}">${esc(opts.finish)}</text>`
   :`<line x1="${f.x}" y1="${f.y+14}" x2="${f.x}" y2="${f.y-40}" stroke="${all?'#f7c600':'#55565c'}" stroke-width="4"/><path d="M${f.x} ${f.y-40} h-30 l8 9 l-8 9 h30z" fill="${all?'#f7c600':'#55565c'}"/><text x="${f.x}" y="${f.y+44}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="18" fill="${all?'#f7c600':'#8f8f94'}">${esc(opts.finish)}</text>`;
  // traveller
- const tp=progress===0?P[0]:P[idx[progress]];
- const trav=(stops[Math.max(0,progress-1)]?.theme||skin)==='road'
-  ?`<g class="bob"><g transform="translate(${tp.x} ${tp.y-44})"><circle cx="0" cy="-10" r="6" fill="${ink}"/><path d="M0 -4 v13 M0 0 l-8 4 M0 0 l8 -3 M0 9 l-6 10 M0 9 l6 9" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g></g>`
-  :`<circle cx="${tp.x}" cy="${tp.y}" r="9" fill="#fff" filter="url(#glow)" class="bob"/>`;
- return {VW,VH,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${fades}</defs>${bg}${lower}${upper}${ends}${marks}${n?trav:''}`};
+ const man='M0 -4 v13 M0 0 l-8 4 M0 0 l8 -3 M0 9 l-6 10 M0 9 l6 9';
+ const trav=(stops[Math.min(n-1,progress)]?.theme||skin)==='road'
+  ?`<g class="man" data-up="20"><g class="bob"><circle cy="-10" r="8.5" fill="#0b0b0c"/><path d="${man}" stroke="#0b0b0c" stroke-width="7.5" stroke-linecap="round"/><circle cy="-10" r="6" fill="${ink}"/><path d="${man}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g></g>`
+  :`<g class="man" data-up="0"><circle r="9" fill="#fff" filter="url(#glow)" class="bob"/></g>`;
+ return {VW,VH,q,w,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${fades}${masks}</defs>${bg}${lower}${upper}${bright}${rails}${ends}${marks}${n?trav:''}`};
 }
 
 /* zoomable map mount */
 const VB={};
+/* what each map last showed, so a tick can grow the lit road and walk the traveller from there. On a covered map the walk waits until the card or list closes */
+const SEEN={};let waiting=null,walkRaf=0,lastG=null;
+const playWait=()=>{const f=waiting;waiting=null;f?.()};
+function walk(el,key,q,w,from){const rails=el.querySelectorAll('.rail'),man=el.querySelector('.man'),grow=[...el.querySelectorAll('.grow')];
+ const put=(v,k)=>{if(man){const i=Math.min(rails.length-1,Math.floor(v)),p=rails[i].getPointAtLength((v-i)*rails[i].getTotalLength());man.setAttribute('transform',`translate(${p.x} ${p.y-man.dataset.up})`)}
+  grow.forEach(g=>g.setAttribute('stroke-dasharray',(+g.dataset.from+(g.dataset.to-g.dataset.from)*k)*100+' 200'))};
+ const w0=Math.min(rails.length-.01,from?.w??w),go=()=>{SEEN[key]={q,w};cancelAnimationFrame(walkRaf);let t0=null;
+  const step=t=>{t0??=t;const x=Math.min(1,(t-t0)/900),k=x*x*(3-2*x);put(w0+(w-w0)*k,k);if(x<1&&el.isConnected)walkRaf=requestAnimationFrame(step)};
+  if(!from||matchMedia('(prefers-reduced-motion:reduce)').matches||w0===w&&grow.every(g=>g.dataset.from===g.dataset.to))put(w,1);else{put(w0,0);walkRaf=requestAnimationFrame(step)}};
+ waiting=null;if(from&&(SH||CH&&innerWidth<900)){put(w0,0);waiting=go}else go()}
 function mountMap(box,stops,opts,onPick){
- const {VW,VH,svg}=buildMap(stops,opts);
+ const from=SEEN[opts.key],{VW,VH,q,w:at,svg}=buildMap(stops,{...opts,was:from});
  const w=box.clientWidth||900,h=Math.min(600,Math.max(340,w*0.52));
  let vb=VB[opts.key];
  const fitW=Math.max(VW,VH*w/h);
  if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const open=opts.focus??stops.findIndex(s=>!s.done),prog=(open<0?stops.length:open)+.5;/* between the last finished stop and the next one */const cx=startW<fitW?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
  vb.h=vb.w*h/w;VB[opts.key]=vb;
  box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to open</span>`;
- const el=box.querySelector('svg');
+ const el=box.querySelector('svg');walk(el,opts.key,q,at,from);
  const clamp=()=>{vb.w=Math.max(Math.max(380,el.clientWidth*0.6),Math.min(fitW,vb.w));vb.h=vb.w*el.clientHeight/el.clientWidth;vb.x=Math.max(-vb.w*0.2,Math.min(VW-vb.w*0.8,vb.x));vb.y=Math.max(-vb.h*0.3,Math.min(VH-vb.h*0.7,vb.y))};
  const apply=()=>{clamp();el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);el.classList.toggle('zd',(el.clientWidth/vb.w)>=1.05||vb.w<=640)};
  const zoomAt=(f,cx,cy)=>{const r=el.getBoundingClientRect();const px=vb.x+(cx-r.left)/r.width*vb.w,py=vb.y+(cy-r.top)/r.height*vb.h;vb.w/=f;vb.h/=f;clamp();vb.x=px-(cx-r.left)/r.width*vb.w;vb.y=py-(cy-r.top)/r.height*vb.h;apply()};
@@ -646,11 +655,13 @@ function spanInfo(a,b,PP=roadPts()){let rd=null;const R=roadGoals().filter(g=>g.
  for(let k=a;k<=b;k=addDays(k,1))if(isReview(k)&&pairOn(k))rd=k;
  const run=R.filter(x=>x.run),tests=rd?testsFor(rd):[],pts=run.flatMap(x=>x.pts),one=a===b,must=run.length+(one?tests.length:0);
  return {a,b,R,run,rd,tests,pts,n:cnt(pts.map(x=>x.p)),u:[sum(run,x=>x.n[0]),sum(run,x=>x.n[1])],fin:must?run.every(x=>x.fin)&&(!one||tests.every(t=>t.taken)):b<today()}}
-function roadStop(I){const {a,b,run,n,u,tests,fin}=I,t=today(),one=a===b,past=b<t,names=run.map(x=>shortOf(x.g)).join(' + '),tk=tests.filter(x=>x.taken).length;
+function roadStop(I){/* every tick made now moves today's stretch along, also one for a point planned for another day */
+ const now=I.a<=today()&&today()<=I.b,more=now?sum(I.R,x=>x.P.filter(y=>y.p.done&&y.p.at>=I.a&&y.p.at<=I.b&&(y.date<I.a||y.date>I.b)).length):0,ts=I.a===I.b?I.tests:[],all=I.u[1]+ts.length,share=all+more?(I.u[0]+ts.filter(x=>x.taken).length+more)/((all||1)+more):0;
+ const {a,b,run,n,u,tests,fin}=I,t=today(),one=a===b,past=b<t,names=run.map(x=>shortOf(x.g)).join(' + '),tk=tests.filter(x=>x.taken).length;
  const what=one&&!run.length?(freeDay(a)?'Free weekend':I.rd?'Review tests':'Nothing planned'):one?names:n[1]?'':[...new Set(run.map(x=>x.ms?x.ms.text:shortOf(x.g)))].join(' + ')||'Free';
  const count=one&&!run.length?(tests.length?`${tk} of ${tests.length} done`:''):fin?'done':n[1]?(n[0]||past||a<=t?`${n[0]} of ${n[1]} done`:n[1]+(one?' points':' objectives')):past?'still open':'';
  const sub=[what.length>34?what.slice(0,33)+'…':what,count].filter(Boolean).join(' · ');
- return {id:'span-'+a,done:fin,open:past&&!fin,sel:day>=a&&day<=b,part:u[1]?u[0]/u[1]:0,theme:S.settings.home==='mixed'?S.settings.skin:S.settings.home,
+ return {id:'span-'+a,done:fin,open:past&&!fin,sel:day>=a&&day<=b,part:share,theme:S.settings.home==='mixed'?S.settings.skin:S.settings.home,
   label:one?(a===t?'Today':wdm(a)):dm(a)+' to '+dm(b),sub:cap(sub||'Free'),
   lines:[...run.slice(0,3).map(x=>shortOf(x.g)+': '+(x.pts.length?`${x.n[0]} of ${x.n[1]} points done`:x.ms?x.ms.text:'keep going')),...(tests.length?[plural(tests.length,'review test')]:[]),one?'Tap to see the day':'Tap to see every objective']}}
 function roadSpans(){const G=S.goals;if(!G.length)return [];const first=G.map(g=>g.start).sort()[0],last=G.map(g=>g.end).sort().pop(),out=[];
@@ -1098,7 +1109,7 @@ const openChap=(gid,mid)=>showChap({gid,mid,stop:mid});
 /* a subject's name on a day's card: the chapter that day's work is in. "Today's points and more" opens the day's side panel */
 function openToday(gid){const g=S.goals.find(x=>x.id===gid),w=dayWork(g,day),m=(w.open||w.pts[0]||{}).m||nextMs(g);m?showChap({gid,mid:m.id,home:true,stop:CH.stop,at:CH.at}):openPanel({type:'step',gid})}
 const openPast=id=>showChap({past:id.slice(4),stop:id});
-function closeChap(back){if(!CH)return;const id=CH.stop;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
+function closeChap(back){if(!CH)return;const id=CH.stop;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';playWait();if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
 function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past||CH.plan?[]:chMs();
  if(a==='chdays'||a==='chweek'){S.settings.span=a==='chdays'?'day':'week';save();closeChap();route();return}
  if(a==='chgoal'){if(S.settings.span==='day')return openToday(id);const [p,q]=CH.plan,G=S.goals.find(y=>y.id===id),r=spanInfo(p,q).R.find(y=>y.g===G),o=r.pts.find(y=>!y.p.done)||r.pts[0],M=o?o.m:r.ms;if(M)showChap({gid:id,mid:M.id,stop:CH.stop,at:CH.at});return}
@@ -1129,7 +1140,7 @@ function drawSheet(){const gs=shGoals(),g=gs.find(x=>x.id===SH)||gs[0];if(!g)ret
  <div id="shbody">${now.length?`<h3 style="font-size:20px;margin:4px 0">Planned for today</h3>${now.map(x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8])).join('')}`:''}<h3 style="font-size:20px;margin:16px 0 4px">Every topic</h3>${sylHTML(g,all,false,when)}</div>`;
  $('#shbody').scrollTop=same?y:0}
 function openSheet(gid){closePanel();closeChap();SH=null;const on=S.goals.filter(g=>PAIR.includes(g.id)&&active(g,today()));const el=$('#sheet');el.innerHTML='';SH=gid||(on[0]||{}).id;drawSheet();if(!SH)return;el.inert=false;el.classList.add('open');$('#shback').hidden=false;document.body.style.overflow='hidden';el.querySelector('[data-act=sheetx]').focus({preventScroll:true})}
-function closeSheet(){if(!SH)return;SH=null;const el=$('#sheet');el.classList.remove('open');el.inert=true;$('#shback').hidden=true;document.body.style.overflow='';$('#pull').focus({preventScroll:true})}
+function closeSheet(){if(!SH)return;SH=null;playWait();const el=$('#sheet');el.classList.remove('open');el.inert=true;$('#shback').hidden=true;document.body.style.overflow='';$('#pull').focus({preventScroll:true})}
 
 /* ---------- routing & drawing ---------- */
 let cur='home',curId=null;
@@ -1150,7 +1161,8 @@ function draw(){
    return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,part:c[1]?c[0]/c[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
     lines:[`About ${r.hrs}h this ${S.settings.span}`,...r.due.slice(0,2).map(m=>'Due '+nice(m.date,{day:'numeric',month:'short'})+': '+m.text),...(r.pts.length?[`${c[0]} of ${c[1]} points covered`,(()=>{const nx=r.pts.find(x=>!x.p.done);return nx?'Next '+nx.s.c+'.'+(nx.j+1)+': '+nx.p.t:'All points covered'})()]:[]),r.late.length?r.late.length+' earlier points still open':'Tap to open its map'].filter(Boolean)}});
   stops.sort((x,y)=>(y.done-x.done));
-  mountMap(box,stops,{key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
+  const on=stops.findIndex(x=>x.id===lastG&&!x.done);
+  mountMap(box,stops,{at:on<0?undefined:on,key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
   return;
  }
  if(cur==='goal'){
