@@ -115,26 +115,27 @@ aside#panel.open{transform:none}
 </style>
 <aside id="panel" aria-label="Edit" aria-hidden="true"></aside>
 <style>
-#chap{--go:#7da2ff;position:fixed;z-index:19;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:chap .18s ease-out}
+/* the owner's own picture: a white card in both themes, blue where the picture had purple */
+#chap{--card:#fff;--card2:#f1f2f5;--ink:#17181c;--mute:#5f626b;--line:#e4e5ea;--acc:#1f57d6;--go:#1f57d6;color-scheme:light;color:var(--ink);font-family:"DM Sans",Manrope,system-ui,sans-serif;position:fixed;z-index:19;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--card);border:0;border-radius:20px;padding:16px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:chap .18s ease-out}
 @keyframes chap{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .chtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
 .chtop button{border:0;background:none;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -14px -8px 0;border-radius:50%;color:var(--ink)}.chtop button:hover{background:var(--card2)}
 .chtop .chback{width:auto;display:inline-flex;margin:-8px 0;padding:0 8px 0 0;font-weight:700;color:var(--go)}
-#chap h2{font-size:25px;line-height:1.15;margin:4px 0 8px;overflow-wrap:anywhere}
+#chap h2{font-family:"Playfair Display",Fraunces,Georgia,serif;font-size:23px;line-height:1.15;margin:4px 0 8px;overflow-wrap:anywhere}
 .chlist{overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:0;margin:0 -8px;padding:0 8px}
 .chrow{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;line-height:1.35}
 .chrow:first-child{border-top:0}.chrow:hover .chname{text-decoration:underline;text-underline-offset:3px}.chrow:focus-visible{outline-offset:-2px;border-radius:8px}
-.chname{flex:1;overflow-wrap:anywhere}.chname i{font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;margin-right:7px}
+.chname{flex:1;overflow-wrap:anywhere}
 .chwhen{flex:none;font-size:14px;color:var(--mute)}.chwhen.go{font-weight:800;color:var(--go)}
 .chrow.next .chname,.chrow.next .chwhen{font-weight:800}.chrow.done .chname{color:var(--mute)}
-.chc{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#0b0b0c;background:radial-gradient(circle,var(--card) 7.5px,transparent 8.5px),conic-gradient(#35c24a var(--p,0%),#5c5c64 0)}
-.chrow.next .chc{background:radial-gradient(circle,var(--card) 4px,transparent 5px),conic-gradient(#35c24a var(--p,0%),#3b74ff 0)}
-.chrow.done .chc{background:#35c24a}.chc svg{width:13px;height:13px}
+.chc{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle,var(--card) 8px,transparent 9px),conic-gradient(#1f9d3a var(--p,0%),#c9cbd2 0)}
+.chrow.next .chc{background:radial-gradient(circle,var(--card) 4px,transparent 5px),conic-gradient(#1f9d3a var(--p,0%),#2f66f0 0)}
+.chrow.done .chc{background:#1f9d3a}.chc svg{width:13px;height:13px}
 .chlist .pt{padding:7px 0}.chlist .pnum{min-width:0}.chlist .slides{margin:0 0 8px}
-.chgo{flex:none;border:0;border-radius:16px;background:var(--acc);color:var(--accink);font-weight:800;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 62%,#000)}
-.chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 62%,#000)}
+.chgo{flex:none;border:0;border-radius:16px;background:#f5c400;color:#17181c;font-weight:700;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 #a18100}
+.chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 #a18100}
 @media(max-width:900px){#chap:not([hidden])~#toast{bottom:auto;top:12px}}#toast:not(:has(button)){pointer-events:none}
-.chedit{flex:none;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;min-height:40px;margin:6px 0 -10px}.chedit:hover{color:var(--ink)}
+.chedit{flex:none;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;min-height:40px;margin:4px 0 -10px}.chedit:hover{color:var(--ink)}
 </style>
 <section id="chap" role="dialog" aria-labelledby="chh" hidden></section>
 <style>
@@ -220,7 +221,7 @@ details.syl2>summary .sname{flex:1;font-weight:600}
 .sidehide{display:flex;justify-content:flex-end}
 @media(min-width:901px){.noside .shell{grid-template-columns:minmax(0,1fr)}.noside .side{display:none}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><style>
 .nt{display:block;border:0;border-radius:6px;padding:15px 17px 13px;text-align:left;box-shadow:0 10px 22px rgba(0,0,0,.45);overflow-wrap:anywhere;width:100%;transform:rotate(var(--r,0deg))}
 .nt span{display:block;white-space:pre-wrap}.nt small{display:block;margin-top:7px;font-size:13px;font-weight:600;opacity:.8}
 .nt.hand{background:#e8a657;color:#20140a}.nt.hand span{font:600 23px/1.15 Caveat,"Segoe Print",cursive}
@@ -1013,36 +1014,47 @@ function panelHTML(){
 /* ---------- chapter card: opens beside a stop on a goal's roadmap. Editing stays in the side panel, one tap away ---------- */
 let CH=null;
 const chMs=()=>{const g=S.goals.find(x=>x.id===CH.gid);return [g,g&&g.ms.find(x=>x.id===CH.mid)]};
-function chapHTML(){const [g,m]=chMs(),ms=sortedMs(g),D=o=>nice(o,{day:'numeric',month:'short'});
+function chapHTML(){const [g,m]=CH.past?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
  const x='<button data-act="chx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
- const row=(o)=>`<button class="chrow${o.done?' done':o.next?' next':''}" data-act="${o.act}" data-id="${o.id}"${o.act==='chstep'?` aria-pressed="${o.done}"`:''}><span class="chc" style="--p:${o.p||0}%">${o.done?tick:''}</span><span class="chname">${o.code?`<i>${esc(o.code)}</i>`:''}${esc(o.t)}</span>${o.when?`<span class="chwhen${o.go?' go':''}">${o.when}</span>`:''}</button>`;
+ const row=(o)=>`<button class="chrow${o.done?' done':o.next?' next':''}" data-act="${o.act}" data-id="${o.id}"${o.act==='chstep'?` aria-pressed="${o.done}"`:''}><span class="chc" style="--p:${o.p||0}%">${o.done?tick:''}</span><span class="chname">${esc(o.t)}</span>${o.when?`<span class="chwhen${o.go?' go':''}">${o.when}</span>`:''}</button>`;
+ if(CH.past){const seen=pastDone(addDays(CH.past,1)).find(y=>y.d===CH.past),gs=seen?seen.gs:[],n=sum(gs,y=>y.n);
+  const rows=gs.map(({g,n})=>{const subs=g.ms.flatMap(y=>(y.subs||[]).map(z=>[z.t,z.pts.filter(p=>p.done&&p.at===CH.past).length])).filter(z=>z[1]);
+   return (subs.length?subs:[[g.title,0]]).map(([t,k])=>`<div class="chrow done"><span class="chc">${tick}</span><span class="chname">${esc(t)}</span><span class="chwhen">${k?plural(k,'point'):'Done'}</span></div>`).join('')}).join('');
+  return `<div class="chtop"><span>${D(CH.past)}${n?' · '+plural(n,'point')+' done':''}</span>${x}</div><h2 id="chh">${CH.past===addDays(today(),-1)?'Yesterday':'What you finished'}</h2><div class="chlist">${rows}</div><button class="chgo" data-act="chday">Open that day</button>`}
+ const w=CH.home&&dayWork(g,day),want=w?(w.open&&!w.fin?w.open:null):null;
  const s=CH.sub&&(m.subs||[]).find(y=>y.id===CH.sub);
- if(s){const c=cnt(s.pts),more=nextPt(g,m);
+ if(s){const c=cnt(s.pts),more=w&&w.pts.length?want:nextPt(g,m);
   return `<div class="chtop"><button class="chback" data-act="chback">‹ All topics</button>${x}</div><h2 id="chh">${esc(s.c+' '+s.t)}</h2><div class="chlist"><p class="note" style="margin:0 0 6px">${c[0]} of ${c[1]} points done. Tick each one once you've covered it.</p>${slideBox(g,s)}${s.pts.map((p,j)=>ptRow(g,m,s,p,j,BRIGHT[ms.indexOf(m)%8])).join('')}</div>
-  <button class="chgo" ${c[0]===c[1]&&more?`data-act="chsub" data-id="${more.s.id}">Next lesson`:'data-act="chback">Back to topics'}</button>`}
+  <button class="chgo" ${c[0]===c[1]&&more?`data-act="chsub" data-m="${more.m.id}" data-id="${more.s.id}">Next lesson`:'data-act="chback">Back to topics'}</button>`}
  const pts=byPts(m),n=pts?String(m.subs[0].c).split('.')[0]:ms.indexOf(m)+1,kind=!pts?'Milestone':g.id==='gmath'?'Paper':'Chapter';
- const nx=pts&&nextPt(g,m),cur=nextMs(g)===m,P=pts?planPts(g):[],after=ms.find(y=>!y.done&&y!==m);
- const rows=pts?m.subs.filter(y=>y.pts.length).map(y=>{const c=cnt(y.pts),done=c[0]===c[1],next=!done&&cur&&nx.s===y,d=(P.find(q=>q.s===y&&!q.p.done)||{}).date||m.date,due=d<=today();
-   return row({act:'chsub',id:y.id,code:y.c,t:y.t,done,next,p:pct(c),go:!done&&!next&&due,when:done?'Done':next?'Next':due?'Study':D(d)})}).join('')
+ const nx=pts&&(want||nextPt(g,m)),cur=w?!w.fin:nextMs(g)===m,P=pts?planPts(g):[],after=ms.find(y=>!y.done&&y!==m);
+ const rows=pts?m.subs.filter(y=>y.pts.length).map(y=>{const c=cnt(y.pts),done=c[0]===c[1],next=!done&&cur&&!!nx&&nx.s===y,d=(P.find(q=>q.s===y&&!q.p.done)||{}).date||m.date,due=d<=today();
+   return row({act:'chsub',id:y.id,t:y.t,done,next,p:pct(c),go:!done&&!next&&due,when:done?'Done':next?'Next':due?'Study':D(d)})}).join('')
   :m.steps.map(y=>row({act:'chstep',id:y.id,t:y.text,done:y.done})).join('')||'<p class="note" style="margin:0">No steps yet. Add some with the edit button below.</p>';
  return `<div class="chtop"><span>${kind} ${n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
- ${!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-id="${nx.s.id}">${msPts(m).some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
- <button class="chedit" data-act="chedit">Edit date, notes and steps</button>`}
-function drawChap(top){const el=$('#chap');if(!CH)return;if(!chMs()[1])return closeChap();
+ ${w&&w.fin&&PAIR.includes(g.id)?`<button class="chgo" data-act="sheet" data-id="${g.id}">See what else you can tick off</button>`:w&&!pts?`<button class="chgo" data-act="chtick">${(S.dlog[day]||[]).includes(g.id)?'Not done today':'Done for today'}</button>`:!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-m="${nx.m.id}" data-id="${nx.s.id}">${nx.s.pts.some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
+ <button class="chedit" data-act="chedit">${w?(day===today()?"Today's":"This day's")+' points and more':'Edit date, notes and steps'}</button>`}
+function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!chMs()[1])return closeChap();
  const y=el.querySelector('.chlist')?.scrollTop||0;el.innerHTML=chapHTML();el.hidden=false;el.querySelector('.chlist').scrollTop=top?0:y;
  /* beside the stop where there is room, otherwise centred; always fully on screen */
  const w=el.offsetWidth,h=el.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight,q=CH.at,fit=(v,m)=>Math.max(12,Math.min(m-12,v));
  el.style.left=(q.right+18+w<=W-12?Math.max(12,q.right+18):q.left-18-w>=12?Math.min(W-12-w,q.left-18-w):Math.max(12,(W-w)/2))+'px';el.style.top=fit((q.top+q.bottom)/2-h/2,H-h)+'px'}
-function openChap(gid,mid){closePanel();const k=document.querySelector(`#map .stop[data-id="${mid}"] .mk`);const q=k?k.getBoundingClientRect():{left:0,right:innerWidth,top:0,bottom:innerHeight};
- CH={gid,mid,at:{left:q.left,right:q.right,top:q.top,bottom:q.bottom}};drawChap(true);$('#chap [data-act=chx]').focus({preventScroll:true})}
-function closeChap(back){if(!CH)return;const id=CH.mid;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
-function chapAct(a,id){if(!CH)return;const [g,m]=chMs();
+function showChap(o){closePanel();const k=document.querySelector(`#map .stop[data-id="${o.stop}"] .mk`);const q=k?k.getBoundingClientRect():{left:0,right:innerWidth,top:0,bottom:innerHeight};
+ CH={...o,at:{left:q.left,right:q.right,top:q.top,bottom:q.bottom}};drawChap(true);$('#chap [data-act=chx]').focus({preventScroll:true})}
+const openChap=(gid,mid)=>showChap({gid,mid,stop:mid});
+/* a stop on the Today page: the chapter that day's work is in. "Today's points and more" opens the day's side panel */
+function openToday(gid){const g=S.goals.find(x=>x.id===gid),w=dayWork(g,day),m=(w.open||w.pts[0]||{}).m||nextMs(g);m?showChap({gid,mid:m.id,home:true,stop:gid}):openPanel({type:'step',gid})}
+const openPast=id=>showChap({past:id.slice(4),stop:id});
+function closeChap(back){if(!CH)return;const id=CH.stop;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
+function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past?[]:chMs();
+ if(a==='chday'){day=CH.past;closeChap();route();return}
+ if(a==='chtick'){const l=S.dlog[day]??=[],i=l.indexOf(g.id);i<0?l.push(g.id):l.splice(i,1);save();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
  if(a==='chx')closeChap(true);
- if(a==='chsub'||a==='chback'){const was=CH.sub;CH.sub=a==='chsub'?id:null;drawChap(true);(a==='chback'&&$(`#chap .chrow[data-id="${was}"]`)||$('#chap button')).focus({preventScroll:a==='chsub'})}
+ if(a==='chsub'||a==='chback'){const was=CH.sub;CH.sub=a==='chsub'?id:null;if(b.dataset.m)CH.mid=b.dataset.m;drawChap(true);(a==='chback'&&was&&$(`#chap .chrow[data-id="${was}"]`)||$('#chap button')).focus({preventScroll:a==='chsub'})}
  if(a==='chstep'){const s=m.steps.find(x=>x.id===id);s.done=!s.done;edited();keepPlace();drawChap();$(`#chap [data-id="${id}"]`)?.focus({preventScroll:true})}
  if(a==='chdone'){setMs(m,!m.done);edited();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
  if(a==='chnext'){CH.mid=id;CH.sub=null;drawChap(true);$('#chap button').focus({preventScroll:true})}
- if(a==='chedit'){const o={type:'ms',gid:CH.gid,mid:CH.mid};closeChap();openPanel(o)}}
+ if(a==='chedit'){const o=CH.home?{type:'step',gid:CH.gid}:{type:'ms',gid:CH.gid,mid:CH.mid};closeChap();openPanel(o)}}
 document.addEventListener('pointerdown',e=>{if(CH&&!e.target.closest('#chap,#toast'))closeChap()});
 document.addEventListener('wheel',e=>{if(CH&&e.target.closest('#map'))closeChap()},{passive:true});
 const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
@@ -1087,7 +1099,7 @@ function draw(){
   const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),w=dayWork(g,day),x=w.open;return {id:g.id,label:g.title,sub:w.fin?finText(w):(w.topic||'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),part:w.pts.length?w.n[0]/w.n[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[w.topic||'All milestones done',...(x?['Point '+x.s.c+'.'+(x.j+1)+': '+x.p.t]:[]),w.pts.length?`${w.n[0]} of ${w.n[1]} points done`:m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',w.fin?'Nothing left for this day':`${fmtMin(dmins(g,day))} this day`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
   stops.sort((a,b)=>(b.done-a.done));
   const free=!stops.length;stops.unshift(...pastStops(day));
-  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:free?'So far':'Day done',aria:"Today's journey"},id=>{if(id.startsWith('day-')){day=id.slice(4);route()}else openPanel({type:'step',gid:id})});
+  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:free?'So far':'Day done',aria:"Today's journey"},id=>{if(id.startsWith('day-'))openPast(id);else openToday(id)});
  }
  if(cur==='goal'){
   const g=S.goals.find(x=>x.id===curId);if(!g)return;
@@ -1100,7 +1112,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{draw()
 let rd;const redraw=()=>{clearTimeout(rd);rd=setTimeout(()=>{if(cur==='goal'){const sc=scrollY;$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else draw()},350)};
 
 /* ---------- confetti: a small burst for one task, the whole screen when the day is done ---------- */
-const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','chstep','chdone','htick','test'];
+const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','chstep','chdone','chtick','htick','test'];
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 const doneCount=()=>sum(S.goals,g=>sum(g.ms,m=>!!m.done+m.steps.filter(s=>s.done).length+msPts(m).filter(p=>p.done).length))+[S.dlog,S.hlog,S.tests].reduce((n,o)=>n+sum(Object.values(o),l=>l.length),0);
 function dayDone(d){const stops=S.goals.filter(g=>active(g,d)),tests=isReview(d)?testsFor(d):[];
@@ -1134,7 +1146,7 @@ function actAndCheer(b){if(!TICKS.includes(b.dataset.act))return act(b);
 /* ---------- events ---------- */
 function act(b){
  const a=b.dataset.act,id=b.dataset.id;
- folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);chapAct(a,id);
+ folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);chapAct(a,id,b);
  if(a==='skin'){S.settings.skin=b.dataset.s;save();applySkin();route()}
  if(a==='home'){S.settings.home=b.dataset.t;save();route()}
  if(a==='gtheme'){S.goals.find(x=>x.id===curId).theme=b.dataset.t;edited();route()}
