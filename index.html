@@ -135,6 +135,13 @@ aside#panel.open{transform:none}
 .chgo{flex:none;border:0;border-radius:16px;background:#f5c400;color:#17181c;font-weight:700;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 #a18100}
 .chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 #a18100}
 @media(max-width:900px){#chap:not([hidden])~#toast{bottom:auto;top:12px}}#toast:not(:has(button)){pointer-events:none}
+#chap.plan{width:min(430px,calc(100vw - 24px))}
+.chsec{padding:4px 0 10px;border-top:1px solid var(--line)}.chsec:first-child{border-top:0}.chsec .note{margin:2px 0 6px}
+.chsech{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;padding:0;text-align:left}.chsech b{flex:1;font-size:18px}button.chsech:hover b{text-decoration:underline;text-underline-offset:3px}
+.chtabs{flex:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.chtabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-weight:700}
+@media(max-width:480px){.chtabs{gap:6px}.chtabs button{padding:6px 8px;gap:6px;font-size:14px}.chtabs .chwhen{font-size:13px}}
+.chtopic{display:flex;gap:10px;justify-content:space-between;font:700 14px/1.4 inherit;font-size:14px;color:var(--go);margin:8px 0 0}.chtopic span:first-child{flex:1}
+.chtest{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0}.chtest span{flex:1 1 170px}
 .chedit{flex:none;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;min-height:40px;margin:4px 0 -10px}.chedit:hover{color:var(--ink)}
 </style>
 <section id="chap" role="dialog" aria-labelledby="chh" hidden></section>
@@ -436,11 +443,6 @@ function pastDone(d){const o={},add=(k,g,n)=>{const l=o[k]??=[],x=l.find(y=>y.g=
  S.goals.forEach(g=>{gPts(g).forEach(p=>{if(p.done&&p.at&&p.at<d)add(p.at,g,1)});const L=dayLoads(g);
   Object.keys(S.dlog).forEach(k=>{if(k<d&&S.dlog[k].includes(g.id)&&!isFin(g,k,L))add(k,g,0)})});
  return Object.keys(o).sort().map(k=>({d:k,gs:o[k]}))}
-/* one finished stop a day for the last few days; anything older shares one stop */
-function pastStops(d){const all=pastDone(d),keep=all.length>4?3:4,old=all.slice(0,-keep),pts=n=>n?`${n} point${n>1?'s':''} done`:'Done',tot=x=>sum(x.gs,y=>y.n);
- const stop=(x,o)=>({id:'day-'+x.d,done:true,theme:S.settings.home==='mixed'?x.gs[0].g.theme:S.settings.home,...o});
- return [...(old.length?[stop(old[old.length-1],{label:'Earlier',sub:pts(sum(old,tot)),lines:[`${old.length} day${old.length>1?'s':''} of work`,'Tap to see the last of them']})]:[]),
-  ...all.slice(-keep).map(x=>stop(x,{label:x.d===addDays(today(),-1)?'Yesterday':cap(dayName(x.d)),sub:pts(tot(x)),lines:[...x.gs.map(y=>y.g.title+(y.n?': '+y.n+' point'+(y.n>1?'s':''):'')),'Tap to see that day']}))]}
 const finText=w=>w.clr?'Done early':'Done for '+(day===today()?'today':'this day');
 function setPt(g,m,p,on){p.done=on;delete p.early;delete p.eseen;if(!on){delete p.at;return}p.at=today();const x=planPts(g).find(y=>y.p===p);if(x&&x.date>today())p.early=true}
 /* a topic with syllabus points is done only when every point is ticked, never by hand. Other milestones are ticked by hand */
@@ -527,13 +529,13 @@ function buildMap(stops,opts){
   for(const t of [1/3,2/3]){const sign=(t<.5?1:-1)*(i%2?1:-1);P.push({x:prev.x+(a.x-prev.x)*t,y:prev.y+(a.y-prev.y)*t+sign*(70+R()*40)})}
   P.push(a);idx.push(P.length-1);prev=a}
  const skin=opts.skin;
- const doneN=stops.findIndex(s=>!s.done);const progress=doneN<0?n:doneN; // stops unlocked in order
+ const doneN=stops.findIndex(s=>!s.done);const progress=opts.at??(doneN<0?n:doneN); // stops unlocked in order. A road of days or weeks says itself where today is (now, -1 when it is on another road) and how many stops are behind it (at)
  const unlocked=i=>stops[i].done;
  const col=i=>BRIGHT[i%BRIGHT.length];
  // the current stop (the next one, or the last once all are done) is green and fades to yellow; the trail melts into it and out of it
- const GO='#35c24a',YEL=skin==='topo'?'#ffb627':'#f7c600',now=progress<n?progress:n-1,gid='now'+hash(opts.key);
+ const GO='#35c24a',YEL=skin==='topo'?'#ffb627':'#f7c600',now=opts.now??(progress<n?progress:n-1),gid='now'+hash(opts.key);
  const fade=(k,a,b,cs)=>`<linearGradient id="${gid+k}" gradientUnits="userSpaceOnUse" x1="${a.x}" y1="0" x2="${b.x}" y2="0">${cs.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
- const fades=n?`<linearGradient id="${gid}m"><stop offset=".15" stop-color="${GO}"/><stop offset=".9" stop-color="${YEL}"/></linearGradient>`+fade('in',P[idx[now]],P[idx[now+1]],[[0,col(now)],[.55,col(now)],[.95,GO]])+fade('out',P[idx[n]],P[idx[n+1]],[[.05,GO],[.75,YEL]]):'';
+ const fades=n?`<linearGradient id="${gid}m"><stop offset=".15" stop-color="${GO}"/><stop offset=".9" stop-color="${YEL}"/></linearGradient>`+(now<0?'':fade('in',P[idx[now]],P[idx[now+1]],[[0,col(now)],[.55,col(now)],[.95,GO]]))+fade('out',P[idx[n]],P[idx[n+1]],[[.05,GO],[.75,YEL]]):'';
  // background
  let bg='';
  if(skin==='topo'){
@@ -566,16 +568,16 @@ function buildMap(stops,opts){
  }
  // stops
  let marks='';
- stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=i===progress,c=i===now?GO:col(i),th=s.theme;
+ stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=opts.now==null?i===progress:i===now&&!lit,c=i===now?GO:col(i),th=s.theme;
   const up=p.y>VH/2;const ly=up?p.y-58:p.y+62;
   const txt=lit?'#ffffff':(skin==='topo'?'#8a8b91':'#8f8f94');
   const subc=skin==='topo'?(lit?c:'#6a6b70'):(lit?'#f7c600':'#6e6e73');
   let mk;
   if(th==='road')mk=lit?`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${c}" stroke="#141414" stroke-width="4"/><path d="M${p.x-10} ${p.y} l7 7 l13-14" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
-   :`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${isNext?`url(#${gid}m)`:'#1c1c20'}" stroke="${isNext?'#141414':'#3c3c42'}" stroke-width="4"/>${isNext?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#141414" stroke-width="3"/>`:`<rect x="${p.x-8}" y="${p.y-2}" width="16" height="12" rx="2" fill="none" stroke="#9a9a94" stroke-width="2.4"/><path d="M${p.x-4.5} ${p.y-2} v-4 a4.5 4.5 0 0 1 9 0 v4" fill="none" stroke="#9a9a94" stroke-width="2.4"/>`}`;
+   :`<circle class="mk" cx="${p.x}" cy="${p.y}" r="28" fill="${isNext?`url(#${gid}m)`:'#1c1c20'}" stroke="${isNext?'#141414':'#3c3c42'}" stroke-width="4"/>${isNext?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#141414" stroke-width="3"/>`:s.open?`<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="${YEL}" stroke-width="3"/>`:`<rect x="${p.x-8}" y="${p.y-2}" width="16" height="12" rx="2" fill="none" stroke="#9a9a94" stroke-width="2.4"/><path d="M${p.x-4.5} ${p.y-2} v-4 a4.5 4.5 0 0 1 9 0 v4" fill="none" stroke="#9a9a94" stroke-width="2.4"/>`}`;
   else mk=lit?`<rect class="mk" x="${p.x-13}" y="${p.y-13}" width="26" height="26" transform="rotate(45 ${p.x} ${p.y})" fill="${c}" filter="url(#glow)"/>`
-   :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${isNext?`url(#${gid}m)`:skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?`url(#${gid}m)`:'#55565c'}" stroke-width="2.5"/>`;
-  const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:'';
+   :`<rect class="mk" x="${p.x-12}" y="${p.y-12}" width="24" height="24" transform="rotate(45 ${p.x} ${p.y})" fill="${isNext?`url(#${gid}m)`:skin==='topo'?'#0b0b0c':'#111112'}" stroke="${isNext?`url(#${gid}m)`:s.open?YEL:'#55565c'}" stroke-width="2.5"/>`;
+  const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:s.sel?`<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="${skin==='topo'?'#ece6d8':'#f3f3ef'}" stroke-width="2.5"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
   const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
   marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${ring}${mk}
@@ -605,7 +607,7 @@ function mountMap(box,stops,opts,onPick){
  const w=box.clientWidth||900,h=Math.min(600,Math.max(340,w*0.52));
  let vb=VB[opts.key];
  const fitW=Math.max(VW,VH*w/h);
- if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const open=stops.findIndex(s=>!s.done),prog=(open<0?stops.length:open)+.5;/* between the last finished stop and the next one */const cx=startW<fitW?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
+ if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const open=opts.focus??stops.findIndex(s=>!s.done),prog=(open<0?stops.length:open)+.5;/* between the last finished stop and the next one */const cx=startW<fitW?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
  vb.h=vb.w*h/w;VB[opts.key]=vb;
  box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to open</span>`;
  const el=box.querySelector('svg');
@@ -626,6 +628,66 @@ function mountMap(box,stops,opts,onPick){
  el.addEventListener('keydown',e=>{const t=e.target.closest?.('.stop');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onPick(t.dataset.id)}});
  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const r=el.getBoundingClientRect();if(b.dataset.z==='fit'){vb.w=fitW;vb.x=0;vb.y=0;apply()}else zoomAt(b.dataset.z==='in'?1.5:1/1.5,r.left+r.width/2,r.top+r.height/2)});
 }
+
+/* ---------- weekly and daily roads: one stop a week for the whole plan, or one stop a day for the chosen week. Each stop holds every goal's work, Maths and Chemistry together ---------- */
+const shortOf=g=>({gchem:'Chemistry',gmath:'Maths'})[g.id]||g.title;
+const dm=d=>pd(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
+const wdm=d=>pd(d).toLocaleDateString('en-GB',{weekday:'short'})+' '+dm(d);
+const monOf=d=>addDays(d,-((pd(d).getDay()+6)%7));
+/* Maths, then Chemistry, then any other goal */
+const roadGoals=()=>[...['gmath','gchem'].map(id=>S.goals.find(g=>g.id===id)).filter(Boolean),...S.goals.filter(g=>!PAIR.includes(g.id))];
+const roadPts=()=>new Map(roadGoals().map(g=>[g,hasSyl(g)?planPts(g):[]]));
+/* the work from a to b. A goal with no points then (past papers, or a goal without a syllabus) counts its study days instead */
+function spanInfo(a,b,PP=roadPts()){let rd=null;const R=roadGoals().filter(g=>g.start<=b&&g.end>=a).map(g=>{const P=PP.get(g),pts=P.filter(x=>x.date>=a&&x.date<=b),days=[],has=k=>(S.dlog[k]||[]).includes(g.id);
+  for(let k=a;k<=b;k=addDays(k,1))if(active(g,k))days.push(k);
+  /* a study day the plan put no points on, while there are still lessons to come: nothing to count or tick */
+  if(!pts.length&&P.some(x=>x.date>b))days.length=0;const n=pts.length?cnt(pts.map(x=>x.p)):[days.filter(has).length,days.length];
+  return {g,P,pts,days,n,run:pts.length+days.length>0,fin:n[1]>0&&n[0]===n[1]||a===b&&has(a),ms:sortedMs(g).find(m=>m.date>=a&&!byPts(m))||nextMs(g)}});
+ for(let k=a;k<=b;k=addDays(k,1))if(isReview(k)&&pairOn(k))rd=k;
+ const run=R.filter(x=>x.run),tests=rd?testsFor(rd):[],pts=run.flatMap(x=>x.pts),one=a===b,must=run.length+(one?tests.length:0);
+ return {a,b,R,run,rd,tests,pts,n:cnt(pts.map(x=>x.p)),u:[sum(run,x=>x.n[0]),sum(run,x=>x.n[1])],fin:must?run.every(x=>x.fin)&&(!one||tests.every(t=>t.taken)):b<today()}}
+function roadStop(I){const {a,b,run,n,u,tests,fin}=I,t=today(),one=a===b,past=b<t,names=run.map(x=>shortOf(x.g)).join(' + '),tk=tests.filter(x=>x.taken).length;
+ const what=one&&!run.length?(freeDay(a)?'Free weekend':I.rd?'Review tests':'Nothing planned'):one?names:n[1]?'':[...new Set(run.map(x=>x.ms?x.ms.text:shortOf(x.g)))].join(' + ')||'Free';
+ const count=one&&!run.length?(tests.length?`${tk} of ${tests.length} done`:''):fin?'done':n[1]?(n[0]||past||a<=t?`${n[0]} of ${n[1]} done`:n[1]+(one?' points':' objectives')):past?'still open':'';
+ const sub=[what.length>34?what.slice(0,33)+'…':what,count].filter(Boolean).join(' · ');
+ return {id:'span-'+a,done:fin,open:past&&!fin,sel:day>=a&&day<=b,part:u[1]?u[0]/u[1]:0,theme:S.settings.home==='mixed'?S.settings.skin:S.settings.home,
+  label:one?(a===t?'Today':wdm(a)):dm(a)+' to '+dm(b),sub:cap(sub||'Free'),
+  lines:[...run.slice(0,3).map(x=>shortOf(x.g)+': '+(x.pts.length?`${x.n[0]} of ${x.n[1]} points done`:x.ms?x.ms.text:'keep going')),...(tests.length?[plural(tests.length,'review test')]:[]),one?'Tap to see the day':'Tap to see every objective']}}
+function roadSpans(){const G=S.goals;if(!G.length)return [];const first=G.map(g=>g.start).sort()[0],last=G.map(g=>g.end).sort().pop(),out=[];
+ if(S.settings.span==='week'){for(let k=monOf(first);k<=last;k=addDays(k,7)){const e=addDays(k,6);out.push([k<first?first:k,e>last?last:e])}return out}
+ for(let i=0,k=monOf(day);i<7;i++,k=addDays(k,1))if(G.some(g=>inDates(g,k)))out.push([k,k]);return out}
+let roadDay=null;
+function drawRoad(box){const wk=S.settings.span==='week',skin=S.settings.skin,t=today(),PP=roadPts(),sp=roadSpans(),stops=sp.map(([a,b])=>roadStop(spanInfo(a,b,PP)));
+ let now=sp.findIndex(([a,b])=>t>=a&&t<=b),at=sp.filter(([,b])=>b<t).length;if(now>=0&&stops[now].done)at++;
+ /* work done before the week on show stays on the road, in colour */
+ const old=wk?[]:pastDone(monOf(day));if(old.length){const k=sum(old,x=>sum(x.gs,y=>y.n));stops.unshift({id:'day-'+old[old.length-1].d,done:true,theme:S.settings.home==='mixed'?skin:S.settings.home,label:'Earlier',sub:k?plural(k,'point')+' done':'Done',lines:[plural(old.length,'day')+' of work','Tap to see the last of them']});if(now>=0)now++;at++}
+ const focus=stops.findIndex(s=>s.sel);if(now>=0&&focus===now)stops[now].sel=false;
+ const key='road-'+(wk?'weeks':monOf(day))+'-'+S.settings.home+'-'+skin;if(roadDay!==day){delete VB[key];roadDay=day}
+ mountMap(box,stops,{key,skin,now,at,focus:focus<0?undefined:focus,finish:wk?'Finish':'Week done',aria:wk?'Weekly roadmap':'Daily roadmap'},id=>{if(id.startsWith('day-'))return openPast(id);
+  /* the page under the road follows the stop you tap, and the road itself stays where it is */
+  const [a,b]=sp.find(x=>'span-'+x[0]===id);if(day<a||day>b){day=roadDay=t>=a&&t<=b?t:a;const y=scrollY;route();scrollTo(0,y)}
+  showChap({plan:[a,b],stop:id})})}
+/* the card on a day or week stop: every Maths and Chemistry point in it, to tick */
+const nextLater=(x,d)=>x.P.find(y=>y.date>d&&!y.p.done);
+const offText=(x,d)=>{const q=nextLater(x,d);return `No new ${shortOf(x.g)} ${d===today()?'today':'this day'}.${q?` Next is ${q.s.c} ${q.s.t} on ${wdm(q.date)}.`:''}`};
+const lateOf=(x,a)=>x.P.filter(y=>y.date<a&&(!y.p.done||y.p.at===today()&&!y.p.early));
+function planHTML(x){const [a,b]=CH.plan,I=spanInfo(a,b),one=a===b,t=today(),here=t>=a&&t<=b;
+ const row=(g,y)=>ptRow(g,y.m,y.s,y.p,y.j,BRIGHT[sortedMs(g).indexOf(y.m)%8]);
+ const groups=(g,xs)=>{const by=new Map();xs.forEach(y=>by.set(y.s,[...(by.get(y.s)||[]),y]));return [...by].map(([s,l])=>`<h4 class="chtopic"><span>${esc(s.c+' '+s.t)}</span>${one?'':`<span class="chwhen">${[...new Set(l.map(y=>y.date))].map(d=>nice(d,{weekday:'short'})).join(', ')}</span>`}</h4>${l.map(y=>row(g,y)).join('')}`).join('')};
+ const secs=I.R.filter(r=>r.run||one&&PAIR.includes(r.g.id)&&!freeDay(a)&&!I.rd||here&&lateOf(r,a).length),body=secs.map(r=>{const g=r.g,late=here?lateOf(r,a):[],on=one&&(S.dlog[a]||[]).includes(g.id);
+  return `<section class="chsec" data-g="${g.id}"><button class="chsech" data-act="chgoal" data-id="${g.id}"><span class="dot" style="background:${g.color}"></span><b>${esc(shortOf(g))}</b><span class="chwhen">${r.pts.length?`${r.n[0]} of ${r.n[1]} done`:''} ›</span></button>
+  ${r.pts.length?groups(g,r.pts):!r.run?(one&&!freeDay(a)?`<p class="note">${esc(offText(r,a))}</p>`:''):`<div class="pt">${one?`<button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}" aria-pressed="${on}" aria-label="Done: ${esc(g.title)}">${on?tick:''}</button>`:''}<span class="ptxt"><span class="pword">${esc(r.ms?r.ms.text:'Keep going')}</span>${r.ms?`<span class="sref">Finish by ${dm(r.ms.date)}</span>`:''}</span></div>`}
+  ${late.length?`<h4 class="chtopic"><span>Still open from earlier</span></h4>${late.slice(0,8).map(y=>row(g,y)).join('')}${late.length>8?`<p class="note">and ${late.length-8} more in All points</p>`:''}`:''}</section>`}).join('');
+ const T=I.tests,tests=!I.rd?'':one?`<section class="chsec"><div class="chsech"><b>Review tests</b></div>${T.length?T.map(q=>{const v=q.taken&&q.taken.r,btn=(k,l)=>`<button class="btn sm${v===k?'':' ghost'}" data-act="test" data-r="${k}" data-id="${q.s.id}" aria-pressed="${v===k}">${l}</button>`;return `<div class="chtest"><span>${esc(shortOf(q.g))} ${esc(q.s.c+' '+q.s.t)}</span>${a>t?'':btn('good','Got it')+btn('weak','Shaky')}</div>`}).join(''):'<p class="note">Nothing to test yet. Topics come up a week after you finish them.</p>'}</section>`
+  :`<section class="chsec"><div class="chsech"><b>Review tests</b><span class="chwhen">${wdm(I.rd)}${T.length?' · '+plural(T.length,'topic'):''}</span></div></section>`;
+ /* points ticked that day that were planned for another one */
+ const extra=one&&a<=t?I.R.flatMap(r=>r.P.filter(y=>y.p.done&&y.p.at===a&&y.date!==a).map(y=>[r.g,y])).filter(([,y])=>!(here&&y.date<a&&!y.p.early)):[];
+ const also=extra.length?`<section class="chsec"><div class="chsech"><b>Also done ${a===t?'today':'that day'}</b></div>${extra.map(([g,y])=>row(g,y)).join('')}</section>`:'';
+ const q=I.run.flatMap(r=>r.pts.filter(y=>!y.p.done).map(y=>[r.g,y]))[0]||(here?I.R.flatMap(r=>lateOf(r,a).filter(y=>!y.p.done).map(y=>[r.g,y]))[0]:null);
+ const free=one&&freeDay(a)?'<p class="note">Free weekend. Nothing planned, so rest.</p>':'',date=pd(a).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ return `<div class="chtop"><span>${one?(a===t?date:rel(a)):here?'This week':'Week'}${I.n[1]?` · ${I.n[0]} of ${I.n[1]} points done`:''}</span>${x}</div><h2 id="chh">${one?(a===t?'Today':date):dm(a)+' to '+dm(b)}</h2>${/* both subjects in sight straight away, however long the first list is */secs.length>1?`<div class="chtabs">${secs.map(r=>`<button data-act="chto" data-id="${r.g.id}"><span class="dot" style="background:${r.g.color}"></span>${esc(shortOf(r.g))}<span class="chwhen">${r.pts.length?r.n.join('/'):r.run?'':here&&lateOf(r,a).some(y=>!y.p.done)?'still open':'none new'}</span></button>`).join('')}</div>`:''}<div class="chlist">${free}${body}${tests}${also}</div>
+ ${!one?'<button class="chgo" data-act="chdays">See it day by day</button>':q?`<button class="chgo" data-act="chlesson" data-g="${q[0].id}" data-m="${q[1].m.id}" data-id="${q[1].s.id}">${q[1].s.pts.some(p=>p.done)?'Continue':'Start'} ${esc(shortOf(q[0]))} lesson</button>`:I.pts.length&&shGoals().length?'<button class="chgo" data-act="sheet">See what else you can tick off</button>':''}
+ ${one?'<button class="chedit" data-act="chweek">See the whole week</button>':''}`}
 
 /* ---------- views ---------- */
 let day=today();
@@ -780,10 +842,10 @@ V.home=()=>{
  ${day===today()?adjustedCard():''}
  ${S.settings.starter?'<p class="note">These are sample goals. Swap in your own under Goals, and this page builds itself from them.</p>':''}
  ${freeDay(day)?`<div class="card empty" style="margin-bottom:14px"><h2 style="font-size:30px">Free weekend</h2><p class="note">Nothing planned today or ${pd(day).getDay()===6?'tomorrow':'yesterday'}. Rest, see people, do something fun. Your next free weekend is in two weeks.</p></div>`:''}
- ${act.length||pastDone(day).length?'<div class="mapbox" id="map"></div>':''}${act.length||freeDay(day)?'':`<div class="card empty"${pastDone(day).length?' style="margin-top:14px"':''}><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
+ ${roadSpans().length||pastDone(monOf(day)).length?'<div class="mapbox" id="map"></div>':''}${act.length||freeDay(day)||isReview(day)&&pairOn(day)?'':`<div class="card empty"${roadSpans().length||pastDone(monOf(day)).length?' style="margin-top:14px"':''}><h2 style="font-size:30px">No stops on this day</h2><p class="note">None of your goals are running yet${first&&first>day?'. Your journey starts on '+nice(first,{weekday:'long',day:'numeric',month:'long'}):''}.</p>${first&&first>day?`<button class="btn" data-act="jump" data-d="${first}">See the first day</button>`:''}</div>
  ${(()=>{const up=S.goals.filter(g=>g.start>day).sort((a,b)=>a.start<b.start?-1:1);return up.length?`<div class="card" style="margin-top:14px"><h2 style="font-size:26px">Coming up</h2>${up.map(g=>{const np=nextPt(g),m=nextMs(g),c=hasSyl(g)?cnt(gPts(g)):null;return `<div class="row"><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">Starts ${nice(g.start,{weekday:'short',day:'numeric',month:'short'})} · ${rel(g.start)} · ${g.hours}h a week${c?` · ${c[1]} points`:''}<br>First up: ${esc(np?np.code+' '+np.p.t:(m?m.text:'Get started'))}</div></div><a class="btn ghost sm" href="#goal-${g.id}">Open</a></div>`}).join('')}</div>`:''})()}`}
  ${foldersHTML()}
- ${act.length?`<div class="two"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:26px">Stops</h2>${shGoals().length?'<button class="btn ghost sm" data-act="sheet">All points</button>':''}</div>${act.map(g=>{const on=done.includes(g.id),w=dayWork(g,day),all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}"${w.fin?' disabled':''} aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${w.fin?`<b>${finText(w)}.</b> All ${w.n[1]} points planned for ${day===today()?'today':'this day'} are ticked.`:`${esc(w.topic||'Keep going')} · ${fmtMin(dmins(g,day))}${w.pts.length?` · ${w.n[0]} of ${w.n[1]} points done`:''}`}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>${w.fin&&PAIR.includes(g.id)?`<button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin:4px 0 12px">See what else you can tick off</button>`:''}${w.pts.length||w.late.length?`<div class="daypts">${w.pts.map(row).join('')}${w.late.length?`<p class="note"><b>Still open from earlier days</b></p>${w.late.slice(0,8).map(row).join('')}${w.late.length>8?`<p class="note">and ${w.late.length-8} more in All points</p>`:''}`:''}</div>`:''}`}).join('')}</div>
+ ${act.length?`<div class="two"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="font-size:26px">Stops</h2>${shGoals().length?'<button class="btn ghost sm" data-act="sheet">All points</button>':''}</div>${act.map(g=>{const on=done.includes(g.id),w=dayWork(g,day),all=sortedMs(g),row=x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8]);return `<div class="row"><button class="box${on?' on':''}" data-act="dtick" data-id="${g.id}"${w.fin?' disabled':''} aria-pressed="${on}" aria-label="Done today: ${esc(g.title)}">${on?tick:''}</button><span class="dot" style="background:${g.color}"></span><div style="flex:1"><b>${esc(g.title)}</b><div class="note">${w.fin?`<b>${finText(w)}.</b> All ${w.n[1]} points planned for ${day===today()?'today':'this day'} are ticked.`:`${esc(w.topic||'Keep going')} · ${fmtMin(dmins(g,day))}${w.pts.length?` · ${w.n[0]} of ${w.n[1]} points done`:''}`}</div>${lessonRows(g,day,day)}</div><a class="btn ghost sm" href="#goal-${g.id}">Map</a></div>${w.fin&&PAIR.includes(g.id)?`<button class="btn sm" data-act="sheet" data-id="${g.id}" style="margin:4px 0 12px">See what else you can tick off</button>`:''}${w.pts.length||w.late.length?`<div class="daypts">${w.pts.map(row).join('')}${w.late.length?`<p class="note"><b>Still open from earlier days</b></p>${w.late.slice(0,8).map(row).join('')}${w.late.length>8?`<p class="note">and ${w.late.length-8} more in All points</p>`:''}`:''}</div>`:''}`}).join('')}${/* on a one-subject day the other subject still has its line */pairOn(day)?spanInfo(day,day).R.filter(x=>PAIR.includes(x.g.id)&&!x.run&&!active(x.g,day)).map(x=>`<div class="row"><span class="dot" style="background:${x.g.color}"></span><div style="flex:1"><b>${esc(x.g.title)}</b><div class="note">${esc(offText(x,day))}${day===today()&&lateOf(x,day).length?` ${plural(lateOf(x,day).filter(y=>!y.p.done).length,'earlier point')} still open: tap Today on the roadmap to see them.`:''}</div></div><a class="btn ghost sm" href="#goal-${x.g.id}">Map</a></div>`).join(''):''}</div>
  <div class="card"><h2 style="font-size:26px">This week</h2>${week()}</div></div>`:''}`;
 };
 function week(){
@@ -1004,9 +1066,10 @@ function panelHTML(){
 /* ---------- chapter card: opens beside a stop on a goal's roadmap. Editing stays in the side panel, one tap away ---------- */
 let CH=null;
 const chMs=()=>{const g=S.goals.find(x=>x.id===CH.gid);return [g,g&&g.ms.find(x=>x.id===CH.mid)]};
-function chapHTML(){const [g,m]=CH.past?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
+function chapHTML(){const [g,m]=CH.past||CH.plan?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).replace('Sept','Sep');
  const x='<button data-act="chx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
  const row=(o)=>`<button class="chrow${o.done?' done':o.next?' next':''}" data-act="${o.act}" data-id="${o.id}"${o.act==='chstep'?` aria-pressed="${o.done}"`:''}><span class="chc" style="--p:${o.p||0}%">${o.done?tick:''}</span><span class="chname">${esc(o.t)}</span>${o.when?`<span class="chwhen${o.go?' go':''}">${o.when}</span>`:''}</button>`;
+ if(CH.plan)return planHTML(x);
  if(CH.past){const seen=pastDone(addDays(CH.past,1)).find(y=>y.d===CH.past),gs=seen?seen.gs:[],n=sum(gs,y=>y.n);
   const rows=gs.map(({g,n})=>{const subs=g.ms.flatMap(y=>(y.subs||[]).map(z=>[z.t,z.pts.filter(p=>p.done&&p.at===CH.past).length])).filter(z=>z[1]);
    return (subs.length?subs:[[g.title,0]]).map(([t,k])=>`<div class="chrow done"><span class="chc">${tick}</span><span class="chname">${esc(t)}</span><span class="chwhen">${k?plural(k,'point'):'Done'}</span></div>`).join('')}).join('');
@@ -1024,19 +1087,23 @@ function chapHTML(){const [g,m]=CH.past?[]:chMs(),ms=g?sortedMs(g):[],D=o=>pd(o)
  return `<div class="chtop"><span>${kind} ${n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
  ${w&&w.fin&&PAIR.includes(g.id)?`<button class="chgo" data-act="sheet" data-id="${g.id}">See what else you can tick off</button>`:w&&!pts?`<button class="chgo" data-act="chtick">${(S.dlog[day]||[]).includes(g.id)?'Not done today':'Done for today'}</button>`:!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-m="${nx.m.id}" data-id="${nx.s.id}">${nx.s.pts.some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
  <button class="chedit" data-act="chedit">${w?(day===today()?"Today's":"This day's")+' points and more':'Edit date, notes and steps'}</button>`}
-function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!chMs()[1])return closeChap();
+function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!CH.plan&&!chMs()[1])return closeChap();el.classList.toggle('plan',!!CH.plan);
  const y=el.querySelector('.chlist')?.scrollTop||0;el.innerHTML=chapHTML();el.hidden=false;el.querySelector('.chlist').scrollTop=top?0:y;
  /* beside the stop where there is room, otherwise centred; always fully on screen */
  const w=el.offsetWidth,h=el.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight,q=CH.at,fit=(v,m)=>Math.max(12,Math.min(m-12,v));
  el.style.left=(q.right+18+w<=W-12?Math.max(12,q.right+18):q.left-18-w>=12?Math.min(W-12-w,q.left-18-w):Math.max(12,(W-w)/2))+'px';el.style.top=fit((q.top+q.bottom)/2-h/2,H-h)+'px'}
-function showChap(o){closePanel();const k=document.querySelector(`#map .stop[data-id="${o.stop}"] .mk`);const q=k?k.getBoundingClientRect():{left:0,right:innerWidth,top:0,bottom:innerHeight};
+function showChap(o){closePanel();const k=document.querySelector(`#map .stop[data-id="${o.stop}"] .mk`);const q=k?k.getBoundingClientRect():o.at||{left:0,right:innerWidth,top:0,bottom:innerHeight};
  CH={...o,at:{left:q.left,right:q.right,top:q.top,bottom:q.bottom}};drawChap(true);$('#chap [data-act=chx]').focus({preventScroll:true})}
 const openChap=(gid,mid)=>showChap({gid,mid,stop:mid});
-/* a stop on the Today page: the chapter that day's work is in. "Today's points and more" opens the day's side panel */
-function openToday(gid){const g=S.goals.find(x=>x.id===gid),w=dayWork(g,day),m=(w.open||w.pts[0]||{}).m||nextMs(g);m?showChap({gid,mid:m.id,home:true,stop:gid}):openPanel({type:'step',gid})}
+/* a subject's name on a day's card: the chapter that day's work is in. "Today's points and more" opens the day's side panel */
+function openToday(gid){const g=S.goals.find(x=>x.id===gid),w=dayWork(g,day),m=(w.open||w.pts[0]||{}).m||nextMs(g);m?showChap({gid,mid:m.id,home:true,stop:CH.stop,at:CH.at}):openPanel({type:'step',gid})}
 const openPast=id=>showChap({past:id.slice(4),stop:id});
 function closeChap(back){if(!CH)return;const id=CH.stop;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
-function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past?[]:chMs();
+function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past||CH.plan?[]:chMs();
+ if(a==='chdays'||a==='chweek'){S.settings.span=a==='chdays'?'day':'week';save();closeChap();route();return}
+ if(a==='chgoal'){if(S.settings.span==='day')return openToday(id);const [p,q]=CH.plan,G=S.goals.find(y=>y.id===id),r=spanInfo(p,q).R.find(y=>y.g===G),o=r.pts.find(y=>!y.p.done)||r.pts[0],M=o?o.m:r.ms;if(M)showChap({gid:id,mid:M.id,stop:CH.stop,at:CH.at});return}
+ if(a==='chto'){const l=$('#chap .chlist'),q=l.querySelector(`.chsec[data-g="${id}"]`);l.scrollTop+=q.getBoundingClientRect().top-l.getBoundingClientRect().top;return}
+ if(a==='chlesson'){CH={gid:b.dataset.g,mid:b.dataset.m,sub:id,home:true,stop:CH.stop,at:CH.at};drawChap(true);$('#chap button').focus({preventScroll:true});return}
  if(a==='chday'){day=CH.past;closeChap();route();return}
  if(a==='chtick'){const l=S.dlog[day]??=[],i=l.indexOf(g.id);i<0?l.push(g.id):l.splice(i,1);save();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
  if(a==='chx')closeChap(true);
@@ -1077,19 +1144,14 @@ function route(){
 }
 function draw(){
  const box=$('#map');if(!box)return;const skin=S.settings.skin;
- if(cur==='home'&&S.settings.span!=='day'){
+ if(cur==='home'&&S.settings.span!=='month')return drawRoad(box);
+ if(cur==='home'){
   const [a,b]=range();const stops=S.goals.filter(g=>g.start<=b&&g.end>=a).sort((x,y)=>x.start<y.start?-1:1).map(g=>{const r=inRange(g,a,b);const c=cnt(r.pts.map(x=>x.p));const fin=(!r.pts.length||c[0]===c[1])&&r.due.every(m=>m.done)&&(r.pts.length||r.due.length);
    return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,part:c[1]?c[0]/c[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
     lines:[`About ${r.hrs}h this ${S.settings.span}`,...r.due.slice(0,2).map(m=>'Due '+nice(m.date,{day:'numeric',month:'short'})+': '+m.text),...(r.pts.length?[`${c[0]} of ${c[1]} points covered`,(()=>{const nx=r.pts.find(x=>!x.p.done);return nx?'Next '+nx.s.c+'.'+(nx.j+1)+': '+nx.p.t:'All points covered'})()]:[]),r.late.length?r.late.length+' earlier points still open':'Tap to open its map'].filter(Boolean)}});
   stops.sort((x,y)=>(y.done-x.done));
-  mountMap(box,stops,{key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:S.settings.span==='week'?'Week done':'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
+  mountMap(box,stops,{key:'span-'+S.settings.span+'-'+range()[0]+'-'+S.settings.home+'-'+skin+'-'+stops.length,skin,finish:'Month done',aria:'Journey for this '+S.settings.span},id=>{location.hash='goal-'+id});
   return;
- }
- if(cur==='home'){
-  const stops=S.goals.filter(g=>active(g,day)).map(g=>{const m=nextMs(g),w=dayWork(g,day),x=w.open;return {id:g.id,label:g.title,sub:w.fin?finText(w):(w.topic||'Keep going')+' · '+fmtMin(dmins(g,day)),done:doneOn(g,day),part:w.pts.length?w.n[0]/w.n[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,lines:[w.topic||'All milestones done',...(x?['Point '+x.s.c+'.'+(x.j+1)+': '+x.p.t]:[]),w.pts.length?`${w.n[0]} of ${w.n[1]} points done`:m?'Due '+nice(m.date,{day:'numeric',month:'long'})+' · '+rel(m.date):'',w.fin?'Nothing left for this day':`${fmtMin(dmins(g,day))} this day`,m&&m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'Tap to open'].filter(Boolean)}});
-  stops.sort((a,b)=>(b.done-a.done));
-  const free=!stops.length;stops.unshift(...pastStops(day));
-  mountMap(box,stops,{key:'home-'+day+'-'+S.settings.home+'-'+skin,skin,finish:free?'So far':'Day done',aria:"Today's journey"},id=>{if(id.startsWith('day-'))openPast(id);else openToday(id)});
  }
  if(cur==='goal'){
   const g=S.goals.find(x=>x.id===curId);if(!g)return;
@@ -1140,7 +1202,7 @@ function act(b){
  if(a==='skin'){S.settings.skin=b.dataset.s;save();applySkin();route()}
  if(a==='home'){S.settings.home=b.dataset.t;save();route()}
  if(a==='gtheme'){S.goals.find(x=>x.id===curId).theme=b.dataset.t;edited();route()}
- if(a==='dtick'){const l=S.dlog[day]||(S.dlog[day]=[]);const i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);save();route()}
+ if(a==='dtick'){const l=S.dlog[day]||(S.dlog[day]=[]);const i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);save();const sc=scrollY;route();scrollTo(0,sc);if(CH){drawChap();$(`#chap [data-act=dtick][data-id="${id}"]`)?.focus({preventScroll:true})}}
  if(a==='mtick'){const g=S.goals.find(x=>x.id===curId);const m=g.ms.find(x=>x.id===id);setMs(m,!m.done);edited();route()}
  if(a==='openms')openPanel({type:'ms',gid:curId,mid:id});
  if(a==='editgoal')openPanel({type:'goal',gid:curId});
@@ -1178,7 +1240,7 @@ function act(b){
  if(a==='pmsdone'){const g=S.goals.find(x=>x.id===sel.gid);setMs(g.ms.find(x=>x.id===b.dataset.m),true);edited();$('#panel').innerHTML=panelHTML();route()}
  if(a==='gdel'){if(b.dataset.sure){takeFolder(sel.gid).done();S.goals=S.goals.filter(x=>x.id!==sel.gid);edited();closePanel();location.hash='goals'}else{b.dataset.sure=1;b.textContent='Tap again to delete for good'}}
  if(a==='day'){const n=+b.dataset.n,sp=S.settings.span;if(sp==='week')day=addDays(day,7*n);else if(sp==='month'){const d=pd(day);day=ymd(new Date(d.getFullYear(),d.getMonth()+n,1))}else day=addDays(day,n);route()}
- if(a==='test'){const l=S.tests[id]??=[];const k=l.findIndex(x=>x.d===day);if(k>=0&&l[k].r===b.dataset.r)l.splice(k,1);else if(k>=0)l[k].r=b.dataset.r;else{l.push({d:day,r:b.dataset.r});l.sort((x,y)=>x.d<y.d?-1:1)}save();const sc=scrollY;route();scrollTo(0,sc)}
+ if(a==='test'){const l=S.tests[id]??=[];const k=l.findIndex(x=>x.d===day);if(k>=0&&l[k].r===b.dataset.r)l.splice(k,1);else if(k>=0)l[k].r=b.dataset.r;else{l.push({d:day,r:b.dataset.r});l.sort((x,y)=>x.d<y.d?-1:1)}save();const sc=scrollY;route();scrollTo(0,sc);if(CH){drawChap();$(`#chap [data-act=test][data-r="${b.dataset.r}"][data-id="${id}"]`)?.focus({preventScroll:true})}}
  if(a==='ropen2')openPanel({type:'retro',gid:b.dataset.g,rid:id});
  if(a==='span'){S.settings.span=b.dataset.t;save();route()}
  if(a==='goto'){day=b.dataset.d;route()}
