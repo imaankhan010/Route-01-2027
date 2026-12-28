@@ -113,6 +113,48 @@ aside#panel.open{transform:none}
 .box{width:28px;height:28px;flex:none;border-radius:8px;border:2px solid var(--line);background:var(--card2);display:grid;place-items:center;color:#fff}
 .box.on{background:#3ec7a8;border-color:#3ec7a8}
 </style>
+<style>
+/* the stick man: on every map, on his own page (#man) and in the finishing moves */
+.man,#finish{pointer-events:none}
+.lgA,.lgB,.amA,.amB,.wh,.capew,.fire,.swt{transform-origin:0 0}
+.go .lgA{animation:swing .5s ease-in-out infinite alternate}.go .lgB{animation:swing .5s ease-in-out infinite alternate-reverse}
+.go .amA{animation:swing .5s ease-in-out infinite alternate-reverse}.go .amB{animation:swing .5s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+.go .fast .lgA,.go .fast .lgB,.go .fast .amA,.go .fast .amB{animation-duration:.24s}
+.go .wh{animation:wh .5s linear infinite}@keyframes wh{to{transform:rotate(360deg)}}
+.go .capew{animation:capew .45s ease-in-out infinite alternate}@keyframes capew{from{transform:rotate(3deg)}to{transform:rotate(14deg)}}
+.fire{opacity:0}.go .fire{opacity:1;animation:fire .12s linear infinite alternate}@keyframes fire{from{transform:scaleX(.7)}to{transform:scaleX(1.25)}}
+.swt{animation:swt 1s ease-out infinite}.swt.b{animation-delay:-.35s}.swt.c{animation-delay:-.7s}
+@keyframes swt{0%{opacity:0;transform:translate(6px,4px)}25%{opacity:1}100%{opacity:0;transform:translate(-13px,-5px)}}
+.mstage{position:sticky;top:10px;z-index:3;align-self:start}
+#mstage svg{display:block;width:100%;max-height:300px;border-radius:12px;background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:8px 0 20px}
+.mt{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;background:var(--card2);padding:8px 6px 10px;font-weight:700;font-size:14px;line-height:1.25;text-align:center}
+.mt svg{width:100%;height:78px}.mt[aria-pressed=true]{border-color:var(--acc)}.mt.try{border-color:var(--mute);border-style:dashed}
+.mt.lock>svg:first-child{filter:grayscale(1);opacity:.45}.mt.lock{color:var(--mute)}.mt small{font-weight:600;font-size:12.5px;color:var(--mute)}
+.mt .sbar{width:80%}
+.mlay{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+@media(max-width:900px){.mlay{grid-template-columns:minmax(0,1fr)}.mstage{padding:10px}#mstage svg{max-height:170px}.mstage .prow{margin:8px 0 4px}}
+#finish{position:fixed;inset:0;z-index:59;overflow:hidden;background:rgba(5,5,7,.82);animation:fback 2.7s both}#finish svg{width:100%;height:100%;display:block}
+@keyframes fback{0%{opacity:0}8%,84%{opacity:1}100%{opacity:0}}
+#cheer.low{top:84%}
+#finish g{transform-origin:0 0}
+.fiL{animation:fiL 2.7s both}.fiR{animation:fiR 2.7s both}
+@keyframes fiL{0%{transform:translateX(-1000px)}16%{transform:translateX(-190px)}24%{transform:translateX(-250px)}31%,33%{transform:translateX(12px)}38%{transform:translateX(-26px)}44%,82%{transform:translateX(0)}100%{transform:translateX(-1000px)}}
+@keyframes fiR{0%{transform:translateX(1000px)}16%{transform:translateX(190px)}24%{transform:translateX(250px)}31%,33%{transform:translateX(-12px)}38%{transform:translateX(26px)}44%,82%{transform:translateX(0)}100%{transform:translateX(1000px)}}
+.boom{animation:boom 2.7s both}@keyframes boom{0%,30%{opacity:0;transform:scale(.1)}33%{opacity:1;transform:scale(1)}50%{opacity:.9;transform:scale(1.25)}66%,100%{opacity:0;transform:scale(1.6)}}
+.fjump{animation:fjump 2.7s both}@keyframes fjump{0%,12%{transform:none}22%{transform:translateY(8px) scaleY(.84)}40%{transform:translateY(-170px)}57%{transform:none}61%{transform:scaleY(.82)}68%,100%{transform:none}}
+.fspin{animation:fspin 2.7s both}@keyframes fspin{0%,24%{transform:rotate(0)}56%,100%{transform:rotate(-360deg)}}
+.fst{animation:fst 2.7s both}.ftk{animation:ftk 2.7s both}@keyframes fst{0%,29%{opacity:1}30%,50%{opacity:0}51%,100%{opacity:1}}@keyframes ftk{0%,29%{opacity:0}30%,50%{opacity:1}51%,100%{opacity:0}}
+.fdust{animation:fdust 2.7s both}@keyframes fdust{0%,56%{opacity:0;transform:scale(.3)}60%{opacity:.8}80%,100%{opacity:0;transform:scale(1.6)}}
+.wbody{animation:wbody 2.7s both}@keyframes wbody{0%{transform:translateY(620px)}14%,50%{transform:none}60%,80%{transform:rotate(-5deg)}100%{transform:none}}
+.wfist{animation:wfist 2.7s both}@keyframes wfist{0%,14%{opacity:0;transform:translate(120px,260px) scale(.5)}20%{opacity:1;transform:translate(120px,170px) scale(.8)}31%,34%{opacity:1;transform:translate(40px,90px) scale(3.1)}44%,82%{opacity:1;transform:translate(150px,150px) scale(1.15)}100%{opacity:0;transform:translate(150px,300px) scale(1)}}
+.wopen{animation:wopen 2.7s both}.wshut{animation:wshut 2.7s both}@keyframes wopen{0%,55%{opacity:1}56%,78%{opacity:0}79%,100%{opacity:1}}@keyframes wshut{0%,55%{opacity:0}56%,78%{opacity:1}79%,100%{opacity:0}}
+.wdip{animation:wdip 2.7s both}@keyframes wdip{0%,44%{transform:none}52%,82%{transform:translateY(8px)}92%,100%{transform:none}}
+.wstar{animation:wstar 2.7s both}@keyframes wstar{0%,55%{opacity:0;transform:scale(0) rotate(-60deg)}62%{opacity:1;transform:scale(1.2)}76%{opacity:1;transform:scale(1) rotate(20deg)}82%,100%{opacity:0;transform:scale(0)}}
+#won{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:62;display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:18px;padding:10px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6);width:max-content;max-width:calc(100vw - 24px)}
+#won svg{width:70px;height:62px;flex:none}#won b{display:block}
+</style>
 <aside id="panel" aria-label="Edit" aria-hidden="true"></aside>
 <style>
 /* the owner's own picture: its layout, lettering and yellow button, in dark colours like the rest of the planner, blue where the picture had purple */
@@ -289,7 +331,8 @@ const DEF={
  goals:[],
  dlog:{},
  habits:[{id:'h1',name:'Drink water'},{id:'h2',name:'Move 30 minutes'},{id:'h3',name:'Read 20 pages'},{id:'h4',name:'Phone down by 11'}],
- hlog:{}
+ hlog:{},
+ man:{name:'',hair:'none',hat:'none',eyes:'none',extra:'none',go:'walk',move:'mix',turn:0,seen:[]}
 };
 const clone=o=>JSON.parse(JSON.stringify(o));
 /* syllabus goals: topic > subtopic > point. Chemistry: Cambridge IGCSE 0620 (2026-2028). Maths: Cambridge AS & A Level 9709 (2026-2027) */
@@ -342,6 +385,7 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
  if(!s.settings.green1){const to={'#ff5fa2':'#35c24a','#c86bff':'#3b74ff','#7b6cff':'#3b74ff'};s.goals.forEach(g=>{g.color=to[String(g.color).toLowerCase()]||g.color});s.settings.green1=true}
  /* a topic could once be marked done with its points unticked (the button moved on to the next topic): the points decide */
  s.goals.forEach(g=>g.ms.forEach(m=>{if(m.subs?.some(x=>x.pts.length)){m.done=m.subs.every(x=>x.pts.every(p=>p.done));delete m.early;delete m.eseen}}));
+ s.man=Object.assign(clone(DEF.man),s.man);if(!Array.isArray(s.man.seen))s.man.seen=[];
  s.retro??={};s.focus??={};s.tests??={};s.goals.forEach(g=>g.ms.forEach(m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&!p.at)p.at=ymd(new Date())}))));s.notes??=starterNotes();s.folders??=[];s.fbin??=[];
  s.goals.forEach(g=>{if(!['topo','road'].includes(g.theme))g.theme='topo';g.ms.forEach(m=>{m.notes??='';m.steps??=[]})});return s}
 let S;
@@ -592,11 +636,8 @@ function buildMap(stops,opts){
   ?`<g class="${all?'spark':''}"><path d="M${f.x-34} ${f.y} l34 -20 l34 20 l-34 20z" fill="none" stroke="${all?'#ffb627':'#55565c'}" stroke-width="3" ${all?'filter="url(#glow)"':''}/><path d="M${f.x-34} ${f.y} h68 M${f.x} ${f.y-20} v40" stroke="${all?'#ffb627':'#55565c'}" stroke-width="2"/></g><text x="${f.x}" y="${f.y+52}" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="${all?'#ffb627':'#8a8b91'}">${esc(opts.finish)}</text>`
   :`<line x1="${f.x}" y1="${f.y+14}" x2="${f.x}" y2="${f.y-40}" stroke="${all?'#f7c600':'#55565c'}" stroke-width="4"/><path d="M${f.x} ${f.y-40} h-30 l8 9 l-8 9 h30z" fill="${all?'#f7c600':'#55565c'}"/><text x="${f.x}" y="${f.y+44}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="18" fill="${all?'#f7c600':'#8f8f94'}">${esc(opts.finish)}</text>`;
  // traveller
- const man='M0 -4 v13 M0 0 l-8 4 M0 0 l8 -3 M0 9 l-6 10 M0 9 l6 9';
- const trav=(stops[Math.min(n-1,progress)]?.theme||skin)==='road'
-  ?`<g class="man" data-up="20"><g class="bob"><circle cy="-10" r="8.5" fill="#0b0b0c"/><path d="${man}" stroke="#0b0b0c" stroke-width="7.5" stroke-linecap="round"/><circle cy="-10" r="6" fill="${ink}"/><path d="${man}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g></g>`
-  :`<g class="man" data-up="0"><circle r="9" fill="#fff" filter="url(#glow)" class="bob"/></g>`;
- return {VW,VH,q,w,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${fades}${masks}</defs>${bg}${lower}${upper}${bright}${rails}${ends}${marks}${n?trav:''}`};
+ const trav=n?travSVG((stops[Math.min(n-1,progress)]?.theme||skin)!=='road'):'';
+ return {VW,VH,q,w,svg:`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${fades}${masks}</defs>${bg}${lower}${upper}${bright}${rails}${ends}${marks}${trav}`};
 }
 
 /* zoomable map mount */
@@ -604,11 +645,12 @@ const VB={};
 /* what each map last showed, so a tick can grow the lit road and walk the traveller from there. On a covered map the walk waits until the card or list closes */
 const SEEN={};let waiting=null,walkRaf=0,lastG=null;
 const playWait=()=>{const f=waiting;waiting=null;f?.()};
-function walk(el,key,q,w,from){const rails=el.querySelectorAll('.rail'),man=el.querySelector('.man'),grow=[...el.querySelectorAll('.grow')];
- const put=(v,k)=>{if(man){const i=Math.min(rails.length-1,Math.floor(v)),p=rails[i].getPointAtLength((v-i)*rails[i].getTotalLength());man.setAttribute('transform',`translate(${p.x} ${p.y-man.dataset.up})`)}
+function walk(el,key,q,w,from){const rails=el.querySelectorAll('.rail'),man=el.querySelector('.man'),turn=man?.querySelector('.turn'),grow=[...el.querySelectorAll('.grow')];
+ const put=(v,k)=>{if(man){const i=Math.min(rails.length-1,Math.floor(v)),R=rails[i],len=R.getTotalLength(),at=(v-i)*len,p=R.getPointAtLength(at),dir=k<1&&w<w0?-1:1;let a=0;if(man.dataset.tilt){const f=R.getPointAtLength(Math.max(0,at-14)),t=R.getPointAtLength(Math.min(len,at+14));a=Math.max(-32,Math.min(32,Math.atan2(t.y-f.y,t.x-f.x)*180/Math.PI))}
+  man.setAttribute('transform',`translate(${p.x} ${p.y})`);turn.setAttribute('transform',`scale(${dir} 1) rotate(${a*dir})`)}
   grow.forEach(g=>g.setAttribute('stroke-dasharray',(+g.dataset.from+(g.dataset.to-g.dataset.from)*k)*100+' 200'))};
  const w0=Math.min(rails.length-.01,from?.w??w),go=()=>{SEEN[key]={q,w};cancelAnimationFrame(walkRaf);let t0=null;
-  const step=t=>{t0??=t;const x=Math.min(1,(t-t0)/900),k=x*x*(3-2*x);put(w0+(w-w0)*k,k);if(x<1&&el.isConnected)walkRaf=requestAnimationFrame(step)};
+  const step=t=>{t0??=t;const x=Math.min(1,(t-t0)/900),k=x*x*(3-2*x);put(w0+(w-w0)*k,k);const on=x<1&&el.isConnected;man?.classList.toggle('go',on&&w!==w0);if(on)walkRaf=requestAnimationFrame(step)};
   if(!from||matchMedia('(prefers-reduced-motion:reduce)').matches||w0===w&&grow.every(g=>g.dataset.from===g.dataset.to))put(w,1);else{put(w0,0);walkRaf=requestAnimationFrame(step)}};
  waiting=null;if(from&&(SH||CH&&innerWidth<900)){put(w0,0);waiting=go}else go()}
 function mountMap(box,stops,opts,onPick){
@@ -808,7 +850,7 @@ const folderIcon=c=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden
 function sideHTML(){
  const here=location.hash.slice(1);const cg=curId;if(cg)FOPEN.add(rootOf(cg));
  const link=(h,t)=>`<a href="#${h}"${here===h?' aria-current="page"':''}>${t}</a>`;
- return `<div class="sidehide"><button class="btn ghost sm" data-act="side">‹ Hide</button></div><nav aria-label="Pages"><a href="#home" data-v="home">Today</a><a href="#goals" data-v="goals">All goals</a><a href="#year" data-v="year">Year</a><a href="#habits" data-v="habits">Habits</a><a href="#vision" data-v="vision">Vision board</a><a href="#calendar" data-v="calendar">Calendar</a></nav>
+ return `<div class="sidehide"><button class="btn ghost sm" data-act="side">‹ Hide</button></div><nav aria-label="Pages"><a href="#home" data-v="home">Today</a><a href="#goals" data-v="goals">All goals</a><a href="#year" data-v="year">Year</a><a href="#habits" data-v="habits">Habits</a><a href="#vision" data-v="vision">Vision board</a><a href="#calendar" data-v="calendar">Calendar</a><a href="#man" data-v="man">My stick man</a></nav>
  ${folderGroups().map(([c,list])=>`<h3>${c?esc(c):'On their own'}</h3>${list.map(g=>{const sy=hasSyl(g);const pc=sy?pct(cnt(gPts(g)))+'%':sortedMs(g).filter(m=>m.done).length+'/'+g.ms.length;
   return `<div class="fold${FOPEN.has(g.id)?' open':''}"><button data-act="fold" data-id="${g.id}" aria-expanded="${FOPEN.has(g.id)}">${folderIcon(g.color)}<span style="flex:1">${esc(g.title)}</span><span class="pc">${pc}</span><span class="chev" aria-hidden="true">›</span></button>
   <div class="kids">${link('goal-'+g.id,'Roadmap')}${sy?link('syl-'+g.id,'Checklist')+link('retro-'+g.id, 'Retrospective'):''}${sideSubs(g.id,here)}<button class="kidbtn" data-act="subnew" data-id="${g.id}">+ Folder inside</button><button class="kidbtn" data-act="fedit" data-id="${g.id}">Edit folder</button></div></div>`}).join('')}`).join('')}
@@ -1123,7 +1165,7 @@ function chapAct(a,id,b){if(!CH)return;const [g,m]=CH.past||CH.plan?[]:chMs();
  if(a==='chdone'){setMs(m,!m.done);edited();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
  if(a==='chnext'){CH.mid=id;CH.sub=null;drawChap(true);$('#chap button').focus({preventScroll:true})}
  if(a==='chedit'){const o=CH.home?{type:'step',gid:CH.gid}:{type:'ms',gid:CH.gid,mid:CH.mid};closeChap();openPanel(o)}}
-document.addEventListener('pointerdown',e=>{if(CH&&!e.target.closest('#chap,#toast'))closeChap()});
+document.addEventListener('pointerdown',e=>{if(CH&&!e.target.closest('#chap,#toast,#won'))closeChap()});
 document.addEventListener('wheel',e=>{if(CH&&e.target.closest('#map'))closeChap()},{passive:true});
 const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
 
@@ -1175,6 +1217,154 @@ function draw(){
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{draw();closeChap()},200)});
 let rd;const redraw=()=>{clearTimeout(rd);rd=setTimeout(()=>{if(cur==='goal'){const sc=scrollY;$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else draw()},350)};
 
+/* ---------- the stick man: his look is S.man, drawn by fig() for the maps, his own page and the finishing moves.
+   Units: he is about 100 tall, faces right and stands on 0,0 ---------- */
+const INK='#f3f3ef',DK='#0b0b0c';
+const GEAR={
+ hair:['Hair',[['none','None'],['short','Short'],['curly','Curly'],['long','Long'],['bun','Bun'],['braids','Braids'],['hijab','Hijab']]],
+ hat:['Hat',[['none','None'],['cap','Cap'],['beanie','Beanie'],['phones','Headphones'],['crown','Crown']]],
+ eyes:['Glasses',[['none','None'],['shades','Sunglasses']]],
+ extra:['Extras',[['none','None'],['scarf','Scarf'],['pack','Backpack'],['cape','Cape']]],
+ go:['Getting around',[['walk','Walking'],['run','Running'],['skate','Skateboard'],['moto','Black motorbike'],['car','Car']]],
+ move:['Finishing move',[['mix','Mix them up'],['fist','Giant fist bump'],['flip','Backflip'],['wink','Fist bump + wink']]]};
+/* earned by studying. Worked out from the ticks every time, so there is nothing extra to keep in step: [what to do, how far, how much is needed] */
+const LOCK={flip:s=>['Finish 3 study days',s.days,3],skate:s=>['Finish your first topic',s.topics,1],pack:s=>['Finish every study day in one week',s.week,1],wink:s=>['Do 5 review tests',s.tests,5],
+ moto:s=>['Cover a quarter of all points',s.pts,Math.ceil(s.all/4)],car:s=>['Cover half of all points',s.pts,Math.ceil(s.all/2)],
+ cape:s=>s.p1?['Finish Maths P1',...s.p1]:['Cover three quarters of all points',s.pts,Math.ceil(s.all*.75)],crown:s=>['Finish the whole syllabus',s.pts,s.all]};
+function studied(){const gs=S.goals.filter(hasSyl),c=cnt(gs.flatMap(gPts)),D={},W={},t=today();
+ gs.forEach(g=>{const L=dayLoads(g);Object.keys(L).forEach(d=>{D[d]=(D[d]??true)&&(L[d].done===L[d].n||(S.dlog[d]||[]).includes(g.id))})});
+ Object.keys(D).forEach(d=>{const w=W[monOf(d)]??=[0,0];w[0]+=D[d];w[1]++});
+ const p1=S.goals.find(g=>g.id==='gmath')?.ms.find(m=>m.subs?.[0]&&String(m.subs[0].c).startsWith('1.'));
+ return {pts:c[0],all:c[1],days:Object.values(D).filter(Boolean).length,week:Object.entries(W).filter(([k,[a,b]])=>k<=t&&b>2&&a===b).length,
+  topics:sum(gs,g=>g.ms.filter(m=>byPts(m)&&m.done).length),tests:sum(Object.values(S.tests),l=>l.length),p1:p1&&cnt(msPts(p1))}}
+const isWon=(id,s)=>{if(!LOCK[id])return true;const [,a,b]=LOCK[id](s);return b>0&&a>=b};
+const wonNow=()=>{const s=studied();return Object.keys(LOCK).filter(id=>isWon(id,s))};
+const gearOf=(slot,id)=>GEAR[slot][1].find(x=>x[0]===id);
+/* what he wears now: anything unknown, or locked again by unticking, falls back to the first choice */
+function look(over){const s=studied(),L={name:String(S.man.name||'').slice(0,16)};Object.keys(GEAR).forEach(k=>{const v=S.man[k];L[k]=gearOf(k,v)&&isWon(v,s)?v:GEAR[k][1][0][0]});return {...L,...over}}
+
+const pt2=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+const shp=(d,c,x='')=>`<path d="${d}" fill="${c}" stroke="${DK}" stroke-width="1.6" stroke-linejoin="round"${x}/>`;
+const HAIR='#8f5a33';
+const TOPH=`M-14 1 C-18 -13 -7 -20 3 -19 C13 -18 17 -10 13.500 -5 C8 -9 2 -10 -4 -8 C-8 -6 -9 -2 -10 4 Z`;
+/* head pieces, around the middle of a head of radius 14. b is behind him, f in front */
+const curl=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${HAIR}" stroke="${DK}" stroke-width="1.2"/>`).join('');
+const plait=(x,y,n)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x-i*.6}" cy="${y+i*6.500}" rx="${4.600-i*.25}" ry="4.400" fill="${HAIR}" stroke="${DK}" stroke-width="1.200"/>`).join('')+`<rect x="${x-n*.6-3}" y="${y+n*6.500-4}" width="6" height="4" rx="1" fill="#ffb627"/>`;
+const HEAD={
+ none:{b:'',f:''},short:{b:'',f:shp(TOPH,HAIR)},
+ curly:{b:curl([[-13,3,6],[-15,-5,7]]),f:curl([[12,-10,5],[-12,-12,7],[-4,-17,7],[5,-16,7],[-13,-3,5.500],[-6,-11,5.500],[3,-11,4.500]])},
+ long:{b:shp('M0 -17 C-22 -18 -20 6 -22 32 C-15 37 -6 34 -3 28 L2 4 Z',HAIR),f:shp(TOPH,HAIR)},
+ bun:{b:`<circle cx="-14" cy="-13" r="8" fill="${HAIR}" stroke="${DK}" stroke-width="1.600"/>`,f:shp(TOPH,HAIR)},
+ braids:{b:plait(-15,5,5),f:shp(TOPH,HAIR)+plait(-8,8,5)},
+ hijab:{b:'',f:shp('M2 -18 C-15 -19 -20 -6 -18 7 C-20 18 -20 25 -15 29 C-3 34 13 31 15 22 C11 18 11 15 11 11 C17 5 17 -17 2 -18 Z M4 -11 C12 -11 13 -4 12.500 1 C12 7 9 11 5 11 C0 11 -4 6 -4 0 C-4 -6 -1 -11 4 -11 Z','#1f8f79',' fill-rule="evenodd"')+pt2('M10 12 C4 17 -6 17 -14 12','#136653',1.6)}};
+const HAT={none:'',
+ cap:shp('M-15 -4 C-16 -22 14 -23 15 -6 C6 -9 -6 -8 -15 -4 Z','#3b74ff')+shp('M8 -8.500 C16 -10 24 -8 27 -4 C20 -5 14 -4.500 9 -4.500 Z','#234fc0'),
+ beanie:shp('M-14 -5 C-17 -26 17 -26 14 -6 Z','#35c24a')+shp('M-15.500 -9 C-6 -13 6 -13 15.500 -9 L15 -3 C6 -7 -6 -7 -15 -3 Z','#23883a')+pt2('M-8 -10.500 v4 M-2 -11.500 v4 M4 -11.500 v4 M10 -10.500 v4','#176028',1.2),
+ phones:pt2('M-6 -4 C-7 -13 -4 -18 4 -17',DK,7)+pt2('M-6 -4 C-7 -13 -4 -18 4 -17','#c9ccd3',4)+shp('M-9 -5 h7 a4 4 0 0 1 4 4 v5 a4 4 0 0 1 -4 4 h-7 a4 4 0 0 1 -4 -4 v-5 a4 4 0 0 1 4 -4 Z','#26282e')+`<circle cx="-5.500" cy="1.500" r="3" fill="#ffb627"/>`,
+ crown:shp('M-13 -9 L-16 -26 L-7 -18 L0 -30 L7 -18 L16 -26 L13 -9 C5 -12 -5 -12 -13 -9 Z','#ffc62e')+'<circle cx="0" cy="-15.500" r="2.400" fill="#3b74ff"/><circle cx="-8" cy="-14" r="1.800" fill="#35c24a"/><circle cx="8" cy="-14" r="1.800" fill="#35c24a"/>'};
+const SHADES=pt2('M-13 -5 L1 -4',DK,2.600)+`<path d="M-1 -7 h8.500 q.8 10 -4.500 10 q-5 0 -4 -10 z M9 -7 h7.500 q.5 9.500 -4 9.500 q-4.300 0 -3.500 -9.500 z M7 -6 h3" fill="#17181c" stroke="${DK}" stroke-width="1.800"/><path d="M1.500 -4.500 l3 0 M11 -4.500 l2.500 0" stroke="#8fb0ff" stroke-width="1.500" stroke-linecap="round"/>`;
+const EYES=`<ellipse cx="4.500" cy="-1.500" rx="1.500" ry="2.200" fill="${DK}"/><ellipse cx="10" cy="-1.500" rx="1.500" ry="2.200" fill="${DK}"/>`;
+/* neck pieces, around the bottom of his head */
+const EXTRA={none:{b:'',f:''},
+ scarf:{b:`<g class="capew">${shp('M-3 0 C-14 -3 -18 7 -30 3 L-29 11 C-17 15 -12 6 -2 8 Z','#ff7a59')}</g>`,f:shp('M-8 -4 C-3 1 5 1 9 -4 L10 3 C4 8 -4 8 -9 3 Z','#ff7a59')},
+ pack:{b:shp('M-19 4 q0 -5 5 -5 h9 v31 h-9 q-6 0 -6 -6 Z','#35c24a')+shp('M-22 14 q-1 -2 2 -2 h7 v13 h-6 q-3 0 -3 -3 Z','#23883a'),f:pt2('M-1 0 C7 6 6 16 -2 20','#23883a',3.4)},
+ cape:{b:`<g class="capew">${shp('M4 -2 C-8 -4 -14 10 -19 22 C-23 32 -28 40 -34 45 C-22 51 -10 48 0 50 C2 30 3 14 6 0 Z','#d9372f')}${pt2('M-5 8 C-9 22 -14 34 -20 44','#8f1f1a',1.800)}</g>`,f:shp('M-8 -3 C-3 1 5 1 9 -3 L8 3 C3 6 -3 6 -8 3 Z','#d9372f')+'<circle cx="5" cy="1.500" r="2.300" fill="#ffc62e"/>'}};
+/* how he holds himself: hip, neck, head, then each leg (from the hip) and arm (from the shoulder) */
+const POSE={
+ walk:{h:[0,-36],n:[0,-68],c:[1,-83],lA:'l8 17 l1 19',lB:'l-7 17 l-4 19',aA:'l9 13 l7 9',aB:'l-9 12 l-2 13',top:100},
+ run:{h:[-3,-39],n:[7,-68],c:[12,-82],lA:'l17 7 l-2 19',lB:'l-9 16 l-19 5',aA:'l10 11 l12 -9',aB:'l-14 7 l-5 13',top:99,cls:'fast'},
+ skate:{h:[-6,-42],n:[1,-72],c:[4,-87],lA:'l19 12 l0 18',lB:'l-9 15 l-1 15',aA:'l15 5 l13 -5',aB:'l-15 4 l-12 -7',top:104,still:1},
+ moto:{h:[-16,-47],n:[4,-73],c:[10,-87],lA:'l22 7 l-9 20',lB:'l22 7 l-9 20',aA:'l10 13 l16 -2',aB:'l10 13 l16 -2',top:104,still:1},
+ car:{h:[-16,-26],n:[-13,-56],c:[-11,-71],lA:'l12 4',lB:'l12 4',aA:'l11 9 l14 -1',aB:'l11 9 l14 -1',top:88,still:1},
+ tuck:{h:[-8,-42],n:[4,-66],c:[10,-79],lA:'l20 -8 l-8 18',lB:'l17 -4 l-9 17',aA:'l15 9 l-3 10',aB:'l13 11 l-3 9',top:98,still:1}};
+const spoke=(r,c)=>[0,60,120].map(a=>`<path d="M${-r} 0 H${r}" transform="rotate(${a})" stroke="${c}" stroke-width="2"/>`).join('');
+const wheel=(x,y,r,rim,k)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#0d0d0f" stroke="#6d717c" stroke-width="1.500"/><circle r="${k}" fill="#1d1e23" stroke="${rim}" stroke-width="2"/><g class="wh">${spoke(k-1,rim)}</g><circle r="2.600" fill="${rim}"/></g>`;
+const beam=(x,y,l)=>`<path d="M${x} ${y-3} L${x+l} ${y-9} L${x+l} ${y+15} L${x} ${y+4} Z" fill="#ffe9a8" opacity=".22"/>`;
+const flame=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="fire"><path d="M0 -4 C-12 -7 -16 -2 -28 0 C-16 2 -12 7 0 4 Z" fill="#ff7a59"/><path d="M0 -2 C-7 -4 -9 -1 -16 0 C-9 1 -7 4 0 2 Z" fill="#ffd25a"/></g></g>`;
+/* what he rides: b is drawn behind him, f in front */
+const RIDE={walk:{b:'',f:''},tuck:{b:'',f:''},
+ run:{b:'',f:[['',-3,-94],['b',-6,-84],['c',2,-100]].map(([c,x,y])=>`<g transform="translate(${x} ${y})"><path class="swt ${c}" d="M-7 -1 C-4 -4 0 -4 1 -1 C1 2 -3 3 -7 -1 Z" fill="#58c4ff" stroke="${DK}" stroke-width=".8"/></g>`).join('')},
+ skate:{b:'',f:wheel(-15,-4.500,4.500,'#ffb627',2)+wheel(15,-4.500,4.500,'#ffb627',2)+shp('M-30 -15 C-27 -10 -24 -10 -20 -10 H20 C24 -10 27 -10 30 -15 L32 -13 C29 -6 25 -6.500 20 -6.500 H-20 C-25 -6.500 -29 -6 -32 -13 Z','#3b74ff')},
+ /* a low black bike: long fork, fat back tyre, chrome pipes */
+ moto:{b:beam(44,-50,70)+wheel(-34,-20,20,'#c9ccd3',10)+wheel(44,-19,19,'#c9ccd3',10)+flame(-52,-13,.8)
+   +pt2('M44 -19 L25 -56',DK,9)+pt2('M44 -19 L25 -56','#c9ccd3',5)+shp('M-20 -20 L-10 -34 H14 L22 -18 L14 -10 H-12 Z','#1c1d22',' style="stroke:#6d717c"')+`<circle cx="2" cy="-20" r="8" fill="#2b2d34" stroke="#c9ccd3" stroke-width="2"/>`+pt2('M-3 -26 h10 M-4 -20 h12 M-3 -14 h10','#8b8f9a',1.6)
+   +pt2('M10 -11 H-46','#c9ccd3',4.500)+pt2('M6 -15.500 H-40','#8b8f9a',3)
+   +`<path d="M-62 -38 C-54 -50 -36 -49 -27 -44 C-18 -39 -11 -42 -5 -47 C5 -57 23 -57 30 -49 C27 -34 12 -28 -4 -29 C-14 -28 -18 -34 -30 -36 C-42 -40 -52 -36 -62 -38 Z" fill="#101013" stroke="#8b8f9a" stroke-width="1.800"/>`+pt2('M0 -42 C8 -48 18 -48 24 -44','#e5534b',2.4)
+   +pt2('M25 -56 C22 -62 16 -61 14 -59','#c9ccd3',3.500)+`<circle cx="33" cy="-50" r="6.500" fill="#ffe9a8" stroke="#c9ccd3" stroke-width="2"/><rect x="-60" y="-37" width="6" height="5" rx="1.500" fill="#e5534b"/>`,f:''},
+ /* a low black muscle car with the roof off, so he can be seen */
+ car:{b:beam(86,-27,80)+flame(-84,-11,1)+pt2('M6 -38 L-6 -38 M-34 -38 C-38 -46 -34 -52 -30 -52 L-26 -36','#2b2d34',6),
+  f:pt2('M30 -39 L16 -60','#8b8f9a',3)+`<path d="M29 -39 L16 -58 L20 -39 Z" fill="#8fb0ff" opacity=".35"/>`+pt2('M13 -38 L17 -49','#c9ccd3',3)
+   +`<path d="M-86 -14 L-88 -34 C-84 -41 -64 -42 -46 -40 L-34 -36 H20 C32 -40 56 -40 72 -34 C82 -31 87 -26 87 -14 C87 -10 84 -8 80 -8 H-80 C-84 -8 -86 -10 -86 -14 Z" fill="#131317" stroke="#8b8f9a" stroke-width="2"/>`
+   +shp('M-90 -44 H-68 L-70 -39 H-90 Z','#1c1d22',' style="stroke:#8b8f9a"')+shp('M38 -38 L44 -44 H56 L60 -37 Z','#1c1d22',' style="stroke:#8b8f9a"')
+   +pt2('M-84 -27 H78','#ffb627',3.600)+pt2('M-84 -22 H82','#ffb627',1.4)+pt2('M-24 -34 V-12 M16 -34 V-12','#34353b',1.4)+pt2('M8 -30 h5','#c9ccd3',2)
+   +`<rect x="76" y="-31" width="10" height="6" rx="2" fill="#ffe9a8"/><rect x="-88" y="-33" width="7" height="7" rx="1.500" fill="#e5534b"/>`+pt2('M-90 -11 H-76','#c9ccd3',4)
+   +`<path d="M-69 -9 A18 18 0 0 1 -33 -9 Z M35 -9 A18 18 0 0 1 71 -9 Z" fill="#050506"/>`+wheel(-51,-15,15,'#c9ccd3',9.500)+wheel(53,-15,15,'#c9ccd3',9.500)}};
+const headSVG=(L,eyes=EYES)=>`<circle r="17" fill="${DK}"/><circle r="14" fill="${INK}"/>${eyes}${HEAD[L.hair].f}${L.eyes==='shades'?`<g class="wdip">${SHADES}</g>`:''}${HAT[L.hat]}`;
+function fig(L,as){const k=as||L.go,p=POSE[k],r=RIDE[k],[hx,hy]=p.h,[nx,ny]=p.n,[cx,cy]=p.c,sx=nx+(hx-nx)*.2,sy=ny+(hy-ny)*.2,X=EXTRA[L.extra];
+ const limb=(c,x,y,d,s,w)=>`<g transform="translate(${x} ${y})"><g${p.still?'':` class="${c}"`}>${pt2('M0 0 '+d,s,w)}</g></g>`;
+ const bones=(s,w)=>limb('lgB',hx,hy,p.lB,s,w)+limb('amB',sx,sy,p.aB,s,w)+pt2(`M${hx} ${hy} L${nx} ${ny+2} L${cx} ${cy}`,s,w)+limb('lgA',hx,hy,p.lA,s,w)+limb('amA',sx,sy,p.aA,s,w);
+ const at=(x,y,h)=>h?`<g transform="translate(${x} ${y})">${h}</g>`:'';
+ return `<g class="${p.cls||''}">${r.b}${at(cx,cy,HEAD[L.hair].b)}${at(nx,ny,X.b)}${bones(DK,11)}${bones(INK,5.5)}${at(cx,cy,headSVG(L))}${at(nx,ny,X.f)}${r.f}</g>`}
+const topOf=L=>POSE[L.go].top+(L.hat==='crown'?16:L.hat==='none'&&L.hair==='none'?0:8);
+const tagSVG=(L,k,size)=>L.name?`<text class="mname" y="${-(topOf(L)*k+8)}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="${size}" fill="${INK}" stroke="${DK}" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(L.name)}</text>`:'';
+/* on a map. walk() moves .man, turns .turn to face the way he goes, and tilts what has wheels along the road */
+const MSCALE=.8;
+const travSVG=glow=>{const L=look();return `<g class="man"${['skate','moto','car'].includes(L.go)?' data-tilt="1"':''}>${glow?'<circle r="9" fill="#fff" filter="url(#glow)" class="bob"/>':''}<g class="turn"><g class="bob"><g transform="scale(${MSCALE})">${fig(L)}</g></g></g>${tagSVG(L,MSCALE,15)}</g>`};
+
+/* his page. Tapping something locked only tries it on here */
+let trying=null;
+const stageSVG=()=>{const L=look(trying||{});return `<svg viewBox="0 0 400 236" role="img" aria-label="Your stick man">
+ ${S.settings.skin==='topo'?'<g fill="none" stroke="#2b2c32" stroke-width="1.200">'+[30,52,76,102].map(r=>`<ellipse cx="318" cy="66" rx="${r*1.4}" ry="${r}"/><ellipse cx="52" cy="150" rx="${r*1.3}" ry="${r*.8}"/>`).join('')+'</g>':''}
+ <path d="M-300 212 H700" stroke="#000" stroke-width="44"/><path d="M-300 212 H700" stroke="${S.settings.skin==='topo'?'#35c24a':'#3b74ff'}" stroke-width="34"/><path d="M-300 212 H700" stroke="#fff" stroke-width="2.600" stroke-dasharray="12 16" class="flow"/>
+ <g class="go" transform="translate(${L.go==='car'||L.go==='moto'?190:200} 210)"><g transform="scale(1.4)">${fig(L)}</g><g id="mtag">${tagSVG(L,1.4,19)}</g></g></svg>`};
+const thumb=(slot,id)=>{const L={hair:'none',hat:'none',eyes:'none',extra:'none',go:'walk',[slot]:id};
+ if(slot==='move')return id==='flip'?`<svg viewBox="-60 -112 120 120" aria-hidden="true"><g transform="rotate(-150 0 -52)">${fig(L,'tuck')}</g>${pt2('M44 -30 A48 48 0 0 0 30 -92 l2 12 M30 -92 l12 -1','#ffb627',4)}</svg>`
+  :id==='wink'?`<svg viewBox="-30 -26 80 52" aria-hidden="true">${headSVG(L,WINK)}<g transform="translate(31 13) scale(.17)">${FISTF}</g></svg>`
+  :id==='fist'?`<svg viewBox="-560 -260 1120 520" aria-hidden="true">${FIST(INK)}<g transform="scale(-1 1)">${FIST('#f7c600')}</g></svg>`
+  :`<svg viewBox="0 0 24 24" fill="none" stroke="#ffb627" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3c5 0 5 8 10 8h3M4 16h3c5 0 5-8 10-8h3M17.500 5.500L20 8l-2.500 2.500M17.500 13.500L20 16l-2.500 2.500"/></svg>`;
+ if(slot==='go')return `<svg viewBox="${id==='car'?'-100 -98 210 104':id==='moto'?'-72 -110 150 116':'-60 -108 120 114'}" aria-hidden="true">${fig(L)}</svg>`;
+ return `<svg viewBox="${slot==='extra'?'-46 -104 92 80':'-38 -122 76 66'}" aria-hidden="true">${fig(L)}</svg>`};
+const PADLOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" style="width:13px;height:13px;vertical-align:-1px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const lockLine=(id,s)=>{const [t,a,b]=LOCK[id](s);return `${t} (${Math.min(a,b)} of ${b})`};
+V.man=()=>{const s=studied(),L=look(),n=Object.keys(LOCK).filter(id=>isWon(id,s)).length,tr=trying&&Object.entries(trying)[0];
+ return `<div class="title"><div><h1>My stick man</h1><div class="sub">Dress him up and pick how he gets around. ${n} of ${Object.keys(LOCK).length} specials unlocked.</div></div></div>
+ <div class="mlay"><div class="card mstage"><div id="mstage">${stageSVG()}</div>${tr?`<p class="note" style="margin:8px 0 0" role="status">${PADLOCK} Just trying it on. To keep the ${esc(gearOf(...tr)[1].toLowerCase())}: ${esc(lockLine(tr[1],s))}.</p>`:''}
+ <div class="prow"><label for="mname">Name</label><input class="inp" id="mname" maxlength="16" value="${esc(L.name)}" placeholder="Give him a name" autocomplete="off"></div></div>
+ <div>${Object.entries(GEAR).map(([slot,[title,list]])=>`<h2 style="font-size:22px">${title}</h2>${slot==='move'?'<p class="note" style="margin:4px 0 0">Plays when you finish everything for the day. Tap one to watch it.</p>':''}<div class="mgrid" role="group" aria-label="${title}">${list.map(([id,name])=>{const won=isWon(id,s),on=L[slot]===id,q=won?null:LOCK[id](s);
+  return `<button class="mt${won?'':' lock'}${trying&&trying[slot]===id?' try':''}" data-act="mgear" data-slot="${slot}" data-id="${id}" aria-pressed="${on}">${thumb(slot,id)}<span>${won?'':PADLOCK+' '}${name}</span>${q?`<small>${q[0]}</small>${minibar(Math.min(q[1],q[2]),q[2],'#ffb627')}<small>${Math.min(q[1],q[2])} of ${q[2]}</small>`:''}</button>`}).join('')}</div>`).join('')}</div></div>`};
+function manAct(a,id,b){
+ if(a==='mgear'){const slot=b.dataset.slot;trying=null;if(isWon(id,studied())){S.man[slot]=id;save()}else trying={[slot]:id};
+  keepPlace();$(`#view [data-act=mgear][data-slot="${slot}"][data-id="${id}"]`)?.focus({preventScroll:true});if(slot==='move')playMove(id==='mix'?nextMove():id)}
+ if(a==='wonuse'){const slot=Object.keys(GEAR).find(k=>gearOf(k,id));S.man[slot]=id;save();$('#won')?.remove();keepPlace()}
+ if(a==='wonx')$('#won')?.remove()}
+document.addEventListener('input',e=>{if(e.target.id!=='mname')return;S.man.name=e.target.value.slice(0,16);save();$('#mtag').innerHTML=tagSVG(look(trying||{}),1.4,19)});
+
+/* ---------- finishing moves: over the whole screen, then the confetti and "Day done" ---------- */
+/* his fist from the side, knuckles at 0, and from the front */
+function FIST(c){const o=`stroke="${DK}" stroke-width="12" stroke-linejoin="round"`;return `<g fill="${c}" ${o}><rect x="-1300" y="-125" width="1010" height="250"/><rect x="-370" y="-205" width="280" height="410" rx="90"/>${[0,1,2,3].map(i=>`<rect x="-${[176,190,184,166][i]}" y="${-208+i*104}" width="${[170,190,182,158][i]}" height="106" rx="46"/>`).join('')}</g>${pt2('M-270 -110 C-230 -30 -180 -10 -110 -18',DK,106)}${pt2('M-270 -110 C-230 -30 -180 -10 -110 -18',c,82)}`}
+const FISTF=`<g fill="${INK}" stroke="${DK}" stroke-width="6" stroke-linejoin="round"><rect x="-74" y="-40" width="148" height="96" rx="34"/>${[0,1,2,3].map(i=>`<rect x="${-76+i*38}" y="${[-50,-56,-54,-46][i]}" width="38" height="76" rx="17"/>`).join('')}<rect x="-62" y="16" width="100" height="36" rx="18" transform="rotate(-6)"/></g>`;
+const SHUT=pt2('M7.500 -.5 C9 -3 11.500 -3 13 -.5',DK,1.800),SMILE=pt2('M4 6 C6 9 10 9 12 5',DK,1.600);
+const WINK=`<ellipse cx="3.500" cy="-1.500" rx="1.700" ry="2.500" fill="${DK}"/>${SHUT}${SMILE}`;
+const star=(n,a,b)=>'M'+Array.from({length:n*2},(_,i)=>{const r=i%2?b:a,t=i*Math.PI/n;return (Math.sin(t)*r).toFixed(1)+' '+(-Math.cos(t)*r).toFixed(1)}).join('L')+'Z';
+const MOVES={
+ fist:()=>`<svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice"><g class="boom"><path d="${star(16,480,250)}" fill="#ffb627"/><path d="${star(16,380,210)}" fill="#fff"/></g><g class="fiL">${FIST(INK)}</g><g class="fiR"><g transform="scale(-1 1)">${FIST('#f7c600')}</g></g></svg>`,
+ flip:L=>`<svg viewBox="-250 -290 500 420"><g transform="translate(0 10)"><g class="fdust" fill="none" stroke="#c9c4b8" stroke-width="5" stroke-linecap="round"><path d="M-60 0 c-20 -4 -30 -14 -46 -8 M60 0 c20 -4 30 -14 46 -8 M-46 6 h-34 M46 6 h34"/></g><ellipse cy="4" rx="70" ry="7" fill="#000" opacity=".5"/><g class="fjump"><g transform="translate(0 -72)"><g class="fspin"><g transform="scale(1.45) translate(0 50)"><g class="fst">${fig(L,'walk')}</g><g class="ftk">${fig(L,'tuck')}</g></g></g></g></g></g></svg>`,
+ wink:L=>`<svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice"><g class="wbody"><g transform="translate(-30 -30) scale(7)">${HEAD[L.hair].b}<g transform="translate(0 15)">${EXTRA[L.extra].b}</g>${pt2('M0 10 V90 M0 26 L-16 46 L-14 70 M0 26 L16 40 L26 26',DK,11)}${pt2('M0 10 V90 M0 26 L-16 46 L-14 70 M0 26 L16 40 L26 26',INK,6)}
+  ${headSVG(L,`<ellipse cx="3.500" cy="-1.500" rx="1.700" ry="2.500" fill="${DK}"/>${SMILE}<g class="wopen"><ellipse cx="10" cy="-1.500" rx="1.700" ry="2.500" fill="${DK}"/></g><g class="wshut">${SHUT}</g>`)}<g transform="translate(0 15)">${EXTRA[L.extra].f}</g></g><g transform="translate(95 -75)"><g class="wstar"><path d="${star(4,46,12)}" fill="#ffc62e" stroke="${DK}" stroke-width="4"/></g></g></g>
+  <g class="wfist">${FISTF}</g></svg>`};
+/* when each one lands, in ms */
+const HIT={fist:840,flip:1560,wink:860};
+let moveT=[];
+function nextMove(){const s=studied(),l=Object.keys(MOVES).filter(k=>isWon(k,s));return l[(S.man.turn||0)%l.length]}
+function playMove(k,then){moveT.forEach(clearTimeout);moveT=[];$('#finish')?.remove();if(calm()){then?.();return}
+ const d=document.createElement('div');d.id='finish';d.setAttribute('aria-hidden','true');d.innerHTML=MOVES[k](look(trying||{}));document.body.append(d);
+ moveT=[setTimeout(()=>then?then(true):burst(innerWidth/2,innerHeight*.5),HIT[k]),setTimeout(()=>d.remove(),2700)]}
+/* something new is his: say so, with a button to put it on */
+function sayWon(ids){const l=ids.filter(id=>!S.man.seen.includes(id));if(!l.length)return;S.man.seen.push(...l);save();$('#won')?.remove();
+ const id=l[l.length-1],slot=Object.keys(GEAR).find(k=>gearOf(k,id)),d=document.createElement('div');d.id='won';d.setAttribute('role','status');
+ d.innerHTML=`${thumb(slot,id)}<span><b>Unlocked: ${esc(andList(l.map(x=>gearOf(Object.keys(GEAR).find(k=>gearOf(k,x)),x)[1])))}</b><span class="note">For your stick man</span></span><button class="btn sm" data-act="wonuse" data-id="${id}">Use it</button><button class="btn ghost sm" data-act="wonx" aria-label="Close">✕</button>`;
+ document.body.append(d);setTimeout(()=>d.remove(),12000)}
+
 /* ---------- confetti: a small burst for one task, the whole screen when the day is done ---------- */
 const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','chstep','chdone','chtick','htick','test'];
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
@@ -1195,22 +1385,24 @@ function confFrame(now){const cv=$('#confetti'),W=innerWidth,H=innerHeight,k=Mat
  bits.forEach(b=>{c.save();c.globalAlpha=Math.min(1,(b.life-b.age)/.5);c.translate(b.x,b.y);c.rotate(b.rot);c.scale(1,Math.cos(b.flip));c.fillStyle=b.c;if(b.round){c.beginPath();c.arc(0,0,b.w/2,0,7);c.fill()}else c.fillRect(-b.w/2,-b.h/2,b.w,b.h);c.restore()});
  if(bits.length)confRaf=requestAnimationFrame(confFrame);else{confRaf=0;cv.remove()}}
 function burst(x,y){if(calm())return;throwBits(45,x,y,-Math.PI/2,Math.PI*1.3,620);runConfetti()}
-function celebrateDay(){
- clearTimeout(cheerT);$('#cheer')?.remove();const d=document.createElement('div');d.id='cheer';d.setAttribute('role','status');d.innerHTML='<b>Day done</b>Everything planned is finished';document.body.append(d);cheerT=setTimeout(()=>d.remove(),3600);
+/* his finishing move first, then the confetti when it lands */
+function celebrateDay(){const k=look().move;playMove(k==='mix'?nextMove():k,cheerDay);S.man.turn=(S.man.turn||0)+1;save()}
+function cheerDay(low){
+ clearTimeout(cheerT);$('#cheer')?.remove();const d=document.createElement('div');d.id='cheer';if(low)d.className='low';d.setAttribute('role','status');d.innerHTML='<b>Day done</b>Everything planned is finished';document.body.append(d);cheerT=setTimeout(()=>d.remove(),3600);
  if(calm())return;
  const W=innerWidth,H=innerHeight,n=W<600?70:120,v=Math.max(1100,H*1.9);
  const go=()=>{throwBits(n,0,H,-Math.PI*.36,.7,v);throwBits(n,W,H,-Math.PI*.64,.7,v);runConfetti()};
  go();setTimeout(go,450);setTimeout(()=>{throwBits(n,W/2,H*.34,-Math.PI/2,Math.PI*2,900);runConfetti()},900)}
 /* run a tick, then celebrate only if something got finished (never when unticking) */
 function actAndCheer(b){if(!TICKS.includes(b.dataset.act))return act(b);
- const q=b.getBoundingClientRect(),n=doneCount(),was=dayDone(day);act(b);
- if(doneCount()<=n)return;
+ const q=b.getBoundingClientRect(),n=doneCount(),was=dayDone(day),had=wonNow();act(b);
+ if(doneCount()<=n)return;sayWon(wonNow().filter(x=>!had.includes(x)));
  if(!was&&dayDone(day))celebrateDay();else burst(q.left+q.width/2,q.top+q.height/2)}
 
 /* ---------- events ---------- */
 function act(b){
  const a=b.dataset.act,id=b.dataset.id;
- folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);chapAct(a,id,b);
+ folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);chapAct(a,id,b);manAct(a,id,b);
  if(a==='skin'){S.settings.skin=b.dataset.s;save();applySkin();route()}
  if(a==='home'){S.settings.home=b.dataset.t;save();route()}
  if(a==='gtheme'){S.goals.find(x=>x.id===curId).theme=b.dataset.t;edited();route()}
@@ -1340,7 +1532,7 @@ async function chatSend(text){
  catch(e){out.textContent=ac.signal.aborted?'No answer after 2 minutes. Check for a permission box from Claude, then try again.':e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude chat isn\'t allowed here.':'Something went wrong: '+(e&&e.message||'try again');if(changed){undoSnap=snap;$('#chatundo').hidden=false;edited();route()}}
  clearTimeout(tmo);chatBusy=false;$('#chatsend').disabled=false;$('#chatin').focus();
 }
-addEventListener('hashchange',()=>{closeSheet();closePanel();closeChap();if(sideOpen){sideOpen=false;$('#side').classList.remove('open');document.querySelector('.sideback').classList.remove('open')}route()});
+addEventListener('hashchange',()=>{trying=null;closeSheet();closePanel();closeChap();if(sideOpen){sideOpen=false;$('#side').classList.remove('open');document.querySelector('.sideback').classList.remove('open')}route()});
 document.fonts?.ready.then(draw);
 boot();
 }
