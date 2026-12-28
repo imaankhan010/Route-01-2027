@@ -93,7 +93,7 @@ textarea.inp{resize:vertical;min-height:80px}
 .mapbox svg.drag{cursor:grabbing}
 .zoomui{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoomui button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800;color:var(--ink)}
-.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
+.hint{pointer-events:none;position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
 .stop{cursor:pointer}
 .stop:focus-visible{outline:none}.stop:focus-visible .mk{stroke:var(--acc);stroke-width:5}
 .det{opacity:0;transition:opacity .25s;pointer-events:none}
@@ -114,6 +114,29 @@ aside#panel.open{transform:none}
 .box.on{background:#3ec7a8;border-color:#3ec7a8}
 </style>
 <aside id="panel" aria-label="Edit" aria-hidden="true"></aside>
+<style>
+#chap{--go:#7da2ff;position:fixed;z-index:19;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:chap .18s ease-out}
+@keyframes chap{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.chtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.chtop button{border:0;background:none;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -14px -8px 0;border-radius:50%;color:var(--ink)}.chtop button:hover{background:var(--card2)}
+.chtop .chback{width:auto;display:inline-flex;margin:-8px 0;padding:0 8px 0 0;font-weight:700;color:var(--go)}
+#chap h2{font-size:25px;line-height:1.15;margin:4px 0 8px;overflow-wrap:anywhere}
+.chlist{overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:0;margin:0 -8px;padding:0 8px}
+.chrow{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;line-height:1.35}
+.chrow:first-child{border-top:0}.chrow:hover .chname{text-decoration:underline;text-underline-offset:3px}.chrow:focus-visible{outline-offset:-2px;border-radius:8px}
+.chname{flex:1;overflow-wrap:anywhere}.chname i{font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;margin-right:7px}
+.chwhen{flex:none;font-size:14px;color:var(--mute)}.chwhen.go{font-weight:800;color:var(--go)}
+.chrow.next .chname,.chrow.next .chwhen{font-weight:800}.chrow.done .chname{color:var(--mute)}
+.chc{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#0b0b0c;background:radial-gradient(circle,var(--card) 7.5px,transparent 8.5px),conic-gradient(#35c24a var(--p,0%),#5c5c64 0)}
+.chrow.next .chc{background:radial-gradient(circle,var(--card) 4px,transparent 5px),conic-gradient(#35c24a var(--p,0%),#3b74ff 0)}
+.chrow.done .chc{background:#35c24a}.chc svg{width:13px;height:13px}
+.chlist .pt{padding:7px 0}.chlist .pnum{min-width:0}.chlist .slides{margin:0 0 8px}
+.chgo{flex:none;border:0;border-radius:16px;background:var(--acc);color:var(--accink);font-weight:800;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 62%,#000)}
+.chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 62%,#000)}
+@media(max-width:900px){#chap:not([hidden])~#toast{bottom:auto;top:12px}}#toast:not(:has(button)){pointer-events:none}
+.chedit{flex:none;border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;min-height:40px;margin:6px 0 -10px}.chedit:hover{color:var(--ink)}
+</style>
+<section id="chap" role="dialog" aria-labelledby="chh" hidden></section>
 <style>
 #chatbtn{position:fixed;right:18px;bottom:18px;z-index:25;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #chat{position:fixed;right:18px;bottom:18px;z-index:26;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 90px));background:var(--card);border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45)}
@@ -564,7 +587,7 @@ function buildMap(stops,opts){
   const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
   const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
-  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}. ${String(s.id).startsWith('day-')?'Open that day':'Open to edit'}">${ring}${mk}
+  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${ring}${mk}
   <text x="${p.x}" y="${ly}" text-anchor="middle" font-family="${skin==='topo'?'Fraunces,serif':'Manrope,sans-serif'}" font-weight="${skin==='topo'?700:800}" font-size="21" fill="${txt}">${esc(lab)}</text>
   <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>
   <g class="det"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${skin==='topo'?'#16161a':'#1a1a1c'}" stroke="${lit?c:'#34353b'}" stroke-width="1.5"/>
@@ -593,7 +616,7 @@ function mountMap(box,stops,opts,onPick){
  const fitW=Math.max(VW,VH*w/h);
  if(!vb||vb.full!==VW){const startW=Math.min(fitW,w<700?Math.max(560,w*1.5):Math.max(900,w*1.25));const open=stops.findIndex(s=>!s.done),prog=(open<0?stops.length:open)+.5;/* between the last finished stop and the next one */const cx=startW<fitW?Math.min(VW-startW/2,Math.max(startW/2,110+prog*(VW-220)/(stops.length+1))):fitW/2;vb={x:cx-startW/2,y:0,w:startW,full:VW};}
  vb.h=vb.w*h/w;VB[opts.key]=vb;
- box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to edit</span>`;
+ box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="group" aria-label="${esc(opts.aria||'Roadmap')}">${svg}</svg><div class="zoomui"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit" aria-label="Show whole map" style="font-size:14px">Fit</button></div><span class="hint">Scroll or pinch to zoom · drag to move · tap a stop to open</span>`;
  const el=box.querySelector('svg');
  const clamp=()=>{vb.w=Math.max(Math.max(380,el.clientWidth*0.6),Math.min(fitW,vb.w));vb.h=vb.w*el.clientHeight/el.clientWidth;vb.x=Math.max(-vb.w*0.2,Math.min(VW-vb.w*0.8,vb.x));vb.y=Math.max(-vb.h*0.3,Math.min(VH-vb.h*0.7,vb.y))};
  const apply=()=>{clamp();el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);el.classList.toggle('zd',(el.clientWidth/vb.w)>=1.05||vb.w<=640)};
@@ -949,7 +972,7 @@ document.addEventListener('dragover',e=>{const d=dropBox(e);document.querySelect
 document.addEventListener('drop',e=>{const d=dropBox(e);document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));if(d){e.preventDefault();addFiles([...e.dataTransfer.files],d.dataset.drop)}});
 /* ---------- side panel (editing) ---------- */
 let sel=null;
-function openPanel(s){sel=s;const p=$('#panel');p.innerHTML=panelHTML();p.classList.add('open');p.setAttribute('aria-hidden','false');p.querySelector('input,textarea,button')?.focus()}
+function openPanel(s){closeChap();sel=s;const p=$('#panel');p.innerHTML=panelHTML();p.classList.add('open');p.setAttribute('aria-hidden','false');p.querySelector('input,textarea,button')?.focus()}
 function closePanel(){sel=null;const p=$('#panel');p.classList.remove('open');p.setAttribute('aria-hidden','true')}
 function panelHTML(){
  const close='<button class="btn ghost sm" data-act="close" style="float:right" aria-label="Close">Close</button>';
@@ -987,6 +1010,41 @@ function panelHTML(){
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${fin?'':`<button class="btn${on?' ghost':''}" data-act="pdtick">${on?'Not done today':'Done for today'}</button>`}${m&&!byPts(m)?`<button class="btn ghost" data-act="pmsdone" data-m="${m.id}">Milestone reached</button>`:''}<a class="btn ghost" href="#goal-${g.id}" data-act="close">Open its map</a>${PAIR.includes(g.id)&&hasSyl(g)&&!fin?`<button class="btn ghost" data-act="sheet" data-id="${g.id}">All points</button>`:''}</div>`}
  return close;
 }
+/* ---------- chapter card: opens beside a stop on a goal's roadmap. Editing stays in the side panel, one tap away ---------- */
+let CH=null;
+const chMs=()=>{const g=S.goals.find(x=>x.id===CH.gid);return [g,g&&g.ms.find(x=>x.id===CH.mid)]};
+function chapHTML(){const [g,m]=chMs(),ms=sortedMs(g),D=o=>nice(o,{day:'numeric',month:'short'});
+ const x='<button data-act="chx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
+ const row=(o)=>`<button class="chrow${o.done?' done':o.next?' next':''}" data-act="${o.act}" data-id="${o.id}"${o.act==='chstep'?` aria-pressed="${o.done}"`:''}><span class="chc" style="--p:${o.p||0}%">${o.done?tick:''}</span><span class="chname">${o.code?`<i>${esc(o.code)}</i>`:''}${esc(o.t)}</span>${o.when?`<span class="chwhen${o.go?' go':''}">${o.when}</span>`:''}</button>`;
+ const s=CH.sub&&(m.subs||[]).find(y=>y.id===CH.sub);
+ if(s){const c=cnt(s.pts),more=nextPt(g,m);
+  return `<div class="chtop"><button class="chback" data-act="chback">‹ All topics</button>${x}</div><h2 id="chh">${esc(s.c+' '+s.t)}</h2><div class="chlist"><p class="note" style="margin:0 0 6px">${c[0]} of ${c[1]} points done. Tick each one once you've covered it.</p>${slideBox(g,s)}${s.pts.map((p,j)=>ptRow(g,m,s,p,j,BRIGHT[ms.indexOf(m)%8])).join('')}</div>
+  <button class="chgo" ${c[0]===c[1]&&more?`data-act="chsub" data-id="${more.s.id}">Next lesson`:'data-act="chback">Back to topics'}</button>`}
+ const pts=byPts(m),n=pts?String(m.subs[0].c).split('.')[0]:ms.indexOf(m)+1,kind=!pts?'Milestone':g.id==='gmath'?'Paper':'Chapter';
+ const nx=pts&&nextPt(g,m),cur=nextMs(g)===m,P=pts?planPts(g):[],after=ms.find(y=>!y.done&&y!==m);
+ const rows=pts?m.subs.filter(y=>y.pts.length).map(y=>{const c=cnt(y.pts),done=c[0]===c[1],next=!done&&cur&&nx.s===y,d=(P.find(q=>q.s===y&&!q.p.done)||{}).date||m.date,due=d<=today();
+   return row({act:'chsub',id:y.id,code:y.c,t:y.t,done,next,p:pct(c),go:!done&&!next&&due,when:done?'Done':next?'Next':due?'Study':D(d)})}).join('')
+  :m.steps.map(y=>row({act:'chstep',id:y.id,t:y.text,done:y.done})).join('')||'<p class="note" style="margin:0">No steps yet. Add some with the edit button below.</p>';
+ return `<div class="chtop"><span>${kind} ${n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
+ ${!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-id="${nx.s.id}">${msPts(m).some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
+ <button class="chedit" data-act="chedit">Edit date, notes and steps</button>`}
+function drawChap(top){const el=$('#chap');if(!CH)return;if(!chMs()[1])return closeChap();
+ const y=el.querySelector('.chlist')?.scrollTop||0;el.innerHTML=chapHTML();el.hidden=false;el.querySelector('.chlist').scrollTop=top?0:y;
+ /* beside the stop where there is room, otherwise centred; always fully on screen */
+ const w=el.offsetWidth,h=el.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight,q=CH.at,fit=(v,m)=>Math.max(12,Math.min(m-12,v));
+ el.style.left=(q.right+18+w<=W-12?Math.max(12,q.right+18):q.left-18-w>=12?Math.min(W-12-w,q.left-18-w):Math.max(12,(W-w)/2))+'px';el.style.top=fit((q.top+q.bottom)/2-h/2,H-h)+'px'}
+function openChap(gid,mid){closePanel();const k=document.querySelector(`#map .stop[data-id="${mid}"] .mk`);const q=k?k.getBoundingClientRect():{left:0,right:innerWidth,top:0,bottom:innerHeight};
+ CH={gid,mid,at:{left:q.left,right:q.right,top:q.top,bottom:q.bottom}};drawChap(true);$('#chap [data-act=chx]').focus({preventScroll:true})}
+function closeChap(back){if(!CH)return;const id=CH.mid;CH=null;const el=$('#chap');el.hidden=true;el.innerHTML='';if(back)document.querySelector(`#map .stop[data-id="${id}"]`)?.focus({preventScroll:true})}
+function chapAct(a,id){if(!CH)return;const [g,m]=chMs();
+ if(a==='chx')closeChap(true);
+ if(a==='chsub'||a==='chback'){const was=CH.sub;CH.sub=a==='chsub'?id:null;drawChap(true);(a==='chback'&&$(`#chap .chrow[data-id="${was}"]`)||$('#chap button')).focus({preventScroll:a==='chsub'})}
+ if(a==='chstep'){const s=m.steps.find(x=>x.id===id);s.done=!s.done;edited();keepPlace();drawChap();$(`#chap [data-id="${id}"]`)?.focus({preventScroll:true})}
+ if(a==='chdone'){setMs(m,!m.done);edited();keepPlace();drawChap();$('#chap .chgo')?.focus({preventScroll:true})}
+ if(a==='chnext'){CH.mid=id;CH.sub=null;drawChap(true);$('#chap button').focus({preventScroll:true})}
+ if(a==='chedit'){const o={type:'ms',gid:CH.gid,mid:CH.mid};closeChap();openPanel(o)}}
+document.addEventListener('pointerdown',e=>{if(CH&&!e.target.closest('#chap,#toast'))closeChap()});
+document.addEventListener('wheel',e=>{if(CH&&e.target.closest('#map'))closeChap()},{passive:true});
 const curMs=()=>{const g=S.goals.find(x=>x.id===sel.gid);return [g,g&&g.ms.find(x=>x.id===sel.mid)]};
 
 /* ---------- pull-up list on the home page: every Chemistry and Maths point, to tick work done beyond today's ---------- */
@@ -1001,7 +1059,7 @@ function drawSheet(){const gs=shGoals(),g=gs.find(x=>x.id===SH)||gs[0];if(!g)ret
  <p class="note" style="margin:8px 0 0">Did more than today's plan? Tick it here and the later days get lighter.</p></header>
  <div id="shbody">${now.length?`<h3 style="font-size:20px;margin:4px 0">Planned for today</h3>${now.map(x=>ptRow(g,x.m,x.s,x.p,x.j,BRIGHT[all.indexOf(x.m)%8])).join('')}`:''}<h3 style="font-size:20px;margin:16px 0 4px">Every topic</h3>${sylHTML(g,all,false,when)}</div>`;
  $('#shbody').scrollTop=same?y:0}
-function openSheet(gid){closePanel();SH=null;const on=S.goals.filter(g=>PAIR.includes(g.id)&&active(g,today()));const el=$('#sheet');el.innerHTML='';SH=gid||(on[0]||{}).id;drawSheet();if(!SH)return;el.inert=false;el.classList.add('open');$('#shback').hidden=false;document.body.style.overflow='hidden';el.querySelector('[data-act=sheetx]').focus({preventScroll:true})}
+function openSheet(gid){closePanel();closeChap();SH=null;const on=S.goals.filter(g=>PAIR.includes(g.id)&&active(g,today()));const el=$('#sheet');el.innerHTML='';SH=gid||(on[0]||{}).id;drawSheet();if(!SH)return;el.inert=false;el.classList.add('open');$('#shback').hidden=false;document.body.style.overflow='hidden';el.querySelector('[data-act=sheetx]').focus({preventScroll:true})}
 function closeSheet(){if(!SH)return;SH=null;const el=$('#sheet');el.classList.remove('open');el.inert=true;$('#shback').hidden=true;document.body.style.overflow='';$('#pull').focus({preventScroll:true})}
 
 /* ---------- routing & drawing ---------- */
@@ -1035,14 +1093,14 @@ function draw(){
   const g=S.goals.find(x=>x.id===curId);if(!g)return;
   const ms=sortedMs(g);
   const stops=ms.map(m=>({id:m.id,label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,part:(([d,k])=>k?d/k:0)(cnt(byPts(m)?msPts(m):m.steps)),theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
-  mountMap(box,stops,{key:'goal-'+g.id+'-'+skin,skin,finish:g.title.length>18?'Finish':g.title,aria:g.title+' roadmap'},id=>openPanel({type:'ms',gid:g.id,mid:id}));
+  mountMap(box,stops,{key:'goal-'+g.id+'-'+skin,skin,finish:g.title.length>18?'Finish':g.title,aria:g.title+' roadmap'},id=>openChap(g.id,id));
  }
 }
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,200)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{draw();closeChap()},200)});
 let rd;const redraw=()=>{clearTimeout(rd);rd=setTimeout(()=>{if(cur==='goal'){const sc=scrollY;$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else draw()},350)};
 
 /* ---------- confetti: a small burst for one task, the whole screen when the day is done ---------- */
-const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','htick','test'];
+const TICKS=['dtick','pdtick','mtick','mtick2','pmdone','pmsdone','ptick','pstep','pstep2','chstep','chdone','htick','test'];
 const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
 const doneCount=()=>sum(S.goals,g=>sum(g.ms,m=>!!m.done+m.steps.filter(s=>s.done).length+msPts(m).filter(p=>p.done).length))+[S.dlog,S.hlog,S.tests].reduce((n,o)=>n+sum(Object.values(o),l=>l.length),0);
 function dayDone(d){const stops=S.goals.filter(g=>active(g,d)),tests=isReview(d)?testsFor(d):[];
@@ -1076,7 +1134,7 @@ function actAndCheer(b){if(!TICKS.includes(b.dataset.act))return act(b);
 /* ---------- events ---------- */
 function act(b){
  const a=b.dataset.act,id=b.dataset.id;
- folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);
+ folderAct(a,id,b);noteAct(a,id,b);insideAct(a,id,b);calAct(a,b);chapAct(a,id);
  if(a==='skin'){S.settings.skin=b.dataset.s;save();applySkin();route()}
  if(a==='home'){S.settings.home=b.dataset.t;save();route()}
  if(a==='gtheme'){S.goals.find(x=>x.id===curId).theme=b.dataset.t;edited();route()}
@@ -1097,10 +1155,10 @@ function act(b){
  if(a==='ropen')openPanel({type:'retro',gid:curId,rid:id});
  if(a==='rate'){const gid=sel&&sel.type==='retro'?sel.gid:curId;const R=S.retro[gid]??={};const r=R[id]??={};r[b.dataset.d]=((r[b.dataset.d]||0)+1)%4;if(!r[b.dataset.d])delete r[b.dataset.d];save();const inP=!!b.closest('#panel');if(sel)$('#panel').innerHTML=panelHTML();const sc=scrollY;route();scrollTo(0,sc);(inP?$('#panel'):$('#view'))?.querySelector(`[data-act=rate][data-id="${id}"][data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}
  if(a==='ptick'){const g=S.goals.find(x=>x.id===b.dataset.g),m=g&&g.ms.find(x=>x.id===b.dataset.m),s=m&&m.subs.find(x=>x.id===b.dataset.s),p=s&&s.pts.find(x=>x.id===id);if(!p)return;
-  const wasEarly=p.early;setPt(g,m,p,!p.done);m.done=msPts(m).every(q=>q.done);edited();sayAhead(g,p,wasEarly);const inSheet=!!b.closest('#sheet'),box=b.closest('#panel')?'#panel':inSheet?'#sheet':'#view',nth=[...$(box).querySelectorAll(`[data-act=ptick][data-id="${id}"]`)].indexOf(b);const sc=scrollY;
+  const wasEarly=p.early;setPt(g,m,p,!p.done);m.done=msPts(m).every(q=>q.done);edited();sayAhead(g,p,wasEarly);const inSheet=!!b.closest('#sheet'),box=b.closest('#chap')?'#chap':b.closest('#panel')?'#panel':inSheet?'#sheet':'#view',nth=[...$(box).querySelectorAll(`[data-act=ptick][data-id="${id}"]`)].indexOf(b);const sc=scrollY;
   if(sel)$('#panel').innerHTML=panelHTML();
   if(cur==='goal'){$('#view').innerHTML=V.goal(curId);draw();scrollTo(0,sc)}else{route();scrollTo(0,sc)}
-  if(inSheet)drawSheet();
+  if(inSheet)drawSheet();if(CH)drawChap();
   $(box)?.querySelectorAll(`[data-act=ptick][data-id="${id}"]`)[Math.max(0,nth)]?.focus({preventScroll:true})}
  if(a==='sheet')openSheet(id);
  if(a==='sheetx')closeSheet();
@@ -1132,7 +1190,7 @@ function act(b){
  if(a==='import'){const t=$('#bk');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#bkmsg').textContent='Paste a backup above, then tap Restore again.';return}try{const v=JSON.parse(t.value);if(!Array.isArray(v.goals))throw 0;v.fbin=[];endToast();S=norm(v);save();applySkin();$('#bkmsg').textContent='Restored.';route()}catch(e){$('#bkmsg').textContent='That doesn\'t look like a backup from this planner.'}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.closest('svg'))actAndCheer(b)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet();else if(e.key==='Escape'&&sel)closePanel();if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chatin'){e.preventDefault();onForm($('#chatform'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet();else if(e.key==='Escape'&&CH)closeChap(true);else if(e.key==='Escape'&&sel)closePanel();if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chatin'){e.preventDefault();onForm($('#chatform'))}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k&&!d.closest('#panel'))d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)},true);
 document.addEventListener('input',e=>{
  const t=e.target;
@@ -1206,7 +1264,7 @@ async function chatSend(text){
  catch(e){out.textContent=ac.signal.aborted?'No answer after 2 minutes. Check for a permission box from Claude, then try again.':e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'Claude chat isn\'t allowed here.':'Something went wrong: '+(e&&e.message||'try again');if(changed){undoSnap=snap;$('#chatundo').hidden=false;edited();route()}}
  clearTimeout(tmo);chatBusy=false;$('#chatsend').disabled=false;$('#chatin').focus();
 }
-addEventListener('hashchange',()=>{closeSheet();closePanel();if(sideOpen){sideOpen=false;$('#side').classList.remove('open');document.querySelector('.sideback').classList.remove('open')}route()});
+addEventListener('hashchange',()=>{closeSheet();closePanel();closeChap();if(sideOpen){sideOpen=false;$('#side').classList.remove('open');document.querySelector('.sideback').classList.remove('open')}route()});
 document.fonts?.ready.then(draw);
 boot();
 }
