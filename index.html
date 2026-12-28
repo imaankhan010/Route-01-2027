@@ -305,16 +305,6 @@ function sylGoal(key){
  return chem?{id:'gchem',title:'IGCSE Chemistry 0620',cat:'Learning',start,end,hours:12,theme:'topo',color:'#3ec7a8',ms}
   :{id:'gmath',title:'A Level Maths 9709',cat:'Learning',start,end,hours:16,theme:'road',color:'#40b4ff',ms};
 }
-/* Claude Code classes: Anthropic Academy (anthropic.skilljar.com) courses, course > section > lesson */
-const CC=[
- ['Claude Code 101','2026-12-31',[['1','What is Claude Code?',['What is Claude Code?','How Claude Code works','Your first prompt']],['2','Installing Claude Code',['Install Claude Code and run your first prompt']],['3','Daily workflows',['The explore, plan, code, commit workflow','Context management','Code review']],['4','Customizing Claude Code',['The CLAUDE.md file','Subagents','Skills','MCP','Hooks']],['5','Quiz',['Course quiz']]]],
- ['Claude Code in Action','2027-01-03',[['1','Steer the Work',['Steering Long Sessions']],['2','Configure Claude',['A CLAUDE.md That Follows','Verification Skills','Permission Modes','Hooks']],['3','Automate Repeat Work',['Routines and Headless','GitHub Actions and Code Review']],['4','Verify and Share',['Trust It: Verifying Unsupervised Runs','Plugins']],['5','Quiz',['Course Quiz']]]],
- ['Introduction to subagents','2027-01-06',[['1','Lessons',['What are subagents?','Creating a subagent','Designing effective subagents','Using subagents effectively']]]],
- ['Introduction to agent skills','2027-01-08',[['1','Lessons',['What are skills?','Creating your first skill','Configuration and multi-file skills','Skills vs. other Claude Code features','Sharing skills','Troubleshooting skills']]]]];
-function ccGoal(){
- const ms=CC.map((c,i)=>({id:uid(),text:(i+1)+'. '+c[0],date:c[1],done:false,notes:'Anthropic Academy: anthropic.skilljar.com',steps:[],subs:c[2].map(x=>({id:uid(),c:(i+1)+'.'+x[0],t:x[1],pts:x[2].map(t=>({id:uid(),t,ext:false,done:false}))}))}));
- return {id:'gcc',title:'Claude Code classes',cat:'Learning',start:'2026-12-28',end:'2027-01-08',hours:6,theme:'topo',color:'#3b74ff',ms};
-}
 function starterNotes(){return []}
 /* a date on a free weekend moves back to the Friday */
 const offFree=k=>{const w=pd(k).getDay();if(w!==6&&w!==0)return k;const sat=w===6?k:addDays(k,-1),n=dayDiff('2026-12-26',sat);return n>=0&&n%14===0?addDays(sat,-1):k};
@@ -323,11 +313,11 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
  if(!s.settings.syl1){['chem','math'].forEach(k=>{const g=sylGoal(k);if(!s.goals.some(x=>x.id===g.id))s.goals.push(g)});s.settings.syl1=true}
  if(!s.settings.syl3){s.goals.filter(g=>(g.id==='gchem'||g.id==='gmath')&&g.start==='2027-01-04').forEach(g=>{g.start='2026-12-21';const np=m=>m.subs.reduce((x,y)=>x+y.pts.length,0),tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),tot=tops.reduce((x,m)=>x+np(m),0),a=pd(g.start),b=pd('2027-04-30');let run=0;tops.forEach(m=>{run+=np(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))})});s.settings.syl3=true}
  s.goals.forEach(g=>g.ms.forEach(m=>{const w=pd(m.date).getDay();if(w!==6&&w!==0)return;const sat=w===6?m.date:addDays(m.date,-1),n=dayDiff('2026-12-26',sat);if(n>=0&&n%14===0&&!m.done)m.date=addDays(sat,-1)}));
- {const cc=s.goals.find(g=>g.id==='gcc');if(cc&&cc.end==='2027-01-09'){cc.end='2027-01-08';cc.ms.forEach(m=>{if(m.date==='2027-01-09')m.date='2027-01-08'})}}
+ /* the owner took the online classes off the plan (28 Dec 2026): that goal leaves every page, and is kept in S.dropped with its ticks and notes */
+ {const cc=s.goals.find(g=>g.id==='gcc');if(cc){(s.dropped??={}).gcc=cc;s.goals=s.goals.filter(g=>g!==cc);s.replanLog=(s.replanLog||[]).filter(l=>l.gid!=='gcc')}}
  if(!s.settings.syl4){s.goals.filter(g=>g.id==='gchem'||g.id==='gmath').forEach(g=>{const np=m=>m.subs.reduce((x,y)=>x+y.pts.length,0),tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length),tot=tops.reduce((x,m)=>x+np(m),0),a=pd(g.start),b=pd('2027-02-21');let run=0;tops.forEach(m=>{run+=np(m);m.date=ymd(new Date(a.getTime()+(b-a)*run/tot))});
   const old=g.ms.find(m=>m.text==='Past papers & revision');const pp=PP();if(old){Object.assign(old,pp[0]);g.ms.push({id:uid(),...pp[1],done:false,steps:[]})}
   if(g.id==='gchem'&&g.hours===6)g.hours=12;if(g.id==='gmath'&&g.hours===8)g.hours=16;if(g.end<'2027-05-31')g.end='2027-05-31'});s.settings.syl4=true}
- if(!s.settings.syl2){if(!s.goals.some(x=>x.id==='gcc'))s.goals.push(ccGoal());s.settings.syl2=true}
  /* Chemistry follows the Asai slides: topic dates by lesson (only where they are still the planned ones) and tidied formulas. Ticks stay. */
  if(!s.settings.slides1){const g=s.goals.find(x=>x.id==='gchem');if(g){const tops=[...g.ms].sort((x,y)=>x.date<y.date?-1:1).filter(m=>m.subs&&m.subs.length);
   if(tops.length===12&&tops.every((m,i)=>offFree(m.date)===CHEM_WAS[i]))tops.forEach((m,i)=>{m.date=CHEM_DUE[i]});
@@ -695,7 +685,7 @@ function monthGrid(a,b){const first=pd(a),lead=(first.getDay()+6)%7,n=dayDiff(a,
   c+=`<button data-act="jump2" data-d="${k}" title="${esc(due.map(([g,m])=>g.title+': '+m.text).join('\n'))}" style="border:1px solid ${k===today()?'var(--acc)':'var(--line)'};border-radius:10px;padding:6px 4px;background:var(--card2);color:var(--ink);text-align:left;min-height:64px;display:flex;flex-direction:column;gap:3px"><span style="font-family:Fraunces,serif;font-size:17px">${pd(k).getDate()}</span><span style="display:flex;gap:3px;flex-wrap:wrap">${act.map(g=>`<i style="width:7px;height:7px;border-radius:50%;background:${g.color};opacity:${doneOn(g,k,L.get(g))?1:.45}"></i>`).join('')}</span>${due.length?`<span style="font-size:11px;color:var(--acc);font-weight:800;line-height:1.2">${due.length} due</span>`:''}${freeDay(k)?'<span style="font-size:11px;color:#3ec7a8;font-weight:800;line-height:1.2">Free</span>':pairOn(k)?`<span style="font-size:11px;color:var(--mute);font-weight:700;line-height:1.2">${({math:'Maths',chem:'Chem',both:'Both',test:'Tests'})[focusOf(k)]}${isReview(k)&&testsFor(k).length?' · '+testsFor(k).length+' tests':''}</span>`:''}</button>`}
  return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="note" style="text-align:center">${d}</span>`).join('')}${c}</div><p class="note">Dots are goals running that day (bright once ticked). Tap a day to open it.</p>`}
 /* ---------- folders under the roadmap ---------- */
-const ABOUT={gchem:'Cambridge IGCSE: the full syllabus, then past papers',gmath:'Cambridge A Level: the full syllabus, then past papers',gcc:'Anthropic Academy courses'};
+const ABOUT={gchem:'Cambridge IGCSE: the full syllabus, then past papers',gmath:'Cambridge A Level: the full syllabus, then past papers'};
 const aboutOf=g=>g.about??ABOUT[g.id]??(g.cat||'On its own');
 /* one list for the sidebar and the cards: grouped by category, A to Z, ungrouped last */
 function folderGroups(){const cats={};S.goals.forEach(g=>{(cats[g.cat||'']??=[]).push(g)});return Object.keys(cats).sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b)).map(c=>[c,cats[c]])}
