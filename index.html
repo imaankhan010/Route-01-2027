@@ -115,8 +115,8 @@ aside#panel.open{transform:none}
 </style>
 <aside id="panel" aria-label="Edit" aria-hidden="true"></aside>
 <style>
-/* the owner's own picture: a white card in both themes, blue where the picture had purple */
-#chap{--card:#fff;--card2:#f1f2f5;--ink:#17181c;--mute:#5f626b;--line:#e4e5ea;--acc:#1f57d6;--go:#1f57d6;color-scheme:light;color:var(--ink);font-family:"DM Sans",Manrope,system-ui,sans-serif;position:fixed;z-index:19;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--card);border:0;border-radius:20px;padding:16px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:chap .18s ease-out}
+/* the owner's own picture: its layout, lettering and yellow button, in dark colours like the rest of the planner, blue where the picture had purple */
+#chap{--card:#1b1b1f;--card2:#28282e;--ink:#f3f1ea;--mute:#a5a29a;--line:#34343b;--acc:#8fb0ff;--go:#8fb0ff;color:var(--ink);font-family:"DM Sans",Manrope,system-ui,sans-serif;position:fixed;z-index:19;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--card);border:1px solid #3a3a42;border-radius:20px;padding:16px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:chap .18s ease-out}
 @keyframes chap{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .chtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
 .chtop button{border:0;background:none;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -14px -8px 0;border-radius:50%;color:var(--ink)}.chtop button:hover{background:var(--card2)}
@@ -128,9 +128,9 @@ aside#panel.open{transform:none}
 .chname{flex:1;overflow-wrap:anywhere}
 .chwhen{flex:none;font-size:14px;color:var(--mute)}.chwhen.go{font-weight:800;color:var(--go)}
 .chrow.next .chname,.chrow.next .chwhen{font-weight:800}.chrow.done .chname{color:var(--mute)}
-.chc{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle,var(--card) 8px,transparent 9px),conic-gradient(#1f9d3a var(--p,0%),#c9cbd2 0)}
-.chrow.next .chc{background:radial-gradient(circle,var(--card) 4px,transparent 5px),conic-gradient(#1f9d3a var(--p,0%),#2f66f0 0)}
-.chrow.done .chc{background:#1f9d3a}.chc svg{width:13px;height:13px}
+.chc{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle,var(--card) 8px,transparent 9px),conic-gradient(#35c24a var(--p,0%),#63636c 0)}
+.chrow.next .chc{background:radial-gradient(circle,var(--card) 4px,transparent 5px),conic-gradient(#35c24a var(--p,0%),#3b74ff 0)}
+.chrow.done .chc{background:#35c24a;color:#0b0b0c}.chc svg{width:13px;height:13px}
 .chlist .pt{padding:7px 0}.chlist .pnum{min-width:0}.chlist .slides{margin:0 0 8px}
 .chgo{flex:none;border:0;border-radius:16px;background:#f5c400;color:#17181c;font-weight:700;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 #a18100}
 .chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 #a18100}
