@@ -177,6 +177,7 @@ aside#panel.open{transform:none}
 .chgo{flex:none;border:0;border-radius:16px;background:#f5c400;color:#17181c;font-weight:700;min-height:50px;margin:14px 0 5px;box-shadow:0 5px 0 #a18100}
 .chgo:hover{filter:brightness(1.06)}.chgo:active{transform:translateY(4px);box-shadow:0 1px 0 #a18100}
 @media(max-width:900px){#chap:not([hidden])~#toast{bottom:auto;top:12px}}#toast:not(:has(button)){pointer-events:none}
+#chap .chflag{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--card2);color:var(--mute);font-weight:700}#chap .chflag.on{background:#f5c400;color:#17181c}
 #chap.plan{width:min(430px,calc(100vw - 24px))}
 .chsec{padding:4px 0 10px;border-top:1px solid var(--line)}.chsec:first-child{border-top:0}.chsec .note{margin:2px 0 6px}
 .chsech{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;padding:0;text-align:left}.chsech b{flex:1;font-size:18px}button.chsech:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -562,12 +563,27 @@ function seg(p,i0,i1){ // sub-path of open catmull-rom from index i0 to i1
   d+=` C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
  return d;
 }
-/* stops: {id,label,sub,lines[],done,theme}; opts: {key,skin,finish} */
+/* ---------- major flags: a subject or Maths paper finished, and past papers beginning. Worked out from the plan's own dates and the ticks, so they follow any change and nothing extra is saved.
+   d is the day of the last planned point, mid the milestone it stands on ---------- */
+const PAPER={1:'Pure 1',2:'Pure 2',3:'Pure 3',4:'Mechanics',5:'Stats 1',6:'Stats 2'};
+function flagsOf(g){if(!PAIR.includes(g.id)||!hasSyl(g))return [];const P=planPts(g),ms=sortedMs(g).filter(byPts),end=m=>P.reduce((a,x)=>(!m||x.m===m)&&x.date>a?x.date:a,''),last=ms[ms.length-1],all=ms.every(m=>m.done);
+ const out=g.id==='gmath'?ms.map(m=>({d:end(m),mid:m.id,a:PAPER[String(m.subs[0].c).split('.')[0]]||m.text,b:'finished',done:m.done})):[{d:end(),mid:last.id,a:'Chemistry',b:'finished',done:all}];
+ /* past papers begin on the first study day after both syllabuses, the same day for both subjects */
+ const G=S.goals.filter(x=>PAIR.includes(x.id)&&hasSyl(x)),cover=G.flatMap(x=>x.ms.filter(byPts).map(m=>m.date)).sort().pop();let k=addDays(cover,1);for(let i=0;i<14&&!G.some(x=>active(x,k));i++)k=addDays(k,1);
+ if(G.some(x=>active(x,k))&&g.ms.some(m=>!byPts(m)&&m.date>=k))out.push({d:k,mid:last.id,a:'Past papers',b:'begin',done:all&&k<=today(),papers:true});
+ return out}
+/* every flag from a to b in date order. Past papers show once, on Chemistry's word if it is in the plan */
+function flagsIn(a,b){const F=['gchem','gmath'].flatMap(id=>{const g=S.goals.find(x=>x.id===id);return g?flagsOf(g):[]});return F.filter((f,i)=>f.d>=a&&f.d<=b&&!(f.papers&&F.findIndex(x=>x.papers)!==i)).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}
+/* one pole on the stop, its flags stacked with the first on top: grey until reached, then gold. left: they fly to the left, out of the stick man's way, while he stands just past the pole */
+function flagSVG(p,F,skin,left){const small=F.length>2,h=small?32:54,gap=4,W=small?168:150,base=p.y-62,top=base-F.length*(h+gap)+gap,x=p.x,font=skin==='topo'?'Fraunces,serif':'Manrope,sans-serif',gold=skin==='topo'?'#ffb627':'#f7c600',any=F.some(f=>f.done);
+ return `<g class="flags"><line x1="${x}" y1="${p.y-14}" x2="${x}" y2="${top-8}" stroke="#0b0b0c" stroke-width="9" stroke-linecap="round"/><line x1="${x}" y1="${p.y-14}" x2="${x}" y2="${top-8}" stroke="${any?gold:'#8a8b91'}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${top-10}" r="6" fill="${any?gold:'#8a8b91'}" stroke="#0b0b0c" stroke-width="2"/>`+F.map((f,i)=>{const y=top+i*(h+gap),ink=f.done?'#141414':'#c9c9cd',e=x+W,tx=left?x-W+24:x+13;
+  return `<path d="M${x} ${y} C${x+W*.3} ${y-7} ${x+W*.6} ${y+7} ${e} ${y} L${e-14} ${y+h/2} L${e} ${y+h} C${x+W*.6} ${y+h+7} ${x+W*.3} ${y+h-7} ${x} ${y+h} Z" fill="${f.done?gold:'#34353b'}" stroke="${f.done?'#141414':'#7a7b82'}" stroke-width="2" stroke-linejoin="round"${left?` transform="translate(${2*x} 0) scale(-1 1)"`:''}${f.done&&skin==='topo'?' filter="url(#glow)"':''}/>`+(small?`<text x="${tx}" y="${y+21}" font-family="Manrope,sans-serif" font-weight="800" font-size="14.5" fill="${ink}">${esc(f.a+' '+f.b)}</text>`:`<text x="${tx}" y="${y+27}" font-family="${font}" font-weight="800" font-size="20" fill="${ink}">${esc(f.a)}</text><text x="${tx}" y="${y+43}" font-family="Manrope,sans-serif" font-weight="700" font-size="13.5" fill="${ink}">${esc(f.b)}</text>`)}).join('')+'</g>'}
+/* stops: {id,label,sub,lines[],done,theme,flags}; opts: {key,skin,finish} */
 function buildMap(stops,opts){
  const n=stops.length,R=rng(hash(opts.key)),VH=640,M=110;
  const VW=Math.max(1500,300*(n+1)+2*M);
  const P=[],idx=[];
- const anchor=i=>({x:M+(i)*(VW-2*M)/(n+1),y:i===0?VH/2:(i===n+1?VH/2:(i%2?190+R()*60:400+R()*60))});
+ const anchor=i=>({x:M+(i)*(VW-2*M)/(n+1),y:i===0?VH/2:(i===n+1?VH/2:(i%2?190+R()*60:Math.min(400+R()*60,stops[i-1].flags?.length?405:VH)))}); // a stop with a flag has its words below it, so it sits a little higher
  let prev=anchor(0);P.push(prev);idx.push(0);
  for(let i=1;i<=n+1;i++){const a=anchor(i);
   for(const t of [1/3,2/3]){const sign=(t<.5?1:-1)*(i%2?1:-1);P.push({x:prev.x+(a.x-prev.x)*t,y:prev.y+(a.y-prev.y)*t+sign*(70+R()*40)})}
@@ -612,7 +628,7 @@ function buildMap(stops,opts){
  // stops
  let marks='';
  stops.forEach((s,i)=>{const p=P[idx[i+1]],lit=s.done,isNext=opts.now==null?i===progress:i===now&&!lit,c=i===now?GO:col(i),th=s.theme;
-  const up=p.y>VH/2;const ly=up?p.y-58:p.y+62;
+  const fl=s.flags||[],up=p.y>VH/2&&!fl.length;const ly=up?p.y-58:p.y+62;
   const txt=lit?'#ffffff':(skin==='topo'?'#8a8b91':'#8f8f94');
   const subc=skin==='topo'?(lit?c:'#6a6b70'):(lit?'#f7c600':'#6e6e73');
   let mk;
@@ -623,7 +639,7 @@ function buildMap(stops,opts){
   const ring=isNext?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="url(#${gid}m)" stroke-width="3" class="pulse"/>`:s.sel?`<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="${skin==='topo'?'#ece6d8':'#f3f3ef'}" stroke-width="2.5"/>`:'';
   const lab=s.label.length>26?s.label.slice(0,25)+'…':s.label;
   const lines=s.lines||[];const cw=230,ch=26+lines.length*17;const cx=Math.max(8,Math.min(VW-cw-8,p.x-cw/2)),cy=up?ly-ch-34:ly+34;
-  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${ring}${mk}
+  marks+=`<g class="stop" tabindex="0" role="button" data-id="${esc(s.id)}" aria-label="${esc(s.label)}, ${esc(s.sub||'')}${lit&&!/done$/i.test(s.sub||'')?', done':''}${fl.map(f=>`, flag: ${esc(f.a+' '+f.b)}${f.done?', reached':''}`).join('')}. ${String(s.id).startsWith('day-')?'Open that day':'Open'}">${fl.length?flagSVG(p,fl,skin,i===progress-1):''}${ring}${mk}
   <text x="${p.x}" y="${ly}" text-anchor="middle" font-family="${skin==='topo'?'Fraunces,serif':'Manrope,sans-serif'}" font-weight="${skin==='topo'?700:800}" font-size="21" fill="${txt}">${esc(lab)}</text>
   <text class="lbl2" x="${p.x}" y="${ly+20}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" fill="${subc}">${esc(s.sub||'')}</text>
   <g class="det"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="10" fill="${skin==='topo'?'#16161a':'#1a1a1c'}" stroke="${lit?c:'#34353b'}" stroke-width="1.5"/>
@@ -710,7 +726,7 @@ function roadSpans(){const G=S.goals;if(!G.length)return [];const first=G.map(g=
  if(S.settings.span==='week'){for(let k=monOf(first);k<=last;k=addDays(k,7)){const e=addDays(k,6);out.push([k<first?first:k,e>last?last:e])}return out}
  for(let i=0,k=monOf(day);i<7;i++,k=addDays(k,1))if(G.some(g=>inDates(g,k)))out.push([k,k]);return out}
 let roadDay=null;
-function drawRoad(box){const wk=S.settings.span==='week',skin=S.settings.skin,t=today(),PP=roadPts(),sp=roadSpans(),stops=sp.map(([a,b])=>roadStop(spanInfo(a,b,PP)));
+function drawRoad(box){const wk=S.settings.span==='week',skin=S.settings.skin,t=today(),PP=roadPts(),sp=roadSpans(),stops=sp.map(([a,b])=>({...roadStop(spanInfo(a,b,PP)),flags:flagsIn(a,b)}));
  let now=sp.findIndex(([a,b])=>t>=a&&t<=b),at=sp.filter(([,b])=>b<t).length;if(now>=0&&stops[now].done)at++;
  /* work done before the week on show stays on the road, in colour */
  const old=wk?[]:pastDone(monOf(day));if(old.length){const k=sum(old,x=>sum(x.gs,y=>y.n));stops.unshift({id:'day-'+old[old.length-1].d,done:true,theme:S.settings.home==='mixed'?skin:S.settings.home,label:'Earlier',sub:k?plural(k,'point')+' done':'Done',lines:[plural(old.length,'day')+' of work','Tap to see the last of them']});if(now>=0)now++;at++}
@@ -738,7 +754,7 @@ function planHTML(x){const [a,b]=CH.plan,I=spanInfo(a,b),one=a===b,t=today(),her
  const also=extra.length?`<section class="chsec"><div class="chsech"><b>Also done ${a===t?'today':'that day'}</b></div>${extra.map(([g,y])=>row(g,y)).join('')}</section>`:'';
  const q=I.run.flatMap(r=>r.pts.filter(y=>!y.p.done).map(y=>[r.g,y]))[0]||(here?I.R.flatMap(r=>lateOf(r,a).filter(y=>!y.p.done).map(y=>[r.g,y]))[0]:null);
  const free=one&&freeDay(a)?'<p class="note">Free weekend. Nothing planned, so rest.</p>':'',date=pd(a).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
- return `<div class="chtop"><span>${one?(a===t?date:rel(a)):here?'This week':'Week'}${I.n[1]?` · ${I.n[0]} of ${I.n[1]} points done`:''}</span>${x}</div><h2 id="chh">${one?(a===t?'Today':date):dm(a)+' to '+dm(b)}</h2>${/* both subjects in sight straight away, however long the first list is */secs.length>1?`<div class="chtabs">${secs.map(r=>`<button data-act="chto" data-id="${r.g.id}"><span class="dot" style="background:${r.g.color}"></span>${esc(shortOf(r.g))}<span class="chwhen">${r.pts.length?r.n.join('/'):r.run?'':here&&lateOf(r,a).some(y=>!y.p.done)?'still open':'none new'}</span></button>`).join('')}</div>`:''}<div class="chlist">${free}${body}${tests}${also}</div>
+ return `<div class="chtop"><span>${one?(a===t?date:rel(a)):here?'This week':'Week'}${I.n[1]?` · ${I.n[0]} of ${I.n[1]} points done`:''}</span>${x}</div><h2 id="chh">${one?(a===t?'Today':date):dm(a)+' to '+dm(b)}</h2>${/* both subjects in sight straight away, however long the first list is */secs.length>1?`<div class="chtabs">${secs.map(r=>`<button data-act="chto" data-id="${r.g.id}"><span class="dot" style="background:${r.g.color}"></span>${esc(shortOf(r.g))}<span class="chwhen">${r.pts.length?r.n.join('/'):r.run?'':here&&lateOf(r,a).some(y=>!y.p.done)?'still open':'none new'}</span></button>`).join('')}</div>`:''}<div class="chlist">${flagsIn(a,b).map(f=>`<p class="chflag${f.done?' on':''}"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 19V1h14l-4 5 4 5H2" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${esc(f.a+' '+f.b)}${one?'':`, ${wdm(f.d)}`}</span></p>`).join('')}${free}${body}${tests}${also}</div>
  ${!one?'<button class="chgo" data-act="chdays">See it day by day</button>':q?`<button class="chgo" data-act="chlesson" data-g="${q[0].id}" data-m="${q[1].m.id}" data-id="${q[1].s.id}">${q[1].s.pts.some(p=>p.done)?'Continue':'Start'} ${esc(shortOf(q[0]))} lesson</button>`:I.pts.length&&shGoals().length?'<button class="chgo" data-act="sheet">See what else you can tick off</button>':''}
  ${one?'<button class="chedit" data-act="chweek">See the whole week</button>':''}`}
 
@@ -1200,7 +1216,7 @@ function draw(){
  if(cur==='home'&&S.settings.span!=='month')return drawRoad(box);
  if(cur==='home'){
   const [a,b]=range();const stops=S.goals.filter(g=>g.start<=b&&g.end>=a).sort((x,y)=>x.start<y.start?-1:1).map(g=>{const r=inRange(g,a,b);const c=cnt(r.pts.map(x=>x.p));const fin=(!r.pts.length||c[0]===c[1])&&r.due.every(m=>m.done)&&(r.pts.length||r.due.length);
-   return {id:g.id,label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,part:c[1]?c[0]/c[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
+   return {id:g.id,flags:flagsOf(g).filter(f=>f.d>=a&&f.d<=b),label:g.title,sub:r.pts.length?`${c[0]}/${c[1]} points · ${r.hrs}h`:(r.due.length?r.due.length+' milestone'+(r.due.length>1?'s':'')+' due':r.hrs+'h'),done:!!fin,part:c[1]?c[0]/c[1]:0,theme:S.settings.home==='mixed'?g.theme:S.settings.home,
     lines:[`About ${r.hrs}h this ${S.settings.span}`,...r.due.slice(0,2).map(m=>'Due '+nice(m.date,{day:'numeric',month:'short'})+': '+m.text),...(r.pts.length?[`${c[0]} of ${c[1]} points covered`,(()=>{const nx=r.pts.find(x=>!x.p.done);return nx?'Next '+nx.s.c+'.'+(nx.j+1)+': '+nx.p.t:'All points covered'})()]:[]),r.late.length?r.late.length+' earlier points still open':'Tap to open its map'].filter(Boolean)}});
   stops.sort((x,y)=>(y.done-x.done));
   const on=stops.findIndex(x=>x.id===lastG&&!x.done);
@@ -1209,8 +1225,8 @@ function draw(){
  }
  if(cur==='goal'){
   const g=S.goals.find(x=>x.id===curId);if(!g)return;
-  const ms=sortedMs(g);
-  const stops=ms.map(m=>({id:m.id,label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,part:(([d,k])=>k?d/k:0)(cnt(byPts(m)?msPts(m):m.steps)),theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
+  const ms=sortedMs(g),F=flagsOf(g);
+  const stops=ms.map(m=>({id:m.id,flags:F.filter(f=>f.mid===m.id),label:m.text,sub:nice(m.date,{day:'numeric',month:'short'}),done:m.done,part:(([d,k])=>k?d/k:0)(cnt(byPts(m)?msPts(m):m.steps)),theme:g.theme,lines:[nice(m.date,{weekday:'short',day:'numeric',month:'long'})+' · '+rel(m.date),...(m.subs&&m.subs.length?(()=>{const c=cnt(msPts(m)),np=nextPt(g,m);return [`${c[0]} of ${c[1]} points covered (${pct(c)}%)`,...(np?['Next '+np.code+': '+np.p.t]:[])]})():[m.steps.length?`${m.steps.filter(s=>s.done).length} of ${m.steps.length} steps done`:'No steps yet']),...(m.notes?m.notes.split('\n').slice(0,2):['Tap to add notes and steps'])]}));
   mountMap(box,stops,{key:'goal-'+g.id+'-'+skin,skin,finish:g.title.length>18?'Finish':g.title,aria:g.title+' roadmap'},id=>openChap(g.id,id));
  }
 }
