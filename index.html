@@ -347,11 +347,15 @@ const SLIDES={"1.1":[["Solids, liquids and gases",[[1,[2]],[2,[3]],[3,[4]],[4,[5
 const CHEM_DUE=['2026-12-22','2026-12-29','2027-01-01','2027-01-05','2027-01-06','2027-01-13','2027-01-16','2027-01-22','2027-01-29','2027-02-02','2027-02-12','2027-02-19'],CHEM_WAS=['2026-12-22','2026-12-30','2027-01-03','2027-01-06','2027-01-08','2027-01-17','2027-01-21','2027-01-25','2027-01-31','2027-02-04','2027-02-17','2027-02-19'];
 /* Maths papers the owner sits: Pure 1, Pure 3, Stats 1, Stats 2 (statistics route, no Mechanics), with the last study day of each. The syllabus for P2 and P4 stays in SYL in case that changes */
 const MATH_PAPERS=[1,3,5,6],MATH_DUE=['2027-01-07','2027-01-30','2027-02-08','2027-02-19'],MATH_WAS=['2027-01-03','2027-01-27','2027-02-12','2027-02-19'];
-/* From 28 Dec 2026, as the owner asked: only Chemistry until Sun 3 Jan, then Maths starts again on Mon 4 Jan and gets most of the week. Both still end by 19 Feb.
-   CHEM_DAYS holds the slide decks of each Chemistry day (a and b are Part 1 and Part 2), MATH_FROM4 the last study day of each paper */
+/* The fresh start of 2 Jan 2027, as the owner asked: everything before it is scrapped. Chemistry starts again at chapter 2 and Maths at the very beginning, both from Mon 4 Jan.
+   The syllabus ends two months before each subject's exams (Cambridge June 2027 final timetable): Chemistry on 26 Feb (Theory is on 27 Apr), Maths on 4 Mar (Stats 2 on 7 May, Stats 1 on 11 May, Pure 3 on 14 May).
+   CHEM_DAYS holds the slide decks of each Chemistry day (a and b are Part 1 and Part 2), MATH_REDO the last study day of each paper. MATH_START and MATH_FROM4 are the plan before this one, kept for saved plans */
 const MATH_START='2027-01-04',MATH_FROM4=['2027-01-18','2027-02-04','2027-02-11','2027-02-18'];
-const CHEM_DAYS={'2026-12-22':'1.1 1.2','2026-12-23':'2.1','2026-12-25':'2.2 2.3 2.4','2026-12-28':'2.5 2.6 2.7','2026-12-29':'3.1 3.2 3.3a','2026-12-30':'3.3b 4.1a 4.1b','2026-12-31':'4.2 5.1 6.1','2027-01-01':'6.2a 6.2b 6.3a','2027-01-02':'6.3b 6.4a 6.4b',
- '2027-01-05':'7.1a 7.1b 7.2','2027-01-08':'7.3a 7.3b 8.1','2027-01-12':'8.2 8.3 8.4','2027-01-15':'8.5 9.1 9.2','2027-01-19':'9.3 9.4 9.5','2027-01-22':'9.6a 9.6b','2027-01-26':'10.1 10.2','2027-01-29':'10.3a 10.3b','2027-02-02':'11.1 11.2 11.3','2027-02-05':'11.4 11.5','2027-02-09':'11.6 11.7','2027-02-12':'11.8a 11.8b 12.1','2027-02-16':'12.2 12.3 12.4','2027-02-19':'12.5a 12.5b'};
+const REDO='2027-01-04',MATH_REDO=['2027-01-27','2027-02-17','2027-02-25','2027-03-04'],BASICS_DUE='2027-01-06';
+const CHEM_DAYS={'2027-01-05':'1.1 1.2 2.1 2.2 2.3','2027-01-08':'2.4 2.5','2027-01-12':'2.6 2.7 3.1','2027-01-15':'3.2 3.3a 3.3b','2027-01-16':'4.1a 4.1b 4.2','2027-01-19':'5.1 6.1 6.2a','2027-01-22':'6.2b 6.3a 6.3b','2027-01-26':'6.4a 6.4b','2027-01-29':'7.1a 7.1b 7.2','2027-01-30':'7.3a 7.3b 8.1',
+ '2027-02-02':'8.2 8.3 8.4 8.5','2027-02-05':'9.1 9.2 9.3 9.4','2027-02-09':'9.5 9.6a 9.6b','2027-02-12':'10.1 10.2 10.3a','2027-02-13':'10.3b 11.1 11.2','2027-02-16':'11.3 11.4 11.5','2027-02-19':'11.6 11.7 11.8a','2027-02-23':'11.8b 12.1 12.2','2027-02-26':'12.3 12.4 12.5a 12.5b'};
+/* what Cambridge expects you to know already before Pure 1. Not syllabus points of 9709, so they stay out of SYL */
+const BASICS=[['0.1','Algebra basics',['Expand brackets and collect like terms','Factorise expressions, including quadratics','Solve linear equations and rearrange formulas','Add, multiply and simplify algebraic fractions','Solve two linear equations at the same time']],['0.2','Powers and roots',['Use the rules of indices, including negative and fractional powers','Simplify surds and clear a root from the bottom of a fraction']],['0.3','Graphs and triangles',['Plot straight lines, and read their gradient and intercept','Recognise and sketch quadratic and cubic graphs','Use Pythagoras, and sin, cos and tan in right-angled triangles','Use the sine rule, the cosine rule and the area of any triangle']]];
 const DECK_DAY=Object.fromEntries(Object.entries(CHEM_DAYS).flatMap(([d,l])=>l.split(' ').map(c=>[c,d])));
 const chapEnd=n=>Object.keys(DECK_DAY).filter(c=>parseInt(c)===+n).map(c=>DECK_DAY[c]).sort().pop();
 /* two months of past papers after the syllabus is covered */
@@ -395,6 +399,19 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
   if(c){c.ms.forEach(m=>{const d=chapEnd(num(m));if(d)m.date=d});if(c.hours===12)c.hours=9}
   if(g){g.start=MATH_START;g.ms.forEach(m=>{const i=MATH_PAPERS.indexOf(num(m));if(i>=0)m.date=MATH_FROM4[i];(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&p.at&&p.at<MATH_START){p.pre=true;delete p.early;delete p.eseen}}))});if(g.hours===12)g.hours=15}
   if(c&&g){s.settings.jan4Note=true;delete s.settings.startNote}s.settings.jan4=true}
+ /* Fresh start (2 Jan 2027). Ticks after Chemistry chapter 1, and every Maths tick, up to the day it was asked come off, with the marks of their tests. They are kept in S.dropped.redo. Ratings, notes, steps and later ticks stay */
+ if(!s.settings.redo){const c=s.goals.find(x=>x.id==='gchem'),g=s.goals.find(x=>x.id==='gmath'),num=m=>m.subs?.length?parseInt(m.subs[0].c):0,old={ticks:{},tests:{}};
+  const again=m=>m.subs.forEach(x=>{let hit=false;x.pts.forEach(p=>{if(!p.done||p.at>'2027-01-02')return;hit=true;old.ticks[p.id]=p.at||'';p.done=false;delete p.at;delete p.early;delete p.eseen;delete p.pre});if(hit&&s.tests?.[x.id]){old.tests[x.id]=s.tests[x.id];delete s.tests[x.id]}});
+  const before=m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&p.at&&p.at<REDO){p.pre=true;delete p.early;delete p.eseen}}));
+  const exams=(x,date,notes)=>{x.ms.forEach(m=>{if(!m.done&&m.text==='Past papers round 2 & final revision'&&m.date==='2027-05-31')m.date='2027-04-26';if(m.notes.startsWith('From 22 Feb: '))m.notes=m.notes.replace('22 Feb',x===c?'2 Mar':'8 Mar')});
+   if(x.end==='2027-05-31'){x.end=date;x.ms.push({id:uid(),text:'Exams finished',date,done:false,notes,steps:[]})}};
+  if(c){c.start=REDO;c.ms.filter(m=>num(m)).forEach(m=>{if(num(m)>1)again(m);before(m);if(num(m)>1||!m.subs.every(x=>x.pts.every(p=>p.done)))m.date=chapEnd(num(m))||m.date});if(c.hours===9||c.hours===12)c.hours=11;
+   exams(c,'2027-06-10','Cambridge June 2027 timetable: Theory (Paper 4) Tue 27 Apr, Practical or Alternative to Practical Thu 13 May, Multiple Choice (Paper 2) Thu 10 Jun. Check your own entry with your school.')}
+  if(g){g.start=REDO;g.ms.filter(m=>num(m)).forEach(m=>{again(m);before(m);const i=MATH_PAPERS.indexOf(num(m));if(i>=0)m.date=MATH_REDO[i]});if(g.hours===15||g.hours===12)g.hours=14;
+   g.ms.push({id:uid(),text:'Basics before Pure 1',date:BASICS_DUE,done:false,notes:'What Pure 1 expects you to know already. Tick anything that turns out to be easy and move on.',steps:[],subs:BASICS.map(x=>({id:uid(),c:x[0],t:x[1],pts:x[2].map(p=>({id:uid(),t:p,ext:false,done:false}))}))});
+   exams(g,'2027-05-14','Cambridge June 2027 timetable: Pure 1 Wed 28 Apr, Stats 2 Fri 7 May, Stats 1 Tue 11 May, Pure 3 Fri 14 May. Check your own entry with your school.')}
+  if(Object.keys(old.ticks).length)(s.dropped??={}).redo=old;
+  if(c||g){s.settings.redoNote=true;delete s.settings.jan4Note;delete s.settings.startNote}s.settings.redo=true}
  /* Saved plans carry their own copy of the syllabus wording: keep it the same as SYL. Matched by code and position, so ids, ticks and ratings stay */
  [['chem',s.goals.find(x=>x.id==='gchem')?.ms],['math',s.goals.find(x=>x.id==='gmath')?.ms],['math',s.dropped?.gmath]].forEach(([k,ms])=>{const T=Object.fromEntries(SYL[k].flatMap(t=>t[1]).map(x=>[x[0],x]));(ms||[]).forEach(m=>(m.subs||[]).forEach(x=>{const n=T[x.c];if(!n||n[2].length!==x.pts.length)return;x.t=n[1];x.pts.forEach((p,j)=>{p.t=n[2][j][0];p.ext=!!n[2][j][1]})}))});
  /* The old pink and purple folder colours become green and blue, once: colours picked later stay */
@@ -445,17 +462,17 @@ async function boot(){
 const inDates=(g,d)=>g.start<=d&&d<=g.end;
 /* Chemistry + Maths days: mostly both; each week one Maths-only and one Chemistry-only day, picked at random but fixed per week. the owner can override any day. */
 const pairOn=d=>{const G=PAIR.map(id=>S.goals.find(x=>x.id===id));return G.every(g=>g&&d<=g.end)&&G.some(g=>g.start<=d)};
-/* set weeks, Monday first, Sundays for review tests (no new points). Until 27 Dec and again for past papers: both subjects equally. 28 Dec to 3 Jan: only Chemistry. 4 Jan to 21 Feb: heavy on Maths */
-const WEEK_EVEN=['math','chem','both','math','chem','both','test'],WEEK_CHEM=['chem','chem','chem','chem','chem','chem','test'],WEEK_MATH=['math','chem','math','math','chem','math','test'];
-function autoFocus(d){return (d<'2026-12-28'||d>'2027-02-21'?WEEK_EVEN:d<MATH_START?WEEK_CHEM:WEEK_MATH)[(pd(d).getDay()+6)%7]}
+/* set weeks, Monday first, Sundays for review tests (no new points). From 4 Jan: Maths on Mon, Wed and Thu, Chemistry on Tue, Fri and Sat. Chemistry ends on 26 Feb, so that Saturday goes to Maths, and Maths ends on 4 Mar. From 8 Mar, past papers: both subjects equally */
+const WEEK_EVEN=['math','chem','both','math','chem','both','test'],WEEK_CHEM=['chem','chem','chem','chem','chem','chem','test'],WEEK_REDO=['math','chem','math','math','chem','chem','test'];
+function autoFocus(d){if(d==='2027-02-27')return 'math';return (d<'2026-12-28'||d>'2027-03-07'?WEEK_EVEN:d<REDO?WEEK_CHEM:WEEK_REDO)[(pd(d).getDay()+6)%7]}
 const focusOf=d=>pairOn(d)?autoFocus(d):'both';
 const solo=(g,d)=>PAIR.includes(g.id)&&pairOn(d)&&focusOf(d)===(g.id==='gchem'?'chem':'math');
 const offDay=(g,d)=>PAIR.includes(g.id)&&pairOn(d)&&(focusOf(d)==='test'||focusOf(d)===(g.id==='gchem'?'math':'chem'));
 /* every other weekend is free, starting 26-27 Dec 2026 */
 const freeDay=d=>{const w=pd(d).getDay();if(w!==6&&w!==0)return false;const sat=w===6?d:addDays(d,-1);const n=dayDiff('2026-12-26',sat);return n>=0&&n%14===0};
 const active=(g,d)=>inDates(g,d)&&!offDay(g,d)&&!freeDay(d);
-/* weekly minutes: a one-subject day is 2 study units and a shared day 1. From 4 Jan Chemistry has 4 units a week and Maths 7 on average (every other Saturday is free); other goals about 6 days */
-const UNITS={gchem:4,gmath:7};
+/* weekly minutes: a one-subject day is 2 study units and a shared day 1. From 4 Jan Chemistry has 5 units a week on average (every other Saturday is free) and Maths 6; other goals about 6 days */
+const UNITS={gchem:5,gmath:6};
 const baseMin=(g,d)=>!active(g,d)?0:PAIR.includes(g.id)&&pairOn(d)?g.hours*60/UNITS[g.id]*(solo(g,d)?2:1):g.hours*60/6;
 const sortedMs=g=>[...g.ms].sort((a,b)=>a.date<b.date?-1:1);
 const decksOf=(g,s)=>g.id==='gchem'&&SLIDES[s.c]||null;
@@ -546,6 +563,8 @@ function replan(){
  if(S.settings.startNote){delete S.settings.startNote;const g=S.goals.find(x=>x.id==='gmath');if(g)log.push({type:'start',gid:g.id,text:`${g.title}: starts Tue 22 Dec. Monday's points are now on Wed 23 and Thu 24, the same as your wall poster.`})}
  if(S.settings.jan4Note){delete S.settings.jan4Note;S.replanLog=S.replanLog.filter(l=>!PAIR.includes(l.gid));S.goals.filter(g=>PAIR.includes(g.id)).forEach(g=>planPts(g).forEach(x=>{if(x.p.done&&x.p.at&&x.p.at<x.date&&!x.p.early){x.p.early=true;x.p.eseen=true}}));
   log.push({type:'order',gid:'gchem',text:'Chemistry only until Sun 3 Jan, so chapters 2 to 6 are planned to be done by Sat 2 Jan.'},{type:'order',gid:'gmath',text:'Maths starts Mon 4 Jan and gets most of the week: Mon, Wed, Thu and every other Sat. Chemistry is on Tue and Fri. Both still finish by 19 Feb.'})}
+ if(S.settings.redoNote){delete S.settings.redoNote;S.replanLog=S.replanLog.filter(l=>!PAIR.includes(l.gid));
+  log.push({type:'order',gid:'gchem',text:'Chemistry: a fresh start from chapter 2 on Tue 5 Jan, on Tue, Fri and every other Sat. It finishes on Fri 26 Feb, two months before the Theory exam on 27 Apr.'},{type:'order',gid:'gmath',text:'Maths: a fresh start from the very beginning on Mon 4 Jan, on Mon, Wed and Thu, with two days of basics before Pure 1. It finishes on Thu 4 Mar.'})}
  if(!S.settings.ahead1){S.goals.forEach(g=>planPts(g).forEach(x=>{if(x.p.done&&x.p.at&&x.p.at<x.date)x.p.early=true}));S.settings.ahead1=true}
  if(S.settings.replanned===t){if(log.length){S.replanLog=[...S.replanLog,...log];save()}return}
  /* days cleared by getting ahead count as done, never as missed, even if dates move later */
@@ -588,9 +607,9 @@ function seg(p,i0,i1){ // sub-path of open catmull-rom from index i0 to i1
    d is the day of the last planned point, mid the milestone it stands on ---------- */
 const PAPER={1:'Pure 1',2:'Pure 2',3:'Pure 3',4:'Mechanics',5:'Stats 1',6:'Stats 2'};
 function flagsOf(g){if(!PAIR.includes(g.id)||!hasSyl(g))return [];const P=planPts(g),ms=sortedMs(g).filter(byPts),end=m=>P.reduce((a,x)=>(!m||x.m===m)&&x.date>a?x.date:a,''),last=ms[ms.length-1],all=ms.every(m=>m.done);
- const out=g.id==='gmath'?ms.map(m=>({d:end(m),mid:m.id,a:PAPER[String(m.subs[0].c).split('.')[0]]||m.text,b:'finished',done:m.done})):[{d:end(),mid:last.id,a:'Chemistry',b:'finished',done:all}];
- /* past papers begin on the first study day after both syllabuses, the same day for both subjects */
- const G=S.goals.filter(x=>PAIR.includes(x.id)&&hasSyl(x)),cover=G.flatMap(x=>x.ms.filter(byPts).map(m=>m.date)).sort().pop();let k=addDays(cover,1);for(let i=0;i<14&&!G.some(x=>active(x,k));i++)k=addDays(k,1);
+ const out=g.id==='gmath'?ms.filter(m=>parseInt(m.subs[0].c)).map(m=>({d:end(m),mid:m.id,a:PAPER[String(m.subs[0].c).split('.')[0]]||m.text,b:'finished',done:m.done})):[{d:end(),mid:last.id,a:'Chemistry',b:'finished',done:all}];
+ /* past papers begin on the subject's first study day after its own syllabus */
+ const G=[g],cover=G.flatMap(x=>x.ms.filter(byPts).map(m=>m.date)).sort().pop();let k=addDays(cover,1);for(let i=0;i<14&&!G.some(x=>active(x,k));i++)k=addDays(k,1);
  if(G.some(x=>active(x,k))&&g.ms.some(m=>!byPts(m)&&m.date>=k))out.push({d:k,mid:last.id,a:'Past papers',b:'begin',done:all&&k<=today(),papers:true});
  return out}
 /* every flag from a to b in date order. Past papers show once, on Chemistry's word if it is in the plan */
@@ -927,7 +946,8 @@ V.syl=id=>{const g=S.goals.find(x=>x.id===id);if(!g||!hasSyl(g))return V.goal(id
  <div class="card" id="sylcard"><div class="bar" style="margin:4px 0 10px"><i style="width:${pct(c)}%;background:${g.color}"></i></div>${sylHTML(g,ms)}</div>`};
 /* ---------- retrospective: rate each topic every Friday ---------- */
 const RW={};
-function fridays(g){const out=[];let d=pd(g.start);d.setDate(d.getDate()+((5-d.getDay()+7)%7));while(ymd(d)<=g.end){out.push(ymd(d));d.setDate(d.getDate()+7)}return out}
+/* from the goal's start, or from its first rating if that is earlier */
+function fridays(g){const out=[],first=Object.values(S.retro[g.id]||{}).flatMap(Object.keys).sort()[0];let d=pd(first&&first<g.start?first:g.start);d.setDate(d.getDate()+((5-d.getDay()+7)%7));while(ymd(d)<=g.end){out.push(ymd(d));d.setDate(d.getDate()+7)}return out}
 const thisFri=()=>{const d=pd(today());d.setDate(d.getDate()+((5-d.getDay()+7)%7));return ymd(d)};
 function retroRows(g,mode){const rows=[];sortedMs(g).filter(m=>m.subs&&m.subs.length).forEach(m=>{const kids=[];m.subs.forEach(s=>{if(mode==='pts')s.pts.forEach((p,j)=>kids.push({id:p.id,code:s.c+'.'+(j+1),t:p.t,pt:true,s}));else kids.push({id:s.id,code:s.c,t:s.t,s})});rows.push({m,kids})});return rows}
 function findRow(g,rid){for(const m of g.ms)for(const s of m.subs||[]){if(s.id===rid)return {m,s};const j=s.pts.findIndex(p=>p.id===rid);if(j>=0)return {m,s,p:s.pts[j],j}}return null}
@@ -1199,12 +1219,12 @@ function chapHTML(){const [g,m]=CH.past||CH.plan||CH.tests?[]:chMs(),ms=g?sorted
  if(s){const c=cnt(s.pts),more=w&&w.pts.length?want:nextPt(g,m);
   return `<div class="chtop"><button class="chback" data-act="chback">‹ All topics</button>${x}</div><h2 id="chh">${esc(s.c+' '+s.t)}</h2><div class="chlist"><p class="note" style="margin:0 0 6px">${c[0]} of ${c[1]} points done. Tick each one once you've covered it.</p>${slideBox(g,s)}${s.pts.map((p,j)=>ptRow(g,m,s,p,j,BRIGHT[ms.indexOf(m)%8])).join('')}</div>
   <button class="chgo" ${c[0]===c[1]&&more?`data-act="chsub" data-m="${more.m.id}" data-id="${more.s.id}">Next lesson`:'data-act="chback">Back to topics'}</button>`}
- const pts=byPts(m),n=pts?String(m.subs[0].c).split('.')[0]:ms.indexOf(m)+1,kind=!pts?'Milestone':g.id==='gmath'?'Paper':'Chapter';
+ const pts=byPts(m),n=pts?String(m.subs[0].c).split('.')[0]:ms.indexOf(m)+1,kind=!pts?'Milestone':g.id==='gmath'?(n==='0'?'Warm-up':'Paper'):'Chapter';
  const nx=pts&&(want||nextPt(g,m)),cur=w?!w.fin:nextMs(g)===m,P=pts?planPts(g):[],after=ms.find(y=>!y.done&&y!==m);
  const rows=pts?m.subs.filter(y=>y.pts.length).map(y=>{const c=cnt(y.pts),done=c[0]===c[1],next=!done&&cur&&!!nx&&nx.s===y,d=(P.find(q=>q.s===y&&!q.p.done)||{}).date||m.date,due=d<=today();
    return row({act:'chsub',id:y.id,t:y.t,done,next,p:pct(c),go:!done&&!next&&due,when:done?'Done':next?'Next':due?'Study':D(d)})}).join('')
   :m.steps.map(y=>row({act:'chstep',id:y.id,t:y.text,done:y.done})).join('')||'<p class="note" style="margin:0">No steps yet. Add some with the edit button below.</p>';
- return `<div class="chtop"><span>${kind} ${n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
+ return `<div class="chtop"><span>${kind}${n==='0'?'':' '+n} · ${m.done?'finished':`finish by ${D(m.date)}, ${rel(m.date)}`}</span>${x}</div><h2 id="chh">${esc(pts?m.text.replace(/^\d+\.\s+/,''):m.text)}</h2><div class="chlist">${rows}</div>
  ${w&&w.fin&&PAIR.includes(g.id)?`<button class="chgo" data-act="sheet" data-id="${g.id}">See what else you can tick off</button>`:w&&!pts?`<button class="chgo" data-act="chtick">${(S.dlog[day]||[]).includes(g.id)?'Not done today':'Done for today'}</button>`:!pts?`<button class="chgo" data-act="chdone">${m.done?'Mark as not done':'Mark done and unlock'}</button>`:nx?`<button class="chgo" data-act="chsub" data-m="${nx.m.id}" data-id="${nx.s.id}">${nx.s.pts.some(p=>p.done)?'Continue lesson':'Start lesson'}</button>`:after?`<button class="chgo" data-act="chnext" data-id="${after.id}">Go to what's next</button>`:''}
  <button class="chedit" data-act="chedit">${w?(day===today()?"Today's":"This day's")+' points and more':'Edit date, notes and steps'}</button>`}
 function drawChap(top){const el=$('#chap');if(!CH)return;if(!CH.past&&!CH.plan&&!CH.tests&&!chMs()[1])return closeChap();el.classList.toggle('plan',!!(CH.plan||CH.tests));
