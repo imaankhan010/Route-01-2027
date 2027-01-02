@@ -351,7 +351,7 @@ const MATH_PAPERS=[1,3,5,6],MATH_DUE=['2027-01-07','2027-01-30','2027-02-08','20
    The syllabus ends two months before each subject's exams (Cambridge June 2027 final timetable): Chemistry on 26 Feb (Theory is on 27 Apr), Maths on 4 Mar (Stats 2 on 7 May, Stats 1 on 11 May, Pure 3 on 14 May).
    CHEM_DAYS holds the slide decks of each Chemistry day (a and b are Part 1 and Part 2), MATH_REDO the last study day of each paper. MATH_START and MATH_FROM4 are the plan before this one, kept for saved plans */
 const MATH_START='2027-01-04',MATH_FROM4=['2027-01-18','2027-02-04','2027-02-11','2027-02-18'];
-const REDO='2027-01-04',MATH_REDO=['2027-01-27','2027-02-17','2027-02-25','2027-03-04'],BASICS_DUE='2027-01-06';
+const REDO='2027-01-04',MATH_REDO=['2027-01-27','2027-02-17','2027-02-25','2027-03-04'],BASICS_DUE='2027-01-06',STOP='2027-04-30';
 const CHEM_DAYS={'2027-01-05':'1.1 1.2 2.1 2.2 2.3','2027-01-08':'2.4 2.5','2027-01-12':'2.6 2.7 3.1','2027-01-15':'3.2 3.3a 3.3b','2027-01-16':'4.1a 4.1b 4.2','2027-01-19':'5.1 6.1 6.2a','2027-01-22':'6.2b 6.3a 6.3b','2027-01-26':'6.4a 6.4b','2027-01-29':'7.1a 7.1b 7.2','2027-01-30':'7.3a 7.3b 8.1',
  '2027-02-02':'8.2 8.3 8.4 8.5','2027-02-05':'9.1 9.2 9.3 9.4','2027-02-09':'9.5 9.6a 9.6b','2027-02-12':'10.1 10.2 10.3a','2027-02-13':'10.3b 11.1 11.2','2027-02-16':'11.3 11.4 11.5','2027-02-19':'11.6 11.7 11.8a','2027-02-23':'11.8b 12.1 12.2','2027-02-26':'12.3 12.4 12.5a 12.5b'};
 /* what Cambridge expects you to know already before Pure 1. Not syllabus points of 9709, so they stay out of SYL */
@@ -403,13 +403,14 @@ function norm(v){const s=Object.assign(clone(DEF),v||{});s.settings=Object.assig
  if(!s.settings.redo){const c=s.goals.find(x=>x.id==='gchem'),g=s.goals.find(x=>x.id==='gmath'),num=m=>m.subs?.length?parseInt(m.subs[0].c):0,old={ticks:{},tests:{}};
   const again=m=>m.subs.forEach(x=>{let hit=false;x.pts.forEach(p=>{if(!p.done||p.at>'2027-01-02')return;hit=true;old.ticks[p.id]=p.at||'';p.done=false;delete p.at;delete p.early;delete p.eseen;delete p.pre});if(hit&&s.tests?.[x.id]){old.tests[x.id]=s.tests[x.id];delete s.tests[x.id]}});
   const before=m=>(m.subs||[]).forEach(x=>x.pts.forEach(p=>{if(p.done&&p.at&&p.at<REDO){p.pre=true;delete p.early;delete p.eseen}}));
-  const exams=(x,date,notes)=>{x.ms.forEach(m=>{if(!m.done&&m.text==='Past papers round 2 & final revision'&&m.date==='2027-05-31')m.date='2027-04-26';if(m.notes.startsWith('From 22 Feb: '))m.notes=m.notes.replace('22 Feb',x===c?'2 Mar':'8 Mar')});
-   if(x.end==='2027-05-31'){x.end=date;x.ms.push({id:uid(),text:'Exams finished',date,done:false,notes,steps:[]})}};
+  /* the owner stops all exam training on 30 Apr, so nothing is planned after it */
+  const stop=(x,notes)=>{x.ms.forEach(m=>{if(!m.subs?.length&&!m.done&&m.date>STOP)m.date=STOP;if(m.notes.startsWith('From 22 Feb: '))m.notes=m.notes.replace('22 Feb',x===c?'2 Mar':'8 Mar');
+   if(m.text==='Past papers round 2 & final revision'&&m.notes===PP()[1].notes)m.notes='Redo weak topics, then full timed papers in exam conditions. '+notes});if(x.end>STOP)x.end=STOP};
   if(c){c.start=REDO;c.ms.filter(m=>num(m)).forEach(m=>{if(num(m)>1)again(m);before(m);if(num(m)>1||!m.subs.every(x=>x.pts.every(p=>p.done)))m.date=chapEnd(num(m))||m.date});if(c.hours===9||c.hours===12)c.hours=11;
-   exams(c,'2027-06-10','Cambridge June 2027 timetable: Theory (Paper 4) Tue 27 Apr, Practical or Alternative to Practical Thu 13 May, Multiple Choice (Paper 2) Thu 10 Jun. Check your own entry with your school.')}
+   stop(c,'Cambridge June 2027 timetable: Theory (Paper 4) Tue 27 Apr, Practical or Alternative to Practical Thu 13 May, Multiple Choice (Paper 2) Thu 10 Jun. Check your own entry with your school.')}
   if(g){g.start=REDO;g.ms.filter(m=>num(m)).forEach(m=>{again(m);before(m);const i=MATH_PAPERS.indexOf(num(m));if(i>=0)m.date=MATH_REDO[i]});if(g.hours===15||g.hours===12)g.hours=14;
    g.ms.push({id:uid(),text:'Basics before Pure 1',date:BASICS_DUE,done:false,notes:'What Pure 1 expects you to know already. Tick anything that turns out to be easy and move on.',steps:[],subs:BASICS.map(x=>({id:uid(),c:x[0],t:x[1],pts:x[2].map(p=>({id:uid(),t:p,ext:false,done:false}))}))});
-   exams(g,'2027-05-14','Cambridge June 2027 timetable: Pure 1 Wed 28 Apr, Stats 2 Fri 7 May, Stats 1 Tue 11 May, Pure 3 Fri 14 May. Check your own entry with your school.')}
+   stop(g,'Cambridge June 2027 timetable: Pure 1 Wed 28 Apr, Stats 2 Fri 7 May, Stats 1 Tue 11 May, Pure 3 Fri 14 May. Check your own entry with your school.')}
   if(Object.keys(old.ticks).length)(s.dropped??={}).redo=old;
   if(c||g){s.settings.redoNote=true;delete s.settings.jan4Note;delete s.settings.startNote}s.settings.redo=true}
  /* Saved plans carry their own copy of the syllabus wording: keep it the same as SYL. Matched by code and position, so ids, ticks and ratings stay */
@@ -564,7 +565,7 @@ function replan(){
  if(S.settings.jan4Note){delete S.settings.jan4Note;S.replanLog=S.replanLog.filter(l=>!PAIR.includes(l.gid));S.goals.filter(g=>PAIR.includes(g.id)).forEach(g=>planPts(g).forEach(x=>{if(x.p.done&&x.p.at&&x.p.at<x.date&&!x.p.early){x.p.early=true;x.p.eseen=true}}));
   log.push({type:'order',gid:'gchem',text:'Chemistry only until Sun 3 Jan, so chapters 2 to 6 are planned to be done by Sat 2 Jan.'},{type:'order',gid:'gmath',text:'Maths starts Mon 4 Jan and gets most of the week: Mon, Wed, Thu and every other Sat. Chemistry is on Tue and Fri. Both still finish by 19 Feb.'})}
  if(S.settings.redoNote){delete S.settings.redoNote;S.replanLog=S.replanLog.filter(l=>!PAIR.includes(l.gid));
-  log.push({type:'order',gid:'gchem',text:'Chemistry: a fresh start from chapter 2 on Tue 5 Jan, on Tue, Fri and every other Sat. It finishes on Fri 26 Feb, two months before the Theory exam on 27 Apr.'},{type:'order',gid:'gmath',text:'Maths: a fresh start from the very beginning on Mon 4 Jan, on Mon, Wed and Thu, with two days of basics before Pure 1. It finishes on Thu 4 Mar.'})}
+  log.push({type:'order',gid:'gchem',text:'Chemistry: a fresh start from chapter 2 on Tue 5 Jan, on Tue, Fri and every other Sat. It finishes on Fri 26 Feb, then past papers until 30 Apr.'},{type:'order',gid:'gmath',text:'Maths: a fresh start from the very beginning on Mon 4 Jan, on Mon, Wed and Thu, with two days of basics before Pure 1. It finishes on Thu 4 Mar, then past papers until 30 Apr.'})}
  if(!S.settings.ahead1){S.goals.forEach(g=>planPts(g).forEach(x=>{if(x.p.done&&x.p.at&&x.p.at<x.date)x.p.early=true}));S.settings.ahead1=true}
  if(S.settings.replanned===t){if(log.length){S.replanLog=[...S.replanLog,...log];save()}return}
  /* days cleared by getting ahead count as done, never as missed, even if dates move later */
@@ -821,7 +822,7 @@ const isReview=d=>{const w=pd(d).getDay();return (w===0&&!freeDay(d))||(w===3&&f
 const sunOnOrAfter=d=>{let k=d;for(let i=0;i<15;i++,k=addDays(k,1))if(isReview(k))return k;return k};
 const subDone=s=>s.pts.length&&s.pts.every(p=>p.done)?s.pts.reduce((a,p)=>p.at&&p.at>a?p.at:a,'')||today():null;
 function lastRating(gid,sid){const r=(S.retro[gid]||{})[sid]||{};const ks=Object.keys(r).sort();return ks.length?r[ks[ks.length-1]]:0}
-function testsFor(d){const out=[];PAIR.forEach(gid=>{const g=S.goals.find(x=>x.id===gid);if(!g)return;sortedMs(g).forEach(m=>(m.subs||[]).forEach(s=>{const fin=subDone(s);if(!fin||fin>d)return;
+function testsFor(d){const out=[];PAIR.forEach(gid=>{const g=S.goals.find(x=>x.id===gid);if(!g||d>g.end)return;sortedMs(g).forEach(m=>(m.subs||[]).forEach(s=>{const fin=subDone(s);if(!fin||fin>d)return;
   const h=(S.tests[s.id]||[]).filter(x=>x.d<=d);const taken=h.find(x=>x.d===d);const prior=h.filter(x=>x.d<d);let passes=0;for(let i=prior.length-1;i>=0&&prior[i].r==='good';i--)passes++;
   const last=prior.length?prior[prior.length-1].d:fin;const rate=lastRating(gid,s.id);
   let due=passes===0?sunOnOrAfter(addDays(last,prior.length&&prior[prior.length-1].r==='weak'?3:7)):passes===1?sunOnOrAfter(addDays(last,30)):null;
@@ -835,7 +836,7 @@ function testPlan(){if(TC)return TC;const out=new Map(),t=today(),max=(a,b)=>a>b
  PAIR.forEach(gid=>{const g=S.goals.find(x=>x.id===gid);if(!g||!hasSyl(g))return;const end=new Map();planPts(g).forEach(x=>{if(!x.p.done)end.set(x.s,max(end.get(x.s)||t,x.date))});
   sortedMs(g).forEach(m=>(m.subs||[]).forEach(s=>{const fin=subDone(s)||end.get(s);if(!fin)return;const h=(S.tests[s.id]||[]).filter(x=>x.d<=t),rate=lastRating(gid,s.id);
    let n=0,last=h.length?h[h.length-1]:null;for(let i=h.length-1;i>=0&&h[i].r==='good';i--)n++;
-   for(;;n++){const from=last?last.d:fin,extra=n>1&&(rate===1||rate===2);if(n>1&&!extra)break;const d=sunOnOrAfter(max(t,addDays(from,n===1?30:last&&last.r==='weak'?3:7)));
+   for(;;n++){const from=last?last.d:fin,extra=n>1&&(rate===1||rate===2);if(n>1&&!extra)break;const d=sunOnOrAfter(max(t,addDays(from,n===1?30:last&&last.r==='weak'?3:7)));if(d>g.end)break;
     out.set(d,[...(out.get(d)||[]),{g,m,s,stage:n,rate,due:d,fin,sure:!!subDone(s)}]);last={d,r:'good'};if(extra)break}}))});
  queueMicrotask(()=>{TC=null});return TC=new Map([...out].sort((a,b)=>a[0]<b[0]?-1:1))}
 /* what a test day holds: the real list up to today, the planned one after it */
